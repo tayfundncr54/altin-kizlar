@@ -899,6 +899,7 @@ body.has-bg .site .info-tabs{background:transparent}
 .zcard i{display:none}.zcard b{font-size:15px}.zcard span{font-size:13px;color:var(--muted)}.zcard small{font-size:12px;color:var(--muted)}
 .zcard.on{border-color:var(--zc);box-shadow:0 0 0 3px color-mix(in srgb,var(--zc) 30%,transparent);background:color-mix(in srgb,var(--zc) 8%,var(--surface))}
 .brushnote{border-radius:10px;padding:8px 12px;background:color-mix(in srgb,var(--zc) 14%,var(--surface));border:1.5px solid var(--zc);font-size:14px}.brushnote.off{--zc:var(--line);color:var(--muted)}
+.dmah{font-size:13px;font-weight:400;opacity:.8;margin-top:3px;line-height:1.45}.dmah summary{cursor:pointer;color:var(--s-accent);font-weight:600;margin-top:2px}
 .ilchips{display:flex;flex-wrap:wrap;gap:8px}.mchip.ilon{outline:3px solid var(--brand);outline-offset:1px}
 .ilmah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:start}@media (max-width:560px){.ilmah{grid-template-columns:1fr}}
 .ilmah .f>span{font-weight:600}
@@ -1885,9 +1886,9 @@ function payStep(){
   if(d.pay==="havale"||!S.settings.cod)h+='<div class="muted" style="font-size:14px">'+(PUBLIC?'Havaleyi şu hesaba, açıklamaya adınızı soyadınızı yazarak yapın:':'Sipariş numaranız bir sonraki ekranda çıkacak. Havaleyi şu hesaba, açıklamaya sipariş numarasını yazarak yapın:')+'<br>IBAN: <b style="color:var(--s-fg)">'+esc(S.settings.iban)+'</b></div>';
   if(!(S.co&&S.co.surplus)&&!PUBLIC)h+='<label class="switch" style="font-weight:700;border:1.5px solid var(--s-line);border-radius:12px;padding:12px"><input type="checkbox" data-draft="sub" data-rerender="form"'+(d.sub?' checked':'')+'> <span>Her hafta '+(nd===null?'':'<b>'+GUN[wd(nd)]+'</b> günü ')+'aynısı gelsin (abone ol)</span></label>';
   if(d.sub)h+='<span class="muted" style="font-size:13px;margin-top:-6px">Abonelik günü, yukarıda seçtiğiniz teslimat günüdür. Sonra "Hesabım → Aboneliğim"den değiştirebilirsiniz.</span>';
-  if(!(kc&&kc.member))h+='<label class="switch" style="font-weight:600"><input type="checkbox" data-draft="member" data-rerender="form"'+(d.member?' checked':'')+'> Üye olayım, üyelere özel kampanyalardan yararlanayım</label>';
+  if(!(kc&&kc.member)&&S.settings.showMember!==false)h+='<label class="switch" style="font-weight:600"><input type="checkbox" data-draft="member" data-rerender="form"'+(d.member?' checked':'')+'> Üye olayım, üyelere özel kampanyalardan yararlanayım</label>';
  }
- if(cartCount()){var cc0=cartCalc();h+='<div class="coupon"><label class="f" for="coupon-in">İndirim veya davet kodu</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="inp" id="coupon-in" value="'+esc(d.coupon||"")+'" placeholder="Örnek: HOSGELDIN" autocapitalize="characters"><button type="button" class="btn ghost" data-act="coupon-apply">Uygula</button></div>'+(cc0.cst==="ok"?'<span class="cok">✓ Kod uygulandı</span>':cc0.cst==="old"?'<span class="err">Davet kodu sadece ilk siparişte geçerli.</span>':cc0.cst==="bad"?'<span class="err">Bu kod geçerli değil.</span>':'')+'</div>'}
+ if(cartCount()&&S.settings.showCoupon!==false){var cc0=cartCalc();h+='<div class="coupon"><label class="f" for="coupon-in">İndirim veya davet kodu</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="inp" id="coupon-in" value="'+esc(d.coupon||"")+'" placeholder="Örnek: HOSGELDIN" autocapitalize="characters"><button type="button" class="btn ghost" data-act="coupon-apply">Uygula</button></div>'+(cc0.cst==="ok"?'<span class="cok">✓ Kod uygulandı</span>':cc0.cst==="old"?'<span class="err">Davet kodu sadece ilk siparişte geçerli.</span>':cc0.cst==="bad"?'<span class="err">Bu kod geçerli değil.</span>':'')+'</div>'}
  h+='<div id="c-summary">'+summaryInner()+'</div><div id="form-err" class="err" role="alert"></div><button class="btn big" type="submit">'+(cartCount()?T("c_finish"):'Yedek listeye yaz')+'</button></form>';
  return h;
 }
@@ -1945,7 +1946,9 @@ function reviewsSection(){
  (!d.showRF?'<button class="btn ghost" data-act="show-rf" style="justify-self:start">Siz de yorum yazın</button>':'<form class="card" id="review-form"><b>Siz de yorum bırakın</b><div class="emojis" role="group" aria-label="Puanınız">'+["😍","👍","🙂","😐","👎"].map(function(e){return '<button type="button" data-act="emoji" data-e="'+e+'" aria-pressed="'+(d.remoji===e)+'">'+e+'</button>'}).join("")+'</div><label class="f">Yorumunuz<textarea class="inp" id="r-text" data-draft="rtext">'+esc(d.rtext)+'</textarea></label><button class="btn" type="submit">Yorumu gönder</button><span class="muted" style="font-size:13px">Yorumlar çiftlik onayından sonra görünür.</span></form>')+'</section>';
 }
 function deliveryInfo(){
- var rows=S.zones.filter(function(z){return z.days.length}).map(function(z){return '<tr><td>'+esc(z.name)+'</td><td>'+z.days.slice().sort(function(a,b){return((a+6)%7)-((b+6)%7)}).map(function(x){return GUN[x]}).join(", ")+'</td></tr>'}).join("");
+ var rows=S.zones.filter(function(z){return z.days.length}).map(function(z){var G=zoneMahNames(z.name),all=[];G.forEach(function(g){g[1].forEach(function(m){all.push(G.length>1?m+" ("+g[0]+")":m)})});
+  var mh=all.length?'<div class="dmah">'+esc(all.slice(0,10).join(", "))+(all.length>10?'<details><summary>+'+(all.length-10)+' mahalle daha</summary>'+esc(all.slice(10).join(", "))+'</details>':'')+'</div>':'';
+  return '<tr><td><b>'+esc(z.name)+'</b>'+mh+'</td><td>'+z.days.slice().sort(function(a,b){return((a+6)%7)-((b+6)%7)}).map(function(x){return GUN[x]}).join(", ")+'</td></tr>'}).join("");
  return '<section class="sec" aria-labelledby="tg"><h2 id="tg"'+hAttr("c_days")+'>'+T("c_days")+'</h2><table class="dtable">'+rows+'</table><p'+hAttr("c_days_note").replace('class="tk','class="muted tk')+'>'+T("c_days_note")+'</p></section>';
 }
 function acctCustomer(){var ph=S.acct.phone;if(!ph)return null;return S.customers.filter(function(x){return phoneWa(x.phone)===phoneWa(ph)})[0]||null}
@@ -2134,7 +2137,7 @@ function accInfo(c){
  '<div style="display:grid;gap:8px"><b style="font-size:14px">Evinizin yeri</b><span class="muted" style="font-size:13px">Taşındıysanız haritada yeni binanızın üstüne dokunun.</span><div class="mapbox" data-act="pick" data-map="acc-map" data-target="info">'+mapSVG({id:"acc-map",pin:pin,box:z?zoomBox(z,150):null,small:!!z,label:"Konum seçme haritası"})+'</div></div>'+
  '<label class="f">Adres tarifi<input class="inp" data-info="tarif" value="'+esc(v.tarif)+'"></label>'+
  '<label class="f">Teslimat notu <span class="h">Örnek: zile basmayın. Her siparişinizde personelimiz görür.</span><input class="inp" data-info="note" value="'+esc(v.note)+'"></label>'+
- '<label class="switch" style="font-weight:600"><input type="checkbox" data-info="member"'+(v.member===true||v.member==="true"?' checked':'')+'> Üyeyim, üyelere özel kampanyalardan yararlanayım</label>'+
+ (S.settings.showMember!==false?'<label class="switch" style="font-weight:600"><input type="checkbox" data-info="member"'+(v.member===true||v.member==="true"?' checked':'')+'> Üyeyim, üyelere özel kampanyalardan yararlanayım</label>':'')+
  '<div id="info-err" class="err" role="alert"></div>'+
  '<button class="btn big" type="submit" id="info-save"'+(dirty?'':' disabled')+'>'+(dirty?'Bilgilerimi kaydet':'Kaydedilecek değişiklik yok')+'</button><button class="btn ghost small" type="button" data-act="info-discard" id="info-discard"'+(dirty?'':' hidden')+'>Vazgeç</button>'+
  '<p class="muted" style="margin:0;font-size:13px">Kaydettiğinizde yeni adresiniz, henüz yola çıkmamış siparişlerinize ve aboneliğinize de uygulanır.</p></form>';
@@ -2432,8 +2435,10 @@ function refBox(){var R=S.settings.ref;
   (R.on?'<div class="grid2"><div style="display:grid;gap:8px"><b style="font-size:14px">Arkadaşa indirim (ilk sipariş)</b>'+typ("fType",R.fType)+'<label class="f">'+(R.fType==="tutar"?'Tutar (₺)':'Oran (%)')+'<input class="inp num" type="number" min="0" max="'+(R.fType==="tutar"?2000:90)+'" data-ref="fVal" value="'+R.fVal+'"></label></div>'+
    '<div style="display:grid;gap:8px"><b style="font-size:14px">Davet edene ödül (sonraki sipariş)</b>'+typ("rType",R.rType)+'<label class="f">'+(R.rType==="tutar"?'Tutar (₺)':'Oran (%)')+'<input class="inp num" type="number" min="0" max="'+(R.rType==="tutar"?2000:90)+'" data-ref="rVal" value="'+R.rVal+'"></label></div></div>'+
    '<p class="note" style="margin:0">Müşteriler şunu görüyor: "Arkadaşın ilk siparişinde <b>'+refTxt(R.fType,R.fVal)+'</b>, sen sonraki siparişinde <b>'+refTxt(R.rType,R.rVal)+'</b> indirim kazan."</p>':'<p class="note" style="margin:0">Kapalıyken müşteriler davet bölümünü görmez ve davet kodları çalışmaz.</p>')+'</div>'}
+function showBox(){var st=S.settings,sw=function(k,t,n){var on=st[k]!==false;return '<div class="row" style="justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px"><div><b>'+t+'</b><div class="note">'+n+'</div></div><label class="switch"><input type="checkbox" data-cshow="'+k+'"'+(on?' checked':'')+'> '+(on?'Sitede görünüyor':'Gizli')+'</label></div>'};
+ return '<div class="box"><h2>Sitede göster</h2><p class="sub">Sipariş sayfasında hangi kutuların görüneceğini seçin. Değişiklik hemen sitede görünür.</p>'+sw("showCoupon","İndirim veya davet kodu kutusu","Gizliyken kimse kod yazamaz; davet kodları da kullanılamaz.")+sw("showMember","\u201cÜye olayım, üyelere özel kampanyalardan yararlanayım\u201d kutucuğu","Gizliyken yeni kişiler üye olmayı seçemez.")+'</div>'}
 function aCamp(){
- return refBox()+'<div class="box"><h2>Kampanyalar</h2><p class="sub">Açık kampanyalar sitede ve "Geri kazan" mesajlarında kullanılır. Bir kampanyayı değiştirmek için "Düzenle"ye dokunun.</p>'+S.campaigns.map(function(k){var ed=S.draft.campEd===k.id;
+ return showBox()+refBox()+'<div class="box"><h2>Kampanyalar</h2><p class="sub">Açık kampanyalar sitede ve "Geri kazan" mesajlarında kullanılır. Bir kampanyayı değiştirmek için "Düzenle"ye dokunun.</p>'+S.campaigns.map(function(k){var ed=S.draft.campEd===k.id;
   return '<div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:10px"><div class="row" style="justify-content:space-between"><div><b>'+esc(k.title)+'</b> '+(k.members?'<span class="chip c-info">Sadece üyeler</span>':'<span class="chip c-mute">Herkes</span>')+' '+(k.type==="yuzde"?'<span class="chip c-mute">%'+k.value+' indirim</span>':'<span class="chip c-mute">Hediye</span>')+(k.code?' <span class="chip c-warn">Kod: '+esc(k.code)+'</span>':'')+'</div><div class="row"><label class="switch"><input type="checkbox" data-camp="'+k.id+'"'+(k.active?' checked':'')+'> '+(k.active?"Açık":"Kapalı")+'</label><button class="btn ghost small" data-act="camp-ed" data-id="'+k.id+'">'+(ed?'Kapat':'Düzenle')+'</button><button class="btn ghost small" data-act="rm-camp" data-id="'+k.id+'">Sil</button></div></div>'+
    (ed?'<div class="grid2" style="background:var(--sunk);border-radius:12px;padding:12px"><label class="f">Kampanya adı<input class="inp" data-campk="'+k.id+'" data-k="title" value="'+esc(k.title)+'"></label>'+(k.type==="yuzde"?'<label class="f">İndirim oranı (%)<input class="inp num" type="number" min="0" max="90" data-campk="'+k.id+'" data-k="value" value="'+k.value+'"></label>':'<span></span>')+'<label class="f">İndirim kodu <span class="h">Boş bırakırsanız herkese kendiliğinden uygulanır</span><input class="inp" data-campk="'+k.id+'" data-k="code" value="'+esc(k.code||"")+'"></label><label class="switch" style="align-self:end"><input type="checkbox" data-campk="'+k.id+'" data-k="members"'+(k.members?' checked':'')+'> Sadece üyelere</label></div>':'')+'</div>'}).join("")+'</div>'+
  '<div class="box"><h2>Yeni kampanya</h2><form id="camp-add" style="display:grid;gap:12px"><label class="f">Kampanya adı<input class="inp" id="ca-t" placeholder="Hafta sonu tereyağında %15 indirim"></label><div class="grid2"><label class="f">Türü<select class="inp" id="ca-type"><option value="yuzde">Yüzde indirim</option><option value="hediye">Hediye ürün</option></select></label><label class="f">İndirim oranı (%)<input class="inp num" type="number" id="ca-v" value="10" min="0" max="90"></label></div><label class="f">İndirim kodu <span class="h">İsteğe bağlı. Yazarsanız indirim sadece bu kodu giren müşteriye uygulanır (örnek: BAYRAM15).</span><input class="inp" id="ca-code" autocapitalize="characters"></label><label class="switch"><input type="checkbox" id="ca-m"> Sadece üyelere</label><button class="btn" type="submit">Kampanyayı ekle</button></form><p class="note">Gerçek sürümde başlangıç ve bitiş tarihi de seçilebilecek.</p></div>';
@@ -3106,10 +3111,12 @@ function setMahZone(name,zone){var ils0=ilceOfMah(name);if(ils0.length===1){S.il
  if(zone)S.customers.forEach(function(c){if(mahKey(c.mahalle||mahOf(c.street))===k&&c.zone!==zone){c.zone=zone;n++;S.orders.forEach(function(o){if(o.cid===c.id&&o.status==="bekliyor")o.zone=zone})}});return n}
 function mahBoard(){var br=S.draft.brush||"",il=S.draft.mahIl||"",q=rtNorm(S.draft.mahq||""),only=!!S.draft.mahUn,cnt={};S.ilMah=S.ilMah||{};S.ilceZone=S.ilceZone||{};
  ILCELER().forEach(function(x){sak()[x].forEach(function(m){var z=zoneOfIM(x,m);if(z){cnt[z]=cnt[z]||{m:0};cnt[z].m++}})});
- var h='<div class="box mahboard"><h2>Mahalleleri teslimat bölgelerine bağla</h2><p class="sub">Liste Sakarya\'nın resmi ilçe ve mahalleleridir. 1) Aşağıdan bir <b>bölge</b> seçin. 2) Bir <b>ilçe</b> seçin. 3) O bölgeye ait <b>mahallelere dokunun</b> ya da <b>"Bütün ilçeyi bağla"</b> deyin. Sipariş verenler sadece bağladığınız ilçe ve mahalleleri görür.</p>';
+ var h='<div class="box mahboard"><h2>Mahalleleri teslimat bölgelerine bağla</h2><p class="sub"><b>En doğru yol:</b> bir bölge seçip haritada sınırını çizin; içinde kalan mahalleler o bölgeye kendiliğinden bağlanır ve sitedeki \u201cTeslimat günleri\u201d kutusunda adlarıyla görünür. Eve kadar işaretleyen alıcılar da çizdiğiniz sınıra göre doğru bölgeye düşer.</p><p class="sub">Elle düzeltmek için: 1) Aşağıdan bir <b>bölge</b> seçin. 2) Bir <b>ilçe</b> seçin. 3) O bölgeye ait <b>mahallelere dokunun</b> ya da <b>"Bütün ilçeyi bağla"</b> deyin. Sipariş verenler sadece bağladığınız ilçe ve mahalleleri görür.</p>';
  h+='<div class="zcards">'+S.zones.map(function(z){var c=cnt[z.name]||{m:0};return '<button class="zcard'+(br===z.name?' on':'')+'" data-act="brush" data-id="'+esc(z.name)+'" style="--zc:'+zColor(z.name)+'"><i></i><b>'+esc(z.name)+'</b><span>'+(z.days.length?sortDays(z.days).map(function(d){return GUNK[d]}).join(", "):'gün seçilmedi')+'</span><small>'+c.m+' mahalle</small></button>'}).join("")+'</div>';
  h+=zmapPanel();
- h+=br?'<div class="brushnote" style="--zc:'+zColor(br)+'">Şu an seçili bölge: <b>'+esc(br)+'</b> · dokunduğunuz mahalleler bu bölgeye bağlanır</div>':'<div class="brushnote off">Önce yukarıdan bir bölge seçin.</div>';
+ h+='<div class="brushnote" id="mp-prog"'+(MP.run?'':' hidden')+'>⏳ Mahallelerin haritadaki yerleri hazırlanıyor: <b>'+MP.i+' / '+MP.n+'</b></div>';
+ if(Object.keys(S.zonePoly||{}).length)h+='<div class="row" style="gap:10px;align-items:center"><span class="note">Çizdiğiniz bölge sınırları: '+Object.keys(S.zonePoly).filter(zoneBy).map(esc).join(", ")+'</span><button class="btn ghost small" data-act="mp-sync-all">Mahalleleri çizdiğim sınırlara göre yeniden bağla</button></div>';
+ h+=br?'<div class="brushnote" style="--zc:'+zColor(br)+'">Şu an seçili bölge: <b>'+esc(br)+'</b> · haritada sınırını çizin ya da dokunduğunuz mahalleler bu bölgeye bağlanır</div>':'<div class="brushnote off">Önce yukarıdan bir bölge seçin.</div>';
  h+='<div class="ilchips">'+ILCELER().map(function(x){var n=sak()[x].filter(function(m){return zoneOfIM(x,m)}).length;return '<button class="mchip'+(n?' set':'')+(x===il?' ilon':'')+'" data-act="mah-il" data-id="'+esc(x)+'" style="--zc:'+(n?'var(--brand)':'transparent')+'">'+esc(x)+' <small>'+n+'/'+sak()[x].length+'</small></button>'}).join("")+'</div>';
  if(!il)return h+'<p class="note" style="margin:0">Mahallelerini görmek için bir ilçeye dokunun.</p></div>';
  var iz=S.ilceZone[il]||"";
@@ -3132,7 +3139,7 @@ function maskName(n){return String(n||"").trim().split(/\s+/).filter(Boolean).ma
 function pbGet(p10){if(PB[p10]!==undefined)return PB[p10];PB[p10]=undefined;if(!pbGet.q)pbGet.q={};if(pbGet.q[p10])return null;pbGet.q[p10]=1;
  firebase.firestore().doc("phonebook/"+p10).get().then(function(d){var b=d.exists?d.data():null;PB[p10]=b?{id:b.cid,name:b.m,zone:b.z,mahalle:b.mh,street:"",bina:"",daire:"",lat:null,lng:null,masked:true,phone:"0"+fmtPhone(p10)}:null;rerenderForm()},function(){PB[p10]=null;rerenderForm()});return null}
 function zoneFromPoint(la,lo){var Z=S.zonePoly||{},hit="";Object.keys(Z).forEach(function(z){if(!hit&&zoneBy(z)&&pip([la,lo],Z[z]))hit=z});return hit}
-function autoZone(){var d=S.draft;if(!d.lat)return;if(d.mah&&d.mah!=="__yok"&&zoneOfIM(d.ilce,d.mah))return;if(imConfigured())return;var z=zoneFromPoint(+d.lat,+d.lng);if(z)d.zone=z}
+function autoZone(){var d=S.draft;if(!d.lat)return;var zp0=zoneFromPoint(+d.lat,+d.lng);if(zp0){d.zone=zp0;return}if(d.mah&&d.mah!=="__yok"&&zoneOfIM(d.ilce,d.mah))return;if(imConfigured())return;var z=zoneFromPoint(+d.lat,+d.lng);if(z)d.zone=z}
 function placeWebOrder(){var d=S.draft,err=validateAddr(),box=document.getElementById("form-err");if(!cartCount())err.push("Sepetiniz boş.");if(err.length){box.textContent=err.join(" ");return}
  var kc=knownCust(),a=effAddr(),nd=coDelivery(),cc=cartCalc();if(nd!=null&&!cartFits(nd)){box.textContent="Seçtiğiniz gün için bazı ürünlerde yeterli stok kalmadı. Başka bir gün seçin veya miktarı azaltın.";return}
  var w={uid:AUTHUID,status:"yeni",at:Date.now(),phone:"0"+fmtPhone(phDigits(d.phone)),cid:kc?kc.id:"",name:kc&&!d.alt?kc.name:(d.name||(kc?kc.name:"")),items:Object.assign({},S.cart),pay:(d.pay==="havale"||!S.settings.cod)?"havale":"kapida",abs:nd,discount:cc.disc||0,total:cc.total,note:d.note||"",code:d.coupon||""};
@@ -3156,7 +3163,7 @@ function startPublic(){document.body.classList.add("pub");gmLoad();var msg=docum
 /* ===== YÖNETİM: herkese açık bilgi, telefon defteri, web siparişleri, personel ===== */
 function publicDoc(){var T=S.demo.abs,av={};for(var k=0;k<28;k++){var a=T+k;if(!serviceDay(a))continue;var m={};S.products.forEach(function(p){m[p.id]=availDay(p,a)});av[a]=m}
  var o={v:1,at:T,avail:av,reviews:(S.reviews||[]).filter(function(r){return r.ok}),theme:{pub:S.theme.pub}};["products","zones","zonePoly","mahZone","mahNames","ilMah","ilceZone","contact","texts","tstyle","layout","pubText","faq","campaigns"].forEach(function(k){o[k]=S[k]===undefined?null:S[k]});
- var st=S.settings||{},ps={};["cutoff","depart","cod","havale","card","iban","ref","surOn","surDisc","notifyWin","pRatio"].forEach(function(k){if(st[k]!==undefined)ps[k]=st[k]});o.settings=ps;return o}
+ var st=S.settings||{},ps={};["cutoff","depart","cod","havale","card","iban","ref","surOn","surDisc","notifyWin","pRatio","showCoupon","showMember"].forEach(function(k){if(st[k]!==undefined)ps[k]=st[k]});o.settings=ps;return o}
 function phonebookTasks(tasks){synced.p=synced.p||{};S.customers.forEach(function(c){var p10=phDigits(c.phone);if(p10.length!==10)return;var b={m:maskName(c.name),z:c.zone||"",mh:c.mahalle||mahOf(c.street)||"",cid:c.id,pos:!c.noPos},j=JSON.stringify(b);if(synced.p[p10]!==j)tasks.push(function(){return wr("phonebook/"+p10,b).then(function(){synced.p[p10]=j})})})}
 function webStatusTasks(tasks){S.orders.forEach(function(o){if(!o.web)return;var ws=o.status==="teslim"?"teslim":o.status==="iptal"?"iptal":null;if(ws&&o.webSt!==ws){tasks.push(function(){return tmo(DB.doc("weborders/"+o.web).update({status:ws}),20000).then(function(){o.webSt=ws;save()})})}})}
 function findCustByPhone(ph){var p10=phDigits(ph);return S.customers.filter(function(c){return phDigits(c.phone)===p10})[0]}
@@ -3307,7 +3314,7 @@ function mahMatch(ilces,names){var IL=delivIlce(),cand=IL.filter(function(il){re
  (names||[]).some(function(n){var k=mahKey(mahStrip(n));if(!k)return false;cand.some(function(il){var m=delivMah(il).filter(function(x){return mahKey(x)===k})[0];if(m){hit={il:il,m:m};return true}return false});return !!hit});return hit||(ilHit?{il:ilHit,m:""}:null)}
 function revFill(lat,lng){var d=S.draft,tok=++REV.tok;
  revCands(lat,lng).then(function(r){if(tok!==REV.tok||!r)return;var m=mahMatch(r.ilces,r.mahs),re=false,parts=[];
-  if(m&&m.m){if(d.ilce!==m.il||d.mah!==m.m){d.ilce=m.il;d.mah=m.m;d.mahq="";d.zone=zoneOfIM(m.il,m.m)||d.zone;re=true}parts.push("mahalle")}
+  if(m&&m.m){if(d.ilce!==m.il||d.mah!==m.m){d.ilce=m.il;d.mah=m.m;d.mahq="";d.zone=(d.lat&&zoneFromPoint(+d.lat,+d.lng))||zoneOfIM(m.il,m.m)||d.zone;re=true}parts.push("mahalle")}
   else if(m&&m.il&&d.ilce!==m.il){d.ilce=m.il;d.mah="";d.mahq="";re=true}
   var road=String(r.road||"").trim();d.revSug="";
   if(road){if(!String(d.street||"").trim()||d.streetAuto){if(d.street!==road){d.street=road;re=true}d.streetAuto=true;parts.push("sokak")}else if(!roadSame(d.street,road)){d.revSug=road;re=true}}
@@ -3350,10 +3357,29 @@ function mountMaps(){mountPick();mountTrack();var el=document.getElementById("zm
  S.customers.forEach(function(c){if(c.noPos||c.lat==null)return;L.circleMarker([c.lat,c.lng],{radius:c.geoApprox?4:6,color:"#fff",weight:1,fillColor:zColor(c.zone),fillOpacity:c.geoApprox?.6:.95}).addTo(ZMAP).bindTooltip(esc(c.name)+" · "+esc(c.zone)+(c.geoApprox?" (yaklaşık)":""))});
  drawZLayer();ZMAP.on("moveend",function(){ZVIEW={c:ZMAP.getCenter(),z:ZMAP.getZoom()}});
  ZMAP.on("click",function(e){if(!S.draft.drawing)return;S.draft.poly=(S.draft.poly||[]).concat([[e.latlng.lat,e.latlng.lng]]);drawZLayer();var ctl=document.getElementById("zctl");if(ctl){var tmp=document.createElement("div");tmp.innerHTML=zmapPanel();var nc=tmp.querySelector("#zctl");if(nc)ctl.innerHTML=nc.innerHTML}})}
+var MP={run:false,i:0,n:0};
+function mpProg(){var el=document.getElementById("mp-prog");if(!el)return;el.hidden=!MP.run;el.innerHTML='⏳ Mahallelerin haritadaki yerleri hazırlanıyor: <b>'+MP.i+' / '+MP.n+'</b>. Bu işlem sadece bir kez yapılır; sayfayı kapatmayın.'}
+function mpGeo(il,m){var q=m+" Mahallesi, "+il+", Sakarya";
+ if(GM.ok)return new Promise(function(res){GM.geo=GM.geo||new google.maps.Geocoder();GM.geo.geocode({address:q+", Türkiye",region:"tr",componentRestrictions:{country:"TR"}},function(r,st){if(st==="OVER_QUERY_LIMIT"){res(null);return}if(st!=="OK"||!r||!r[0]){res(0);return}var x=r[0],c=x.address_components||[],ty=x.types||[];
+  if(gmComp(c,"administrative_area_level_1").toLocaleLowerCase("tr").indexOf("sakarya")<0){res(0);return}
+  var fine=ty.some(function(t){return ["neighborhood","administrative_area_level_4","administrative_area_level_5","sublocality","sublocality_level_1","route","premise","street_address","point_of_interest"].indexOf(t)>=0});
+  if(!fine){res(0);return}var l=x.geometry.location;res([+l.lat().toFixed(5),+l.lng().toFixed(5)])})});
+ return geoQuery(q,1).then(function(j){var x=j&&j[0];return x?[+(+x.lat).toFixed(5),+(+x.lon).toFixed(5)]:0},function(){return null})}
+function mpRun(then){S.mahPos=S.mahPos||{};if(MP.run){MP.after=(MP.after||[]).concat([then]);return}
+ var L=[];ILCELER().forEach(function(il){sak()[il].forEach(function(m){if(S.mahPos[imKey(il,m)]===undefined)L.push([il,m])})});
+ if(!L.length){then&&then();return}
+ if(!GM.ok&&GM.loading){setTimeout(function(){mpRun(then)},800);return}
+ MP.run=true;MP.i=0;MP.n=L.length;MP.after=[then];mpProg();var gap=GM.ok?120:1100,tries=0;
+ (function nx(){if(MP.i>=L.length){MP.run=false;save();mpProg();var A=MP.after||[];MP.after=[];A.forEach(function(f){f&&f()});return}
+  var it=L[MP.i];mpGeo(it[0],it[1]).then(function(r){if(r===null&&tries<3){tries++;setTimeout(nx,2000);return}tries=0;S.mahPos[imKey(it[0],it[1])]=r||0;MP.i++;if(MP.i%40===0)save();mpProg();setTimeout(nx,gap)})})()}
+function zoneMahSync(z){var P=(S.zonePoly||{})[z];if(!P||P.length<3)return 0;S.ilMah=S.ilMah||{};S.ilceZone=S.ilceZone||{};var n=0;
+ Object.keys(S.ilMah).forEach(function(k){if(S.ilMah[k]===z)delete S.ilMah[k]});Object.keys(S.ilceZone).forEach(function(k){if(S.ilceZone[k]===z)delete S.ilceZone[k]});
+ Object.keys(S.mahPos||{}).forEach(function(k){var q=S.mahPos[k];if(q&&q.length===2&&pip(q,P)){S.ilMah[k]=z;n++}});return n}
+function zoneMahNames(z){var out=[];ILCELER().forEach(function(il){var A=sak()[il].filter(function(m){return zoneOfIM(il,m)===z});if(A.length)out.push([il,A])});return out}
 function polyApply(){var br=S.draft.brush,P=S.draft.poly||[];if(!br||P.length<3)return;var ins=polyInside(P),mv=0,mz={};S.zonePoly=S.zonePoly||{};S.zonePoly[br]=P.map(function(q){return [+q[0].toFixed(5),+q[1].toFixed(5)]});
  ins.forEach(function(c){if(c.zone!==br){c.zone=br;mv++;S.orders.forEach(function(o){if(o.cid===c.id&&o.status==="bekliyor")o.zone=br})}var mn=c.mahalle||mahOf(c.street);if(mn){var k=mahKey(mn);mz[k]=mz[k]||{n:0,name:mn};mz[k].n++}});
- Object.keys(mz).forEach(function(k){var tot=S.customers.filter(function(c){return mahKey(c.mahalle||mahOf(c.street))===k}).length;if(mz[k].n*2>=tot){S.mahZone=S.mahZone||{};S.mahNames=S.mahNames||{};S.mahZone[k]=br;S.mahNames[k]=S.mahNames[k]||mz[k].name}});
- S.draft.poly=[];S.draft.drawing=false;save();softRender();toast(br+": "+ins.length+" kişi bölgede"+(mv?", "+mv+" kişi bu bölgeye taşındı":"")+".")}
+ S.draft.poly=[];S.draft.drawing=false;save();softRender();toast(br+": "+ins.length+" kişi bölgede"+(mv?", "+mv+" kişi bu bölgeye taşındı":"")+". İçindeki mahalleler bulunuyor…");
+ mpRun(function(){var n=zoneMahSync(br);save();softRender();toast(br+" bölgesi kaydedildi: "+n+" mahalle bu bölgeye bağlandı"+(mv?", "+mv+" kişi bu bölgeye taşındı":"")+".")})}
 /* eski sistemden aktarma */
 function migBox(){return '<details class="box migbox"'+(S.customers.length<5?' open':'')+'><summary><b>Eski sistemden (Claude ön izlemesinden) aktar</b></summary><p class="sub" style="margin-top:8px">Size gönderilen <b>altin-kizlar-aktarim.json</b> dosyasını seçin. Kişiler, siparişler ve ayarlar bu siteye taşınır. Aynı kişi ikinci kez eklenmez.</p><label class="btn rtfile">📂 Aktarım dosyasını seç<input type="file" id="mig-file" accept=".json,application/json" hidden></label></details>'}
 function migRun(f){var r=new FileReader();r.onload=function(){var j;try{j=JSON.parse(r.result)}catch(e){toast("Dosya okunamadı.");return}if(!j||j.kind!=="altin-kizlar-aktarim"){toast("Bu bir aktarım dosyası değil.");return}
@@ -3400,7 +3426,7 @@ document.addEventListener("click",function(e){
   case "checkout":track("step2");custScreen="checkout";S.co={step:1};S.draft.delAbs="";S.draft.calM=0;S.draft.justOrdered="";if(!S.draft.phone&&S.acct.phone)S.draft.phone=S.acct.phone;var kc0=knownCust();S.draft._kc=kc0?kc0.id:"";if(kc0&&S.draft.note==null)S.draft.note=kc0.note||"";render();window.scrollTo(0,0);break;
   case "co-back":if(S.co&&S.co.step===2){S.co.step=1}else{if(S.co&&S.co.surplus){S.cart=S.savedCart||{};S.savedCart=null;S.co={step:1}}custScreen="shop"}render();window.scrollTo(0,0);break;
   case "co-alt":var kc1=knownCust();if(!S.draft.alt&&kc1){Object.assign(S.draft,{zone:kc1.zone,street:kc1.street,bina:kc1.bina,daire:kc1.daire,tarif:kc1.tarif||"",lat:kc1.lat,lng:kc1.lng,saveAlt:false});S.draft.alt=true}else S.draft.alt=false;rerenderForm();break;
-  case "mah-pick":var dq=S.draft;dq.mah=id;dq.mahq="";dq.zone=zoneOfIM(dq.ilce,id);var zq=zoneBy(dq.zone);if(zq&&!dq.lat)dq.view={lat:zq.lat,lng:zq.lng,z:15};save();rerenderForm();if(!dq.lat||!(dq.pinSrc==="elle"||dq.pinSrc==="gps"))setTimeout(function(){addrFindRun(true)},50);break;
+  case "mah-pick":var dq=S.draft;dq.mah=id;dq.mahq="";dq.zone=(dq.lat&&zoneFromPoint(+dq.lat,+dq.lng))||zoneOfIM(dq.ilce,id);var zq=zoneBy(dq.zone);if(zq&&!dq.lat)dq.view={lat:zq.lat,lng:zq.lng,z:15};save();rerenderForm();if(!dq.lat||!(dq.pinSrc==="elle"||dq.pinSrc==="gps"))setTimeout(function(){addrFindRun(true)},50);break;
   case "mah-clear":S.draft.mah="";S.draft.mahq="";S.draft.zone=zoneOfIM(S.draft.ilce,"");rerenderForm();var fq=document.getElementById("f-mahq");if(fq)fq.focus();break;
   case "mah-none":S.draft.mah="__yok";S.draft.zone="";rerenderForm();break;
   case "mah-il":S.draft.mahIl=S.draft.mahIl===id?"":id;S.draft.mahq="";var y31=window.scrollY;render();window.scrollTo(0,y31);break;
@@ -3490,6 +3516,7 @@ document.addEventListener("click",function(e){
   case "poly-undo":(S.draft.poly||[]).pop();softRender();break;
   case "poly-cancel":S.draft.drawing=false;S.draft.poly=[];softRender();break;
   case "poly-apply":polyApply();break;
+  case "mp-sync-all":mpRun(function(){var t9=0;Object.keys(S.zonePoly||{}).forEach(function(z){if(zoneBy(z))t9+=zoneMahSync(z)});save();softRender();toast("Çizdiğiniz bölgelere göre "+t9+" mahalle bağlandı.")});softRender();break;
   case "poly-del":if(S.zonePoly&&S.draft.brush){delete S.zonePoly[S.draft.brush];save();softRender()}break;
   case "brush":S.draft.brush=S.draft.brush===id?"":id;var y21=window.scrollY;render();window.scrollTo(0,y21);break;
   case "mah-un":S.draft.mahUn=el.checked;var y22=window.scrollY;render();window.scrollTo(0,y22);break;
@@ -3630,7 +3657,8 @@ document.addEventListener("input",function(e){var t0=e.target;
  if(t.dataset.look==="overlay"){S.theme.draft.overlay=+t.value;var pv=document.querySelector(".mini .hero-ov");if(pv)pv.style.background="rgba(0,0,0,"+(t.value/100)+")";var lb=t.closest("label");if(lb&&lb.firstChild)lb.firstChild.nodeValue="Fotoğraf üzerindeki gölge: %"+t.value+" ";return}
 });
 document.addEventListener("change",function(e){
- var t=e.target;if(t.id==="na-mah"){var zw=document.getElementById("na-zwrap");if(zw)zw.style.display=t.value==="__z"?"":"none";return}
+ var t=e.target;if(t.dataset&&t.dataset.cshow){S.settings[t.dataset.cshow]=t.checked;save();var y41=window.scrollY;render();window.scrollTo(0,y41);toast(t.checked?"Kutu sitede gösteriliyor.":"Kutu sitede gizlendi.");return}
+ if(t.id==="na-mah"){var zw=document.getElementById("na-zwrap");if(zw)zw.style.display=t.value==="__z"?"":"none";return}
  if(t.dataset.draft){S.draft[t.dataset.draft]=t.type==="checkbox"?t.checked:t.value;
   if(t.dataset.draft==="ilce"){S.draft.mah="";S.draft.mahq="";S.draft.zone=zoneOfIM(t.value,"")}
   if(t.dataset.draft==="mah"){S.draft.zone=t.value==="__yok"?"":mahZoneOf(t.value);var zm=zoneBy(S.draft.zone);if(window.L){if(zm&&!S.draft.lat)S.draft.view={lat:zm.lat,lng:zm.lng,z:15};setTimeout(function(){addrFindRun(true)},50)}else if(zm&&(!S.draft.lat||dist(S.draft,zm)>2.5)){S.draft.lat=zm.lat;S.draft.lng=zm.lng}}
