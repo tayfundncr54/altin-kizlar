@@ -1088,7 +1088,7 @@ body.dz-open{overflow:hidden}
       <button id="demo-reset" type="button">Baştan başlat</button>
     </div>
   </div>
-  <p class="demo-note">BETA · Gerçek kayıtlar: yaptığınız her değişiklik kalıcıdır; giriş yapan herkes (siz ve eklediğiniz personel) aynı bilgileri görür. <button type="button" id="lg-out" class="lglink" style="color:inherit">Çıkış yap</button></p><p hidden> Gün ve saati değiştirerek sistemin nasıl davrandığını deneyebilirsiniz. Gerçek sürümde bu üç ekran ayrı adreslerde ve şifreyle açılır.</p>
+  <p class="demo-note">BETA · Gerçek kayıtlar: yaptığınız her değişiklik kalıcıdır; giriş yapan herkes (siz ve eklediğiniz personel) aynı bilgileri görür. <span id="acct-mail" style="font-weight:700"></span> <button type="button" id="lg-out" class="lglink" style="color:inherit">Çıkış yap</button></p><p hidden> Gün ve saati değiştirerek sistemin nasıl davrandığını deneyebilirsiniz. Gerçek sürümde bu üç ekran ayrı adreslerde ve şifreyle açılır.</p>
 </div>
 <div id="beta-load" class="betaload"><div class="lgbox"><b>Altın Kızlar</b><span class="lgsub">Jersey Süt Çiftliği · Yönetim</span><p id="lg-msg">Bağlanıyor…</p>
 <form id="lg-form" hidden><label>E-posta veya telefon numarası<input id="lg-mail" type="text" autocomplete="username" required placeholder="ör. 532 111 22 33"></label><label>Şifre<input id="lg-pass" type="password" autocomplete="current-password" required></label><button type="submit">Giriş yap</button><button type="button" id="lg-forgot" class="lglink">Şifremi unuttum</button></form></div></div><script>(function(){if(!/^#(yonetici|personel)/.test(location.hash||"")){var b=document.querySelector("#beta-load .lgsub");if(b)b.textContent="Jersey Süt Çiftliği";var m=document.getElementById("lg-msg");if(m)m.textContent="Yükleniyor…"}})()</script>
@@ -1397,7 +1397,8 @@ var DB=null,dbReady=false,dbErr="",synced={state:"",c:{},o:{}},saveT=null,saving
 function sharedState(){var o={};Object.keys(S).forEach(function(k){if(k==="customers"||k==="orders"||LOCAL_KEYS.indexOf(k)>=0)return;o[k]=S[k]});return o}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(BETA&&dbReady){clearTimeout(saveT);saveT=setTimeout(flush,400)}}
 function syncNote(t,bad){var el=document.getElementById("sync-note");if(el){el.textContent=t;el.className="syncnote"+(bad?" bad":"")}}
-function pool(tasks,n){return new Promise(function(res){var i=0,run=0,errs=0;function next(){if(i>=tasks.length&&!run)return res(errs);while(run<n&&i<tasks.length){(function(t){run++;t().catch(function(){errs++}).then(function(){run--;next()})})(tasks[i++])}}next()})}
+var LASTERR="";
+function pool(tasks,n){return new Promise(function(res){var i=0,run=0,errs=0;function next(){if(i>=tasks.length&&!run)return res(errs);while(run<n&&i<tasks.length){(function(t){run++;t().catch(function(e){errs++;LASTERR=(e&&e.code)||"hata"}).then(function(){run--;next()})})(tasks[i++])}}next()})}
 function tmo(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej({code:"timeout"})},ms)})])}
 function wr(path,data){return tmo(DB.doc(path).set(data),20000).catch(function(e){if(e&&e.code==="unavailable"||e&&e.code==="resource_exhausted")return new Promise(function(r){setTimeout(r,800+Math.random()*800)}).then(function(){return DB.doc(path).set(data)});throw e})}
 function dl(path){return tmo(DB.doc(path).delete(),20000)}
@@ -1408,7 +1409,7 @@ function flush(){if(!dbReady||PUBLIC)return;if(saving){again=true;return}saving=
   gone.forEach(function(id){tasks.push(function(){return dl(g[0]+"/"+id).then(function(){delete synced[g[1]][id]})})})});
  if(ROLE!=="crew"){var pd=JSON.stringify(publicDoc());if(pd!==synced.pub)tasks.push(function(){return wr("public/site",JSON.parse(pd)).then(function(){synced.pub=pd})});phonebookTasks(tasks)}webStatusTasks(tasks);
  if(!tasks.length){saving=false;return}syncNote("Kaydediliyor… ("+tasks.length+")");
- pool(tasks,6).then(function(errs){saving=false;if(errs){syncNote("Bazı kayıtlar gönderilemedi, tekrar denenecek",true);setTimeout(flush,4000)}else syncNote("✓ Kaydedildi");if(again){again=false;flush()}})}
+ pool(tasks,6).then(function(errs){saving=false;if(errs){if(LASTERR==="permission-denied"){syncNote("Bu hesapla kaydedilemiyor (yetki yok). Değişiklikleriniz sisteme gitmiyor. Çıkış yapıp yönetici hesabınızla girin.",true);setTimeout(flush,15000)}else{syncNote("Bazı kayıtlar gönderilemedi ("+LASTERR+"), tekrar denenecek",true);setTimeout(flush,4000)}}else syncNote("✓ Kaydedildi");if(again){again=false;flush()}})}
 function typing(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&a.type!=="radio"&&a.type!=="file"}
 function softRender(){if(typing()){pendingRender=true;return}pendingRender=false;var y=window.scrollY;render();window.scrollTo(0,y)}
 document.addEventListener("focusout",function(){setTimeout(function(){if(pendingRender&&!typing())softRender()},50)});
@@ -1492,7 +1493,7 @@ function startSite(){if(PREVIEW){startPreview();return}var msg=document.getEleme
  firebase.initializeApp(FB_CFG);var started=false;
  if(PUBLIC){startPublic();return}
  firebase.auth().onAuthStateChanged(function(u){if(!u||u.isAnonymous){msg.textContent="Devam etmek için giriş yapın.";form.hidden=false;return}if(started)return;started=true;form.hidden=true;
-  ROLE=u.email==="tayfundncr@gmail.com"?"owner":(u.email&&u.email.indexOf(CREW_DOMAIN)>0?"crew":"staff");if(ROLE==="crew"){document.body.classList.add("crewonly");setView("personel");location.hash="personel"}
+  ROLE=u.email==="tayfundncr@gmail.com"?"owner":(u.email&&u.email.indexOf(CREW_DOMAIN)>0?"crew":"staff");try{document.getElementById("acct-mail").textContent="Giriş yapılan hesap: "+(u.email||"")+" ·"}catch(e){}if(ROLE==="crew"){document.body.classList.add("crewonly");setView("personel");location.hash="personel"}
   msg.textContent="Kayıtlar yükleniyor…";startBeta()});
  form.addEventListener("submit",function(e){e.preventDefault();msg.textContent="Giriş yapılıyor…";var idv=document.getElementById("lg-mail").value.trim(),em=/@/.test(idv)?idv:(phDigits(idv)+CREW_DOMAIN);firebase.auth().signInWithEmailAndPassword(em,document.getElementById("lg-pass").value).catch(function(er){msg.textContent=/password|credential|user/.test(er.code||"")?"E-posta veya şifre hatalı.":"Giriş yapılamadı ("+(er.code||"hata")+")."})});
  document.getElementById("lg-forgot").addEventListener("click",function(){var m=document.getElementById("lg-mail").value.trim();if(!m){msg.textContent="Önce e-posta adresinizi yazın.";return}firebase.auth().sendPasswordResetEmail(m).then(function(){msg.textContent="Şifre yenileme bağlantısı e-postanıza gönderildi."},function(){msg.textContent="Gönderilemedi. E-posta adresini kontrol edin."})});
@@ -3239,7 +3240,7 @@ function processWeb(doc){var w=doc.data(),ref=DB.doc("weborders/"+doc.id),st0=w.
   c.lastDaysAgo=0;var base=(A&&!w.saveAddr)?Object.assign({},c,A,{id:c.id}):c;
   var o=addOrder(S,base,Object.assign({},w.items),w.pay==="havale"?"havale":"kapida",w.abs,{discount:w.discount||0,min:S.demo.min});o.paid=false;o.web=doc.id;o.webSt="";if(w.note)o.note=w.note;applyStock(S,o.items,-1);
   ref.update({status:"alindi",no:o.no,oid:o.id});save();softRender();toast("Yeni web siparişi: "+o.name+" · "+dayLabel(o.abs))},function(){})}
-function startWebInbox(){DB.collection("weborders").where("status","in",["yeni","iptal-istek"]).onSnapshot(function(sn){sn.docChanges().forEach(function(ch){if(ch.type!=="removed")processWeb(ch.doc)})},function(e){syncNote("Web siparişleri okunamadı ("+e.code+")",true)})}
+function startWebInbox(){DB.collection("weborders").where("status","in",["yeni","iptal-istek"]).onSnapshot(function(sn){sn.docChanges().forEach(function(ch){if(ch.type!=="removed")processWeb(ch.doc)})},function(e){syncNote(e.code==="permission-denied"?"Bu hesabın yönetici yetkisi yok: web siparişleri okunamıyor ve değişiklikler kaydedilmiyor. Çıkış yapıp yönetici hesabınızla girin.":"Web siparişleri okunamadı ("+e.code+")",true)})}
 var STAFF=[];
 function startStaffDoc(){DB.doc("access/staff").onSnapshot(function(d){STAFF=(d.exists&&d.data().emails)||[];softRender()},function(){})}
 function crewPhoneOf(em){return em&&em.indexOf(CREW_DOMAIN)>0?em.split("@")[0]:""}
