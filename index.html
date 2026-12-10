@@ -909,7 +909,7 @@ body.has-bg .site .info-tabs{background:transparent}
 .zs-days{display:flex;flex-wrap:wrap;gap:6px}.zs-day{min-width:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font:inherit;font-weight:600;cursor:pointer;color:inherit}.zs-day.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .zs-act{position:sticky;bottom:0;background:var(--card,#fff);padding:8px 0 2px;box-shadow:0 -8px 12px -8px rgba(0,0,0,.15)}
 .zs-list{display:grid;gap:8px;max-height:190px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--sunk)}.zs-il>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.zs-m{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line)}.zs-m.other{border-color:#e37400;color:#a85500}
-.zs-del{color:#c5221f}.zs-lbl{text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.zs-del{color:#c5221f}.zs-m.man{border-color:var(--brand);font-weight:600}.zs-x{border:0;background:none;margin-left:4px;padding:0 2px;font:inherit;font-weight:700;color:#c5221f;cursor:pointer;line-height:1}.zs-lbl{text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 details.mahboard>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}details.mahboard>summary::before{content:"▸";transition:transform .15s}details.mahboard[open]>summary::before{transform:rotate(90deg)}details.mahboard[open]>summary{margin-bottom:10px}
 .ilchips{display:flex;flex-wrap:wrap;gap:8px}.mchip.ilon{outline:3px solid var(--brand);outline-offset:1px}
 .ilmah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:start}@media (max-width:560px){.ilmah{grid-template-columns:1fr}}
@@ -2386,9 +2386,11 @@ function aProducts(){
 }
 function ZS(){var z=S.draft.zs;if(!z||typeof z!=="object")z=S.draft.zs={mode:"idle",poly:[],days:[],name:"",showMah:true};if(!zoneBy(z.sel||"")&&(z.mode==="sel"||z.mode==="edit"||z.mode==="redraw"))z.mode="idle";return z}
 function zsMahIn(P){var out=[];if(!P||P.length<3)return out;var MPs=S.mahPos||{};ILCELER().forEach(function(il){sak()[il].forEach(function(m){var q=MPs[imKey(il,m)];if(q&&q.length===2&&pip(q,P))out.push({il:il,m:m,z:zoneOfIM(il,m)})})});return out}
-function zsMahHtml(L,self){if(!L.length)return '<span class="note">'+(mpReady()?'Bu alanın içinde mahalle merkezi yok.':'Mahalle konumları hazırlanıyor…')+'</span>';var G={};L.forEach(function(x){(G[x.il]=G[x.il]||[]).push(x)});
- return Object.keys(G).map(function(il){return '<div class="zs-il"><b>'+esc(il)+'</b> <small>('+G[il].length+')</small><div>'+G[il].map(function(x){var other=x.z&&x.z!==self;return '<span class="zs-m'+(other?' other':'')+'"'+(other?' title="Şu an '+esc(x.z)+' bölgesinde; kaydedince buraya geçer"':'')+'>'+esc(x.m)+(other?' ↔':'')+'</span>'}).join("")+'</div></div>'}).join("")}
-function mpReady(){var n=0,MPs=S.mahPos||{};ILCELER().forEach(function(il){sak()[il].forEach(function(m){if(MPs[imKey(il,m)]!==undefined)n++})});return n>=673}
+function zsMahHtml(L,self,rm){if(!L.length)return '<span class="note">'+(mpReady()?'Bu alanın içinde mahalle merkezi yok.':'Mahalle konumları hazırlanıyor…')+'</span>';var G={};L.forEach(function(x){(G[x.il]=G[x.il]||[]).push(x)});
+ return Object.keys(G).map(function(il){return '<div class="zs-il"><b>'+esc(il)+'</b> <small>('+G[il].length+')</small><div>'+G[il].map(function(x){var other=x.z&&x.z!==self;var k=imKey(x.il,x.m),man=self&&S.zoneMan&&S.zoneMan[self]&&(S.zoneMan[self].add||[]).indexOf(k)>=0;return '<span class="zs-m'+(other?' other':'')+(man?' man':'')+'"'+(other?' title="Şu an '+esc(x.z)+' bölgesinde; kaydedince buraya geçer"':man?' title="Elle eklendi"':'')+'>'+esc(x.m)+(other?' ↔':'')+(rm?'<button type="button" class="zs-x" data-act="zs-mrem" data-id="'+esc(k)+'" aria-label="'+esc(x.m)+' mahallesini bu bölgeden çıkar">×</button>':'')+'</span>'}).join("")+'</div></div>'}).join("")}
+function zsAddRes(){var z=ZS(),q=rtNorm(z.addq||"");if(!q)return '';var R=[];ILCELER().forEach(function(il){sak()[il].forEach(function(m){var k=rtNorm(m);if(k.indexOf(q)>=0)R.push({il:il,m:m,st:k.indexOf(q)===0?0:1})})});R.sort(function(a,b){return a.st-b.st||a.m.localeCompare(b.m,'tr')});
+ return R.slice(0,5).map(function(x){var cz=zoneOfIM(x.il,x.m);return '<button type="button" class="mahbtn" data-act="zs-madd" data-id="'+esc(imKey(x.il,x.m))+'">'+esc(x.m)+' <span>'+esc(x.il)+(cz?' · şu an '+esc(cz):'')+'</span></button>'}).join('')+(R.length?'':'<span class="mahmore">Bulunamadı.</span>')}
+function mpReady(){var n=0,z=0,MPs=S.mahPos||{};ILCELER().forEach(function(il){sak()[il].forEach(function(m){var v=MPs[imKey(il,m)];if(v!==undefined)n++;if(v===0)z++})});return n>=673&&(S.mahPosV===2||!z)}
 function zsDays(sel,attr){var order=[1,2,3,4,5,6,0];return '<div class="zs-days">'+order.map(function(d){var on=sel.indexOf(d)>=0;return '<button type="button" class="zs-day'+(on?' on':'')+'" data-act="'+attr+'" data-id="'+d+'" aria-pressed="'+on+'">'+GUNK[d]+'</button>'}).join("")+'</div>'}
 function zsPanel(){var z=ZS(),h="",prog='<div class="brushnote" id="mp-prog"'+(MP.run?'':' hidden')+'>⏳ Mahallelerin haritadaki yerleri hazırlanıyor: <b>'+MP.i+' / '+MP.n+'</b></div>';
  if(z.mode==="draw"||z.mode==="redraw"){var n=(z.poly||[]).length;
@@ -2398,13 +2400,13 @@ function zsPanel(){var z=ZS(),h="",prog='<div class="brushnote" id="mp-prog"'+(M
  if((z.mode==="sel"||z.mode==="edit")&&zoneBy(z.sel)){var Z=zoneBy(z.sel),P=z.mode==="edit"?z.poly:(S.zonePoly||{})[Z.name],L2=P?zsMahIn(P):[],cur=[];ILCELER().forEach(function(il){sak()[il].forEach(function(m){if(zoneOfIM(il,m)===Z.name)cur.push({il:il,m:m,z:Z.name})})});
   return '<div class="zs-step"><div class="row" style="justify-content:space-between;align-items:center"><b style="display:flex;align-items:center;gap:8px"><i class="zdot" style="background:'+zColor(Z.name)+'"></i>Bölge</b><button class="btn ghost small" data-act="zs-back">← Bütün bölgeler</button></div><label class="f">Adı<input class="inp" id="zs-rename" value="'+esc(Z.name)+'" autocomplete="off"></label><div class="f"><span>Teslimat günleri <small class="note">(dokununca hemen kaydedilir)</small></span>'+zsDays(Z.days,"zs-sday")+'</div>'+
    (z.mode==="edit"?'<div class="brushnote">Haritadaki köşeleri sürükleyin. Köşe eklemek için kenarın ortasındaki küçük noktayı çekin.</div><div class="f"><span>Yeni sınırın içindeki mahalleler <b>'+L2.length+'</b></span><div class="zs-list">'+zsMahHtml(L2,Z.name)+'</div></div><div class="row zs-act" style="gap:8px"><button class="btn" data-act="zs-edit-save">Yeni sınırı kaydet</button><button class="btn ghost" data-act="zs-edit-cancel">Vazgeç</button></div>':
-   '<div class="f"><span>Bağlı mahalleler <b>'+cur.length+'</b></span><div class="zs-list">'+zsMahHtml(cur,Z.name)+'</div></div><div class="row" style="gap:8px;flex-wrap:wrap">'+(P?'<button class="btn ghost small" data-act="zs-edit">✏️ Sınırı düzenle</button>':'')+'<button class="btn ghost small" data-act="zs-redraw">'+(P?'Yeniden çiz':'✏️ Sınırını haritada çiz')+'</button><button class="btn ghost small zs-del" data-act="zs-del">Bölgeyi sil</button></div>')+'</div>'+prog}
+   '<div class="f"><span>Bağlı mahalleler <b>'+cur.length+'</b> <small class="note">(× ile çıkarabilirsiniz)</small></span><div class="zs-list">'+zsMahHtml(cur,Z.name,1)+'</div></div><div class="f"><span>Eksik mahalle ekle</span><input class="inp" id="zs-addq" type="search" autocomplete="off" placeholder="Mahalle adı yazın, ör. Korucuk" value="'+esc(z.addq||"")+'"><div class="mahres" id="zs-addres">'+zsAddRes()+'</div></div><div class="row" style="gap:8px;flex-wrap:wrap">'+(P?'<button class="btn ghost small" data-act="zs-edit">✏️ Sınırı düzenle</button>':'')+'<button class="btn ghost small" data-act="zs-redraw">'+(P?'Yeniden çiz':'✏️ Sınırını haritada çiz')+'</button><button class="btn ghost small zs-del" data-act="zs-del">Bölgeyi sil</button></div>')+'</div>'+prog}
  z.mode="idle";
  h='<button class="btn zs-new" data-act="zs-new">＋ Yeni bölge çiz</button>';
  h+=S.zones.length?'<div class="zs-zones">'+S.zones.map(function(Z){var n=0;ILCELER().forEach(function(il){sak()[il].forEach(function(m){if(zoneOfIM(il,m)===Z.name)n++})});return '<button class="zs-zone" data-act="zs-pick" data-id="'+esc(Z.name)+'" style="--zc:'+zColor(Z.name)+'"><i></i><span><b>'+esc(Z.name)+'</b><small>'+(Z.days.length?sortDays(Z.days).map(function(d){return GUNK[d]}).join(", "):'<em>gün seçilmedi</em>')+' · '+n+' mahalle'+((S.zonePoly||{})[Z.name]?'':' · <em>sınır çizilmedi</em>')+'</small></span></button>'}).join("")+'</div>':'<p class="note">Henüz bölge yok. “Yeni bölge çiz” ile haritada ilk bölgenizi çizin.</p>';
  h+='<label class="switch" style="margin-top:4px"><input type="checkbox" data-act="zs-mah"'+(z.showMah?' checked':'')+'> Mahalleleri haritada göster</label>';
  return h+prog}
-function aZones(){ZS();if(GM.ok&&!MP.run&&!mpReady())setTimeout(function(){mpRun(zsRefresh)},300);
+function aZones(){ZS();if(GM.ok&&!MP.run&&!mpReady())setTimeout(function(){mpRun(function(){var t=0;Object.keys(S.zonePoly||{}).forEach(function(z){if(zoneBy(z))t+=zoneMahSync(z)});save();zsRefresh()})},300);
  return '<div class="box zstudio"><h2>Teslimat bölgeleri</h2><p class="sub">Haritada bölgenizin sınırını çizin, adını ve teslimat günlerini seçin. İçinde kalan mahalleler o bölgeye kendiliğinden bağlanır ve sitedeki “Teslimat günleri” kutusunda yazar. Haritadaki bir bölgeye tıklayarak onu açabilirsiniz.</p><div class="zs-grid"><div class="zs-mapw"><div id="zsmap">'+(GM.ok?'':'<p class="note" style="padding:20px">Harita yükleniyor…</p>')+'</div></div><div class="zs-side" id="zs-side">'+zsPanel()+'</div></div></div>'+mahBoard()+
  '<div class="box"><h2>Tatil / kapalı gün</h2><p class="sub">Bayram gibi günlerde bir günü tamamen kapatabilirsiniz. Gerçek sürümde takvimden seçilir.</p><span class="chip c-mute">Örnek: 1. Gün Kurban Bayramı · kapalı</span></div>';
 }
@@ -2417,7 +2419,7 @@ function zsApplyPoly(name,P){S.zonePoly=S.zonePoly||{};S.zonePoly[name]=P.map(fu
  var n=zoneMahSync(name);save();if(!mpReady())mpRun(function(){var n2=zoneMahSync(name);save();zsRefresh();toast(name+": "+n2+" mahalle bağlandı.")});return {mv:mv,n:n}}
 function zoneRename(a,b){var Z=zoneBy(a);if(!Z)return;Z.name=b;S.customers.forEach(function(c){if(c.zone===a)c.zone=b});S.orders.forEach(function(o){if(o.zone===a)o.zone=b});
  Object.keys(S.ilMah||{}).forEach(function(k){if(S.ilMah[k]===a)S.ilMah[k]=b});Object.keys(S.ilceZone||{}).forEach(function(k){if(S.ilceZone[k]===a)S.ilceZone[k]=b});
- if(S.zonePoly&&S.zonePoly[a]){S.zonePoly[b]=S.zonePoly[a];delete S.zonePoly[a]}if(S.draft.brush===a)S.draft.brush=b}
+ if(S.zonePoly&&S.zonePoly[a]){S.zonePoly[b]=S.zonePoly[a];delete S.zonePoly[a]}if(S.zoneMan&&S.zoneMan[a]){S.zoneMan[b]=S.zoneMan[a];delete S.zoneMan[a]}if(S.draft.brush===a)S.draft.brush=b}
 function mountZS(el){var h=gHost("zs",el,{zoom:10});var z=ZS();
  if(h.fresh){h.dr=[];h.rb=null;
   h.map.addListener("click",function(e){var z=ZS();if(z.mode!=="draw"&&z.mode!=="redraw")return;z.poly=(z.poly||[]).concat([[e.latLng.lat(),e.latLng.lng()]]);zsDraw();zsSide()});
@@ -3420,22 +3422,31 @@ function mountMaps(){mountPick();mountTrack();var zsel=document.getElementById("
  ZMAP.on("click",function(e){if(!S.draft.drawing)return;S.draft.poly=(S.draft.poly||[]).concat([[e.latlng.lat,e.latlng.lng]]);drawZLayer();var ctl=document.getElementById("zctl");if(ctl){var tmp=document.createElement("div");tmp.innerHTML=zmapPanel();var nc=tmp.querySelector("#zctl");if(nc)ctl.innerHTML=nc.innerHTML}})}
 var MP={run:false,i:0,n:0};
 function mpProg(){var el=document.getElementById("mp-prog");if(!el)return;if(!MP.run&&document.getElementById("zs-side")){setTimeout(zsRefresh,50)}el.hidden=!MP.run;el.innerHTML='⏳ Mahallelerin haritadaki yerleri hazırlanıyor: <b>'+MP.i+' / '+MP.n+'</b>. Bu işlem sadece bir kez yapılır; sayfayı kapatmayın.'}
-function mpGeo(il,m){var q=m+" Mahallesi, "+il+", Sakarya";
- if(GM.ok)return new Promise(function(res){GM.geo=GM.geo||new google.maps.Geocoder();GM.geo.geocode({address:q+", Türkiye",region:"tr",componentRestrictions:{country:"TR"}},function(r,st){if(st==="OVER_QUERY_LIMIT"){res(null);return}if(st!=="OK"||!r||!r[0]){res(0);return}var x=r[0],c=x.address_components||[],ty=x.types||[];
-  if(gmComp(c,"administrative_area_level_1").toLocaleLowerCase("tr").indexOf("sakarya")<0){res(0);return}
-  var fine=ty.some(function(t){return ["neighborhood","administrative_area_level_4","administrative_area_level_5","sublocality","sublocality_level_1","route","premise","street_address","point_of_interest"].indexOf(t)>=0});
-  if(!fine){res(0);return}var l=x.geometry.location;res([+l.lat().toFixed(5),+l.lng().toFixed(5)])})});
- return geoQuery(q,1).then(function(j){var x=j&&j[0];return x?[+(+x.lat).toFixed(5),+(+x.lon).toFixed(5)]:0},function(){return null})}
+function mpGeo(il,m){var q=m+" Mahallesi, "+il+", Sakarya",nk=rtNorm(m),ik=rtNorm(il);
+ function osm(){return geoQuery(m+", "+il+", Sakarya",1).then(function(j){var x=j&&j[0];if(!x)return 0;var la=+x.lat,lo=+x.lon;if(la<40.3||la>41.3||lo<29.8||lo>31.0)return 0;return [+la.toFixed(5),+lo.toFixed(5)]},function(){return 0})}
+ if(!GM.ok)return osm();
+ return new Promise(function(res){GM.geo=GM.geo||new google.maps.Geocoder();GM.geo.geocode({address:q+", Türkiye",region:"tr",componentRestrictions:{country:"TR"}},function(r,st){if(st==="OVER_QUERY_LIMIT"){res(null);return}if(st!=="OK"||!r||!r[0]){osm().then(res);return}
+  var hit=null;r.some(function(x){var c=x.address_components||[],ty=x.types||[];if(gmComp(c,"administrative_area_level_1").toLocaleLowerCase("tr").indexOf("sakarya")<0)return false;
+   var l2=gmComp(c,"administrative_area_level_2");if(l2&&rtNorm(l2)!==ik)return false;
+   var fine=ty.some(function(t){return ["neighborhood","administrative_area_level_4","administrative_area_level_5","sublocality","sublocality_level_1","route","premise","street_address","point_of_interest"].indexOf(t)>=0});
+   var nameOk=c.some(function(k){var t=k.types||[];return (t.indexOf("locality")>=0||t.indexOf("neighborhood")>=0||t.indexOf("administrative_area_level_4")>=0||t.indexOf("sublocality")>=0)&&rtNorm(mahStrip(k.longText||k.long_name||"")).indexOf(nk)===0});
+   var village=ty.indexOf("locality")>=0&&nameOk;
+   if(fine||village){hit=x;return true}return false});
+  if(!hit){osm().then(res);return}var l=hit.geometry.location;res([+l.lat().toFixed(5),+l.lng().toFixed(5)])})})}
 function mpRun(then){S.mahPos=S.mahPos||{};if(MP.run){MP.after=(MP.after||[]).concat([then]);return}
- var L=[];ILCELER().forEach(function(il){sak()[il].forEach(function(m){if(S.mahPos[imKey(il,m)]===undefined)L.push([il,m])})});
+ var retry=S.mahPosV!==2,L=[];ILCELER().forEach(function(il){sak()[il].forEach(function(m){var v=S.mahPos[imKey(il,m)];if(v===undefined||(retry&&v===0))L.push([il,m])})});if(retry&&!L.length)S.mahPosV=2;
  if(!L.length){then&&then();return}
  if(!GM.ok&&GM.loading){setTimeout(function(){mpRun(then)},800);return}
  MP.run=true;MP.i=0;MP.n=L.length;MP.after=[then];mpProg();var gap=GM.ok?120:1100,tries=0;
- (function nx(){if(MP.i>=L.length){MP.run=false;save();mpProg();var A=MP.after||[];MP.after=[];A.forEach(function(f){f&&f()});return}
+ (function nx(){if(MP.i>=L.length){MP.run=false;S.mahPosV=2;save();mpProg();var A=MP.after||[];MP.after=[];A.forEach(function(f){f&&f()});return}
   var it=L[MP.i];mpGeo(it[0],it[1]).then(function(r){if(r===null&&tries<3){tries++;setTimeout(nx,2000);return}tries=0;S.mahPos[imKey(it[0],it[1])]=r||0;MP.i++;if(MP.i%40===0)save();mpProg();setTimeout(nx,gap)})})()}
+function zMan(z){S.zoneMan=S.zoneMan||{};var o=S.zoneMan[z]=S.zoneMan[z]||{add:[],rem:[]};o.add=o.add||[];o.rem=o.rem||[];return o}
 function zoneMahSync(z){var P=(S.zonePoly||{})[z];if(!P||P.length<3)return 0;S.ilMah=S.ilMah||{};S.ilceZone=S.ilceZone||{};var n=0;
  Object.keys(S.ilMah).forEach(function(k){if(S.ilMah[k]===z)delete S.ilMah[k]});Object.keys(S.ilceZone).forEach(function(k){if(S.ilceZone[k]===z)delete S.ilceZone[k]});
- Object.keys(S.mahPos||{}).forEach(function(k){var q=S.mahPos[k];if(q&&q.length===2&&pip(q,P)){S.ilMah[k]=z;n++}});return n}
+ Object.keys(S.mahPos||{}).forEach(function(k){var q=S.mahPos[k];if(q&&q.length===2&&pip(q,P)){var own=Object.keys(S.zoneMan||{}).some(function(o){return o!==z&&zoneBy(o)&&(S.zoneMan[o].add||[]).indexOf(k)>=0});if(!own){S.ilMah[k]=z;n++}}});
+ var M=zMan(z);M.rem.forEach(function(k){if(S.ilMah[k]===z){delete S.ilMah[k];n--}});M.add.forEach(function(k){if(S.ilMah[k]!==z)n++;S.ilMah[k]=z});return Math.max(0,n)}
+function zsManAdd(z,k){Object.keys(S.zoneMan||{}).forEach(function(o){if(o===z)return;var O=zMan(o);O.add=O.add.filter(function(x){return x!==k});if(O.rem.indexOf(k)<0&&S.ilMah[k]===o)O.rem.push(k)});var M=zMan(z);M.rem=M.rem.filter(function(x){return x!==k});if(M.add.indexOf(k)<0)M.add.push(k);S.ilMah[k]=z}
+function zsManRem(z,k){var M=zMan(z);M.add=M.add.filter(function(x){return x!==k});if(M.rem.indexOf(k)<0)M.rem.push(k);if(S.ilMah[k]===z)delete S.ilMah[k]}
 function zoneMahNames(z){var out=[];ILCELER().forEach(function(il){var A=sak()[il].filter(function(m){return zoneOfIM(il,m)===z});if(A.length)out.push([il,A])});return out}
 function polyApply(){var br=S.draft.brush,P=S.draft.poly||[];if(!br||P.length<3)return;var ins=polyInside(P),mv=0,mz={};S.zonePoly=S.zonePoly||{};S.zonePoly[br]=P.map(function(q){return [+q[0].toFixed(5),+q[1].toFixed(5)]});
  ins.forEach(function(c){if(c.zone!==br){c.zone=br;mv++;S.orders.forEach(function(o){if(o.cid===c.id&&o.status==="bekliyor")o.zone=br})}var mn=c.mahalle||mahOf(c.street);if(mn){var k=mahKey(mn);mz[k]=mz[k]||{n:0,name:mn};mz[k].n++}});
@@ -3574,6 +3585,8 @@ document.addEventListener("click",function(e){
   case "pin-open":openPin(id);break;
   case "geo-run":geoRun(id);break;
   case "mb-tog":S.draft.mbOpen=!S.draft.mbOpen;break;
+  case "zs-madd":var zm=ZS();if(!zoneBy(zm.sel))break;var nmk=id;zsManAdd(zm.sel,nmk);zm.addq="";save();zsRefresh();toast("Mahalle "+zm.sel+" bölgesine eklendi.");break;
+  case "zs-mrem":var zm2=ZS();if(!zoneBy(zm2.sel))break;zsManRem(zm2.sel,id);save();zsRefresh();toast("Mahalle "+zm2.sel+" bölgesinden çıkarıldı.");break;
   case "zs-new":var zn=ZS();zn.mode="draw";zn.poly=[];zn.name="";zn.days=[];zn.sel="";zsRefresh();break;
   case "zs-undo":ZS().poly.pop();zsDraw();zsSide();break;
   case "zs-close":zsCloseShape();break;
@@ -3589,7 +3602,7 @@ document.addEventListener("click",function(e){
   case "zs-edit-cancel":var zx=ZS();zx.mode="sel";zx.poly=[];zsRefresh();break;
   case "zs-edit-save":var zy=ZS();if((zy.poly||[]).length<3)break;var rs2=zsApplyPoly(zy.sel,zy.poly);zy.mode="sel";zy.poly=[];zsRefresh();var y52=window.scrollY;render();window.scrollTo(0,y52);toast(zy.sel+" sınırı kaydedildi: "+rs2.n+" mahalle"+(rs2.mv?", "+rs2.mv+" kişi bu bölgeye taşındı":"")+".");break;
   case "zs-del":var zw=ZS(),Zd=zoneBy(zw.sel);if(!Zd)break;var nc=S.customers.filter(function(c){return c.zone===Zd.name}).length;if(!confirm("“"+Zd.name+"” bölgesi silinsin mi?\n\nBağlı mahalleler bölgesiz kalır"+(nc?" ve "+nc+" kişi yeni bir bölgeye bağlanana kadar teslimat günü göremez":"")+". Bu işlem geri alınamaz."))break;
-   var zi=S.zones.indexOf(Zd);S.zones.splice(zi,1);if(S.zonePoly)delete S.zonePoly[Zd.name];Object.keys(S.ilMah||{}).forEach(function(k){if(S.ilMah[k]===Zd.name)delete S.ilMah[k]});Object.keys(S.ilceZone||{}).forEach(function(k){if(S.ilceZone[k]===Zd.name)delete S.ilceZone[k]});zw.mode="idle";zw.sel="";save();var y53=window.scrollY;render();window.scrollTo(0,y53);toast(Zd.name+" silindi.");break;
+   var zi=S.zones.indexOf(Zd);S.zones.splice(zi,1);if(S.zonePoly)delete S.zonePoly[Zd.name];if(S.zoneMan)delete S.zoneMan[Zd.name];Object.keys(S.ilMah||{}).forEach(function(k){if(S.ilMah[k]===Zd.name)delete S.ilMah[k]});Object.keys(S.ilceZone||{}).forEach(function(k){if(S.ilceZone[k]===Zd.name)delete S.ilceZone[k]});zw.mode="idle";zw.sel="";save();var y53=window.scrollY;render();window.scrollTo(0,y53);toast(Zd.name+" silindi.");break;
   case "poly-start":S.draft.drawing=true;S.draft.poly=[];softRender();break;
   case "poly-undo":(S.draft.poly||[]).pop();softRender();break;
   case "poly-cancel":S.draft.drawing=false;S.draft.poly=[];softRender();break;
@@ -3704,7 +3717,7 @@ function rerenderForm(){var y=window.scrollY;render();window.scrollTo(0,y)}
 function updateCart(){var tc=document.getElementById("tb-cart");if(tc){var on=tc.querySelector("i"),old=on?+on.textContent:0;tc.innerHTML=topCartInner();if(cartCount()>old){tc.classList.remove("bump");void tc.offsetWidth;tc.classList.add("bump")}}var p=document.getElementById("c-products");if(p){p.innerHTML=productCards();try{if(view==="musteri")dzApply()}catch(e){}}var b=document.getElementById("c-bar");if(b)b.innerHTML=barInner();var shv=document.getElementById("c-sheet");if(shv){var st2=shv.querySelector(".sheet");var sc=st2?st2.scrollTop:0;shv.innerHTML=sheetHTML();var st3=shv.querySelector(".sheet");if(st3){st3.classList.add("noanim");st3.scrollTop=sc}}var s=document.getElementById("c-summary");if(s)s.innerHTML=summaryInner();save()}
 
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="f-mahq"){e.preventDefault();var fb=document.querySelector("#mah-res [data-act=mah-pick]");if(fb)fb.click()}});
-document.addEventListener("input",function(e){var t0=e.target;if(t0&&t0.id==="zs-name"){ZS().name=t0.value;return}
+document.addEventListener("input",function(e){var t0=e.target;if(t0&&t0.id==="zs-name"){ZS().name=t0.value;return}if(t0&&t0.id==="zs-addq"){ZS().addq=t0.value;var ar=document.getElementById("zs-addres");if(ar)ar.innerHTML=zsAddRes();return}
  if(t0.dataset&&t0.dataset.text){var tk0=t0.dataset.text,tv0=t0.value;S.texts[tk0]=(tv0.trim()===TEXT_DEF[tk0]||!tv0.trim())?"":tv0;pvKick();if(adminTab==="gorunum")refreshPub();return}
  if(t0.dataset&&t0.dataset.pd&&t0.type!=="checkbox"){var tp0=edT();tp0.prod=tp0.prod||{};var o0=Object.assign({},tp0.prod[t0.dataset.pd]);o0[t0.dataset.pk]=t0.value;tp0.prod[t0.dataset.pd]=o0;pvKick();refreshPub();return}
  if(t0.dataset&&t0.dataset.look&&t0.type==="range"&&t0.dataset.look.indexOf("bg")!==0){edT()[t0.dataset.look]=+t0.value;var lb0=document.getElementById("edv-"+t0.dataset.look);if(lb0)lb0.textContent=t0.value+(t0.dataset.unit||"");pvKick(120);return}
