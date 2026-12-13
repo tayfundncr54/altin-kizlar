@@ -1119,6 +1119,18 @@ table.xl tbody tr:hover td{background:color-mix(in srgb,var(--accent) 7%,var(--s
 @media (hover:hover){.site .prod:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.14)}}
 @media (max-width:620px){.gtabs{width:100%;border-radius:15px}.gtabs button{padding:9px 13px!important}}
 @media (prefers-reduced-motion:reduce){.panel.pg-in>*{animation:none!important}.kpis>*:hover{transform:none}}
+/* --- müşteri adına sipariş: ferah düzen --- */
+.aoform{display:grid;gap:14px}
+.aorow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;max-width:760px}
+.aoprods{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.aop{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .2s,box-shadow .2s;min-width:0}
+.aop:focus-within{border-color:var(--brand,#2f7d4f);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand,#2f7d4f) 18%,transparent)}
+.aop.off{opacity:.55}
+.aon{font-weight:800;font-size:14px;line-height:1.25}
+.aos{font-size:12px;color:var(--muted);margin-bottom:6px}
+.aop .inp{padding:7px 10px;text-align:center;font-weight:800}
+.aofoot{display:flex;justify-content:flex-end}
+@media(max-width:560px){.aorow{grid-template-columns:1fr}.aoprods{grid-template-columns:1fr 1fr}.aofoot .btn{width:100%}}
 </style>
 
 </head>
@@ -2437,8 +2449,8 @@ function aOrders(){
  var cs=S.customers.slice().sort(function(a,b){return a.name.localeCompare(b.name,"tr")});
  var d=S.draft.adm||{};
  var h='<div class="box"><h2>Müşteri adına sipariş gir</h2><p class="sub">Telefonla veya WhatsApp\'tan sipariş veren müşteriler için. Sipariş aynı listeye ve aynı rotaya girer.</p>'+
- '<form id="adm-order" style="display:grid;gap:12px"><div class="grid2"><label class="f">Müşteri<select class="inp" id="ao-c">'+cs.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+' · '+esc(c.zone)+'</option>'}).join("")+'</select></label><label class="f">Ödeme<select class="inp" id="ao-pay"><option value="kapida">Kapıda nakit</option><option value="havale">Havale / EFT</option></select></label></div>'+
- '<div class="grid2">'+S.products.map(function(p){return '<label class="f">'+esc(p.name)+' · '+esc(p.size)+' <span class="h">Stok: '+avail(S,p)+'</span><input class="inp num" type="number" min="0" max="'+avail(S,p)+'" value="0" id="ao-'+p.id+'"></label>'}).join("")+'</div><button class="btn" type="submit">Siparişi kaydet</button></form></div>';
+ '<form id="adm-order" class="aoform"><div class="aorow"><label class="f">Müşteri<select class="inp" id="ao-c">'+cs.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+' · '+esc(c.zone)+'</option>'}).join("")+'</select></label><label class="f">Ödeme<select class="inp" id="ao-pay"><option value="kapida">Kapıda nakit</option><option value="havale">Havale / EFT</option></select></label></div>'+
+ '<div class="aoprods">'+S.products.map(function(p){var av=avail(S,p);return '<label class="aop'+(av<=0?' off':'')+'"><span class="aon">'+esc(p.name)+'</span><span class="aos">'+esc(p.size)+' · Stok <b class="num">'+av+'</b></span><input class="inp num" type="number" min="0" max="'+av+'" value="0" id="ao-'+p.id+'"'+(av<=0?' disabled':'')+'></label>'}).join("")+'</div><div class="aofoot"><button class="btn" type="submit">Siparişi kaydet</button></div></form></div>';
  var up=S.orders.filter(function(o){return o.abs>=S.demo.abs}).sort(function(a,b){return a.abs-b.abs||a.no-b.no});
  var days={};up.forEach(function(o){(days[o.abs]=days[o.abs]||[]).push(o)});
  Object.keys(days).forEach(function(a){var nb=days[a].filter(function(o){return o.status==="bekliyor"}).length;h+='<div class="box"><div class="row" style="justify-content:space-between"><h2>'+dayLabel(+a)+(+a===S.demo.abs?' · bugün':'')+'</h2>'+(nb?'<button class="btn small routinbtn" data-act="routin-dl" data-id="'+a+'">⬇ Routin dosyası ('+nb+' durak)</button>':'')+'</div>'+orderRows(days[a],true)+'</div>'});
