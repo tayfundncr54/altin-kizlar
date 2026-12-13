@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
+<meta name="build" content="1797204145">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -4308,6 +4309,13 @@ window.addEventListener("hashchange",route);
 route();
 startSite();
 })();
+</script>
+<script>
+/* Yeni sürüm kontrolü: sayfa eskiyse alt tarafta düğme çıkarır; kullanıcının yazdığı bir şeyi kendiliğinden yenilemez. */
+(function(){var cur=(document.querySelector('meta[name=build]')||{}).content,shown=false;if(!cur||location.protocol==="file:")return;
+function bar(){if(shown)return;shown=true;var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;background:#1f2a24;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center;font:600 14px system-ui,sans-serif;max-width:92vw";d.innerHTML='<span>Sitenin yeni sürümü hazır.</span><button type="button" style="background:#f0b429;color:#1f2a24;border:0;border-radius:10px;padding:7px 12px;font:700 14px system-ui,sans-serif;cursor:pointer">Yenile</button><button type="button" aria-label="Kapat" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer">×</button>';var b=d.querySelectorAll("button");b[0].onclick=function(){location.reload()};b[1].onclick=function(){d.remove()};document.body.appendChild(d)}
+function chk(){if(document.hidden)return;fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/<meta name="build" content="(\d+)"/.exec(t);if(m&&m[1]!==cur)bar()}).catch(function(){})}
+setTimeout(chk,4000);setInterval(chk,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});})();
 </script>
 </body>
 </html>
