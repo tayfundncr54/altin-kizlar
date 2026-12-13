@@ -1702,7 +1702,16 @@ function track(ev){S.stats=S.stats||{};S.stats[ev]=(S.stats[ev]||0)+1}
 function setView(v){if(v==="musteri"&&view!=="musteri"){track("visit");S.cartTracked=false}view=v;document.querySelectorAll(".views a").forEach(function(a){a.setAttribute("aria-current",a.dataset.view===v?"page":"false")});render();window.scrollTo(0,0)}
 var rendering=false;
 var TABANIM=0;
-function render(){
+var COMPOSING=false,RPEND=false;
+document.addEventListener("compositionstart",function(){COMPOSING=true},true);
+document.addEventListener("compositionend",function(){COMPOSING=false;if(RPEND){RPEND=false;setTimeout(function(){render()},0)}},true);
+function render(){if(COMPOSING){RPEND=true;return}
+ var ae=document.activeElement,ok=ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA")&&!/^(checkbox|radio|range|file|button)$/.test(ae.type||"")&&(ae.id||(ae.dataset&&(ae.dataset.draft||ae.dataset.admsubq))),sel=null;
+ if(ok){try{sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}}
+ renderCore();
+ if(ok&&!document.body.contains(ae)){var q=ae.id?document.getElementById(ae.id):(ae.dataset.draft?document.querySelector('[data-draft="'+ae.dataset.draft+'"]'):document.querySelector('[data-admsubq="'+ae.dataset.admsubq+'"][data-p="'+ae.dataset.p+'"]'));
+  if(q&&q!==ae&&q.tagName===ae.tagName&&q.value===ae.value&&q.parentNode){q.parentNode.replaceChild(ae,q);try{ae.focus({preventScroll:true});if(sel&&sel[0]!=null)ae.setSelectionRange(sel[0],sel[1])}catch(e){}}}}
+function renderCore(){
  if(rendering){setTimeout(render,0);return}
  try{var pr0=pRatio(),pq=pr0.split("/");document.documentElement.style.setProperty("--pratio",pr0);document.documentElement.style.setProperty("--pratio-n",(+pq[0]/+pq[1]).toFixed(4))}catch(e){}
  rendering=true;try{renderNow()}finally{rendering=false}
@@ -2544,6 +2553,7 @@ function zsApplyPoly(name,P){S.zonePoly=S.zonePoly||{};S.zonePoly[name]=P.map(fu
  polyInside(P).forEach(function(c){if(c.zone!==name){c.zone=name;mv++;S.orders.forEach(function(o){if(o.cid===c.id&&o.status==="bekliyor")o.zone=name})}});
  var Z=zoneBy(name);if(Z){var cc=zsCenter(P);Z.lat=cc.lat;Z.lng=cc.lng}
  var n=zoneMahSync(name);save();if(!mpReady())mpRun(function(){var n2=zoneMahSync(name);save();zsRefresh();toast(name+": "+n2+" mahalle bağlandı.")});return {mv:mv,n:n}}
+function custPropagate(c){var n=0;S.orders.forEach(function(o){if(o.cid!==c.id||o.status!=="bekliyor")return;if(o.abs<S.demo.abs)return;var ch=false;["name","phone","zone","street","bina","blok","daire","tarif","lat","lng"].forEach(function(k){if(c[k]!==undefined&&o[k]!==c[k]){o[k]=c[k];ch=true}});if(ch)n++;var z=zoneBy(c.zone);if(!o.sub&&z&&z.days.indexOf(wd(o.abs))<0){var nd=nextDelivery(c.zone);if(nd!==null)o.abs=nd}});try{S.subs.forEach(function(x){if(x.cid===c.id){var z2=zoneBy(c.zone);if(z2&&z2.days.indexOf(x.day)<0){var nd2=nextDelivery(c.zone);if(nd2!==null)x.day=wd(nd2)}}});genSubs(S.demo.abs)}catch(e){}return n}
 function zoneRename(a,b){var Z=zoneBy(a);if(!Z)return;Z.name=b;S.customers.forEach(function(c){if(c.zone===a)c.zone=b});S.orders.forEach(function(o){if(o.zone===a)o.zone=b});
  Object.keys(S.ilMah||{}).forEach(function(k){if(S.ilMah[k]===a)S.ilMah[k]=b});Object.keys(S.ilceZone||{}).forEach(function(k){if(S.ilceZone[k]===a)S.ilceZone[k]=b});
  if(S.zonePoly&&S.zonePoly[a]){S.zonePoly[b]=S.zonePoly[a];delete S.zonePoly[a]}if(S.zoneMan&&S.zoneMan[a]){S.zoneMan[b]=S.zoneMan[a];delete S.zoneMan[a]}if(S.draft.brush===a)S.draft.brush=b}
@@ -3937,7 +3947,7 @@ document.addEventListener("click",function(e){
    var dup=np.length===10&&S.customers.filter(function(x){return x.id!==ec.id&&phDigits(x.phone)===np})[0];if(dup){er.textContent="Bu numara zaten kayıtlı: "+dup.name+".";break}
    var op=phDigits(ec.phone);if(op.length===10&&op!==np&&DB){DB.doc("phonebook/"+op).delete().catch(function(){});if(synced.p)delete synced.p[op]}
    var ps9=posFromText(document.getElementById("ce-pos").value);if(ps9&&ps9!=="short"&&(ec.noPos||ec.lat==null||Math.abs(+ec.lat-ps9.lat)>1e-6||Math.abs(+ec.lng-ps9.lng)>1e-6))setCustPos(ec,ps9,true);
-   ec.name=nm9;ec.phone=np.length===10?"0"+fmtPhone(np):"";ec.zone=document.getElementById("ce-zone").value;ec.mahalle=gv("mahalle");ec.street=gv("street");ec.bina=gv("bina");ec.blok=gv("blok");ec.daire=gv("daire");ec.note=gv("note");
+   ec.name=nm9;ec.phone=np.length===10?"0"+fmtPhone(np):"";ec.zone=document.getElementById("ce-zone").value;ec.mahalle=gv("mahalle");ec.street=gv("street");ec.bina=gv("bina");ec.blok=gv("blok");ec.daire=gv("daire");ec.note=gv("note");custPropagate(ec);
    S.draft.cedit="";save();render();toast(ec.name+": bilgiler kaydedildi.");break;
   case "cfilter":S.draft.cfilter=id;var y5=window.scrollY;render();window.scrollTo(0,y5);break;
   case "ctool":var cur=S.draft.ctool||(rtImp?"rt":(typeof pasteRows!=="undefined"&&pasteRows.length)?"paste":"");S.draft.ctool=cur===id?"__none":id;var y6=window.scrollY;render();window.scrollTo(0,y6);break;
@@ -4095,7 +4105,7 @@ document.addEventListener("input",function(e){var t0=e.target;if(t0&&t0.id==="zs
  var t=e.target;
  if(t.id==="f-phone"||t.id==="al-phone"){var f=fmtPhone(t.value);if(t.value!==f){t.value=f;try{t.setSelectionRange(f.length,f.length)}catch(_){}}}
  if(t.dataset.draft){S.draft[t.dataset.draft]=t.type==="checkbox"?t.checked:t.value;
-  if(/^(subq|csearch|cmpq)$/.test(t.dataset.draft)&&t.dataset.rerender==="admin"){liveRender(t);return}
+  if(t.dataset.rerender==="admin"&&/^(search|text|)$/.test(t.type)){liveRender(t);return}
   if(t.dataset.draft==="phone"){var kc=knownCust(),prev=S.draft._kc||"",pv=phValid(t.value),ppv=!!S.draft._phv;S.draft._kc=kc?kc.id:"";S.draft._phv=pv;
    if(prev!==S.draft._kc||pv!==ppv){if(kc){S.draft.alt=false;S.draft.note=kc.note||""}rerenderForm();var ph=document.getElementById("f-phone");if(ph){ph.focus();ph.setSelectionRange(ph.value.length,ph.value.length)}return}}
   if(t.dataset.draft==="street"){S.draft.streetAuto=false;S.draft.revSug=""}if((t.dataset.draft==="street"||t.dataset.draft==="bina")&&document.getElementById("lpick")){schedAddrFind(GM.ok?1800:1300);if(t.dataset.draft==="street"&&GM.ok){clearTimeout(GM.acT);GM.acT=setTimeout(acRun,350)}}
