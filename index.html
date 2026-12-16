@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797351160">
+<meta name="build" content="1797434026">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -169,7 +169,7 @@ p.tk{font-size:calc(16px*var(--fs,1))}
 .qty button.plus{background:var(--s-accent);color:var(--s-accent-fg);border-color:var(--s-accent)}
 .qty output{min-width:34px;text-align:center;font-size:22px;font-weight:800}
 .soldout{font-weight:800;color:var(--s-muted)}
-.stockline{font-size:13px;color:var(--s-muted)}
+.stockline{font-size:13px;font-weight:700;color:#d62828}.pinfo dd.lowstk{color:#d62828;font-weight:700}
 .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--s-bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--s-line);color:var(--s-fg)}
 .tb-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding-block:8px}
 .tb-brand{display:flex;align-items:center;gap:8px;border:0;background:none;color:inherit;font-family:var(--f-display);font-size:clamp(17px,4.4vw,22px);font-weight:800;letter-spacing:.2px;padding:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1973,7 +1973,7 @@ function sheetHTML(){var sh=S.draft.sheet;if(!sh)return "";var body="";
   body='<div class="sh-head"><h2>'+esc(p.name)+'</h2><button class="sh-x" data-act="sheet-close" aria-label="Kapat">✕</button></div><div class="pimg sh-big">'+(p.photo?'<img alt="'+esc(p.name)+'" src="'+U(p.photo)+'">':prodArt(p.id))+'</div>'+
    '<div class="row" style="justify-content:space-between;align-items:baseline"><span class="muted">'+esc(p.size)+'</span><b class="price num" style="font-size:26px">'+tl(p.price)+'</b></div>'+
    ((p.desc||ds[0])?'<p style="margin:0">'+esc(p.desc||ds[0])+'</p>':'')+
-   '<dl class="pinfo"><div><dt>Saklama</dt><dd>'+esc(p.store||ds[1])+'</dd></div><div><dt>Teslimat</dt><dd>Ücretsiz · saat '+esc(S.settings.cutoff)+'\'e kadar verilen sipariş aynı gün</dd></div><div><dt>Stok</dt><dd>'+(av>0?(av<=3?'Son '+av+' adet':'Var'):'Tükendi')+'</dd></div></dl>'+
+   '<dl class="pinfo"><div><dt>Saklama</dt><dd>'+esc(p.store||ds[1])+'</dd></div><div><dt>Teslimat</dt><dd>Ücretsiz · saat '+esc(S.settings.cutoff)+'\'e kadar verilen sipariş aynı gün</dd></div><div><dt>Stok</dt><dd'+(av>0&&av<=3?' class="lowstk"':'')+'>'+(av>0?(av<=3?'Son '+av+' adet':'Var'):'Tükendi')+'</dd></div></dl>'+
    (av<=0&&!q?'<button class="btn big" data-act="wait" data-id="'+p.id+'">'+(S.wait[p.id]?'✓ Yedek listedesiniz':'Yedek listeye yaz')+'</button>':'<div class="row" style="gap:12px"><div class="qty"><button aria-label="Azalt" data-act="dec" data-id="'+p.id+'">–</button><output class="num">'+q+'</output><button class="plus" aria-label="Artır" data-act="inc" data-id="'+p.id+'"'+(q>=av?' disabled style="opacity:.4"':'')+'>+</button></div>'+(q?'<button class="btn" style="flex:1" data-act="cart-open">Sepete git ('+cartCount()+')</button>':'<button class="btn" style="flex:1" data-act="inc" data-id="'+p.id+'">'+T("c_addcart")+'</button>')+'</div>');
  }
  return '<div class="sh-bg" data-act="sheet-close"></div><div class="sheet" role="dialog" aria-modal="true">'+body+'</div>';
@@ -2558,6 +2558,10 @@ function aOrders(){
  return h;
 }
 function stockDays(){var out=[];for(var k=0;k<21&&out.length<12;k++){var a=S.demo.abs+k;if(serviceDay(a))out.push(a)}return out}
+function poolTable(){var rows=[["Tereyağı 500 gr","butter",function(v){return v+" adet"}],["Kızartmalık peynir 1 kg","cheese",function(v){return v+" adet"}],["Yumurta","egg",function(v){return eggText(Math.max(0,v))}]];
+ S.products.filter(isCustomProd).forEach(function(p){rows.push([p.name+" "+p.size,p.stock,function(v){return v+" adet"}])});
+ var any=rows.some(function(r){return subReserve(S.demo.abs,r[1])>0});
+ return '<div class="tw" style="margin-top:12px"><table class="xl"><thead><tr><th>Ürün</th><th class="n">Girdiğiniz stok</th><th class="n">Abonelere ayrılan</th><th class="n">Müşteri sitesinde kalan</th></tr></thead><tbody>'+rows.map(function(r){var st=Math.max(0,S.stock[r[1]]||0),rv=subReserve(S.demo.abs,r[1]),rm=st-rv;return '<tr><td><b>'+esc(r[0])+'</b></td><td class="n">'+r[2](st)+'</td><td class="n">'+(rv?r[2](rv):'–')+'</td><td class="n" style="font-weight:800;color:'+(rm<=0?'var(--bad)':'var(--ok)')+'">'+(rm<0?'Eksik '+r[2](-rm):r[2](rm))+'</td></tr>'}).join("")+'</tbody></table></div>'+(any?'<p class="note" style="margin:6px 0 0">Haftalık aboneler öncelikli olduğu için, onlara ayrılan miktar müşteri sitesindeki stoktan düşülür. Müşteri sitesinde "Son X adet" görünmesinin nedeni genellikle budur.</p>':'')}
 function aStock(){
  var sel=S.draft.stockDay==null?"def":S.draft.stockDay,days=stockDays();if(sel!=="def"&&days.indexOf(+sel)<0)sel="def";
  var isDef=sel==="def",a=isDef?null:+sel,own=!isDef&&S.dayStock[a]&&S.dayStock[a].milk!=null,mv=isDef?S.stock.milk:stockFor(a).milk,e=S.stock.egg;
@@ -2577,7 +2581,7 @@ function aStock(){
   '<div class="grid2"><label class="f">Tereyağı 500 gr (adet) <span class="h">Şu an: '+S.stock.butter+' adet</span><input class="inp num" type="number" min="0" data-stock="butter" value="'+S.stock.butter+'"></label>'+
   '<label class="f">Kızartmalık peynir 1 kg (adet) <span class="h">Şu an: '+S.stock.cheese+' adet</span><input class="inp num" type="number" min="0" data-stock="cheese" value="'+S.stock.cheese+'"></label>'+
   '<label class="f">Yumurta (30\'lu adet) <span class="h">Şu an: '+eggText(Math.max(0,e))+'. İki 15\'li satılınca bir 30\'lu düşer.</span><input class="inp num" type="number" min="0" data-stock="egg30" value="'+Math.floor(Math.max(0,e)/2)+'"></label></div>'+
-  '<label class="switch"><input type="checkbox" data-stock="eggHalf"'+(e%2?' checked':'')+'> Ayrıca 1 adet 15\'li var</label></div>';
+  '<label class="switch"><input type="checkbox" data-stock="eggHalf"'+(e%2?' checked':'')+'> Ayrıca 1 adet 15\'li var</label>'+poolTable()+'</div>';
  var oth=S.products.filter(isCustomProd);if(oth.length)h+='<div class="box"><h2>Diğer ürünlerin stoğu</h2><p class="sub">Yeni eklediğiniz ürünler. Satıldıkça düşer; sıfıra inince sitede "Tükendi" görünür.</p><div class="aoprods">'+oth.map(function(p){return '<label class="aop"><span class="aon">'+esc(p.name)+'</span><span class="aos">'+esc(p.size)+'</span><input class="inp num" type="number" min="0" data-ostock="'+esc(p.id)+'" value="'+Math.max(0,S.stock[p.stock]||0)+'"></label>'}).join("")+'</div></div>';
  return h+'<div class="box"><h2>Azalma uyarısı</h2><p class="sub">Stok bu sayıların altına inince panelin üstünde uyarı çıkar.</p><div class="grid2"><label class="f">Süt (litre)<input class="inp num" type="number" data-low="milk" value="'+S.low.milk+'"></label><label class="f">Tereyağı (adet)<input class="inp num" type="number" data-low="butter" value="'+S.low.butter+'"></label><label class="f">Peynir (adet)<input class="inp num" type="number" data-low="cheese" value="'+S.low.cheese+'"></label><label class="f">Yumurta (yarım 30\'lu sayısı)<input class="inp num" type="number" data-low="egg" value="'+S.low.egg+'"></label></div></div>';
 }
