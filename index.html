@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797445002">
+<meta name="build" content="1797445147">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -4047,7 +4047,7 @@ document.addEventListener("click",function(e){
    var op=phDigits(ec.phone);if(op.length===10&&op!==np&&DB){DB.doc("phonebook/"+op).delete().catch(function(){});if(synced.p)delete synced.p[op]}
    var ps9=posFromText(document.getElementById("ce-pos").value);if(ps9&&ps9!=="short"&&(ec.noPos||ec.lat==null||Math.abs(+ec.lat-ps9.lat)>1e-6||Math.abs(+ec.lng-ps9.lng)>1e-6))setCustPos(ec,ps9,true);
    var oldNote=ec.note||"";ec.name=nm9;ec.phone=np.length===10?"0"+fmtPhone(np):"";ec.zone=document.getElementById("ce-zone").value;ec.mahalle=gv("mahalle");ec.street=gv("street");ec.bina=gv("bina");ec.blok=gv("blok");ec.daire=gv("daire");ec.note=gv("note");if(oldNote!==ec.note)S.orders.forEach(function(o){if(o.cid===ec.id&&o.status==="bekliyor"&&o.abs>=S.demo.abs&&(o.note||"")===oldNote)o.note=ec.note});[].forEach.call(document.querySelectorAll("#ce-subs [data-admsubday]"),function(sel){var sb=S.subs.filter(function(x){return x.id===sel.dataset.admsubday})[0];if(sb&&sel.value!=="")sb.day=+sel.value});custPropagate(ec);
-   S.draft.cedit="";save();render();toast(ec.name+": bilgiler kaydedildi.");break;
+   var phf=document.getElementById("ce-phone");if(phf)phf.value=ec.phone;var pof=document.getElementById("ce-pos");if(pof&&ec.lat!=null&&!ec.noPos)pof.value=(+ec.lat).toFixed(6)+", "+(+ec.lng).toFixed(6);save();render();toast(ec.name+": bilgiler kaydedildi.");break;
   case "cfilter":S.draft.cfilter=id;var y5=window.scrollY;render();window.scrollTo(0,y5);break;
   case "ctool":var cur=S.draft.ctool||(rtImp?"rt":(typeof pasteRows!=="undefined"&&pasteRows.length)?"paste":"");S.draft.ctool=cur===id?"__none":id;var y6=window.scrollY;render();window.scrollTo(0,y6);break;
   case "clean-force":S.draft.cleanForce=!S.draft.cleanForce;S.draft.cleanSel={};var y4=window.scrollY;render();window.scrollTo(0,y4);break;
