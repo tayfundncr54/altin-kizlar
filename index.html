@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797444835">
+<meta name="build" content="1797445002">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -3721,7 +3721,7 @@ function openPin(cid){var c=S.customers.filter(function(x){return x.id===cid})[0
 function closePin(){if(PIN){if(PIN.g){gClear(PIN.g);document.body.appendChild(PIN.g.el);PIN.g.el.style.display="none";setTimeout(function(){},0)}else{try{PIN.m.remove()}catch(e){}}PIN.w.remove();PIN=null}}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-pin]");if(!b||!PIN)return;var a=b.dataset.pin,msg=document.getElementById("pin-msg");
  if(a==="close")closePin();
- else if(a==="save"){var ll=PIN.get();if(!ll){msg.textContent="Önce haritada bir yere dokunun.";return}setCustPos(PIN.c,{lat:ll.lat,lng:ll.lng},true);var nm=PIN.c.name;closePin();save();softRender();toast(nm+": konum kaydedildi.")}
+ else if(a==="save"){var ll=PIN.get();if(!ll){msg.textContent="Önce haritada bir yere dokunun.";return}setCustPos(PIN.c,{lat:ll.lat,lng:ll.lng},true);var nm=PIN.c.name,pf=document.getElementById("ce-pos");if(pf&&pf.closest(".cmpf")&&pf.closest(".cmpf").getAttribute("data-cid")===PIN.c.id)pf.value=ll.lat.toFixed(6)+", "+ll.lng.toFixed(6);closePin();save();softRender();toast(nm+": konum kaydedildi.")}
  else if(a==="search"){msg.textContent="Aranıyor…";var AP=addrParts(PIN.c);(GM.ok?gFind(AP).then(function(r){return r&&r.lv!=="mahalle"?r:geoFind(AP).then(function(r2){return r2||r})},function(){return geoFind(AP)}):geoFind(AP)).then(function(r){if(!PIN)return;if(r){var ll=[r.lat,r.lng];PIN.view(ll,r.lv==="mahalle"?15:18);PIN.put({lat:r.lat,lng:r.lng});msg.textContent=r.lv==="kapi"?"Kapı numarasıyla bulundu. Kontrol edip Kaydet deyin.":r.lv==="sokak"?"Sokak bulundu (kapı numarası haritada yok). Evin üstüne dokunup Kaydet deyin.":"Sadece mahalle bulundu. Evin üstüne dokunup Kaydet deyin."}else msg.textContent="Adres bulunamadı; haritada kendiniz işaretleyin."},function(){msg.textContent="Arama yapılamadı."})}
  else if(a==="gps"){if(!navigator.geolocation){msg.textContent="Konum desteklenmiyor.";return}msg.textContent="Konum alınıyor…";navigator.geolocation.getCurrentPosition(function(p){if(!PIN)return;var ll=[p.coords.latitude,p.coords.longitude];PIN.view(ll,18);PIN.put({lat:ll[0],lng:ll[1]});msg.textContent="Bulunduğunuz yer işaretlendi. Kaydet'e basın."},function(){msg.textContent="Konum alınamadı; konum iznini açın."},{enableHighAccuracy:true,timeout:15000})}});
 /* bölge haritası */
