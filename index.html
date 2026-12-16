@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797435466">
+<meta name="build" content="1797436186">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -4318,8 +4318,10 @@ function photoEdit(src,cb){var old=document.getElementById("pe-wrap");if(old)old
 function readImg(f,cb,raw){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var m=1400,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);var du=c.toDataURL("image/jpeg",.8);if(raw){cb(du);return}storeImg(du,cb)};img.src=r.result};r.readAsDataURL(f)}
 function readRaw(f,cb){readImg(f,cb,1)}
 function storeImg(du,cb){
- if(!DB){cb(du);return}if(du.length>900000){var c2=document.createElement("canvas"),k2=Math.sqrt(900000/du.length);c2.width=c.width*k2;c2.height=c.height*k2;c2.getContext("2d").drawImage(c,0,0,c2.width,c2.height);du=c2.toDataURL("image/jpeg",.75)}
- var id=uid()+uid();toast("Fotoğraf yükleniyor…");DB.collection("media").doc(id).set({d:du}).then(function(){MEDIA[id]=du;cb("m:"+id);save();toast("Fotoğraf yüklendi.")},function(e){toast("Fotoğraf yüklenemedi ("+(e&&e.code||"hata")+").")})}
+ if(!DB){cb(du);return}
+ function put(d){var id=uid()+uid();toast("Fotoğraf yükleniyor…");DB.collection("media").doc(id).set({d:d}).then(function(){MEDIA[id]=d;cb("m:"+id);save();toast("Fotoğraf yüklendi.")},function(e){toast("Fotoğraf yüklenemedi ("+(e&&e.code||"hata")+").")})}
+ if(du.length>900000){var im=new Image();im.onload=function(){var k2=Math.sqrt(900000/du.length),c2=document.createElement("canvas");c2.width=Math.round(im.width*k2);c2.height=Math.round(im.height*k2);c2.getContext("2d").drawImage(im,0,0,c2.width,c2.height);put(c2.toDataURL("image/jpeg",.75))};im.onerror=function(){put(du)};im.src=du;return}
+ put(du)}
 
 document.addEventListener("submit",function(e){
  var f=e.target;e.preventDefault();
