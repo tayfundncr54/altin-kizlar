@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797445147">
+<meta name="build" content="1797456096">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -208,6 +208,7 @@ p.tk{font-size:calc(16px*var(--fs,1))}
 .emojis button{font-size:28px;width:54px;height:54px;border-radius:12px;border:1.5px solid var(--s-line);background:transparent}
 .emojis button[aria-pressed="true"]{border-color:var(--s-accent);background:rgba(224,169,59,.18)}
 .help-fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:16;background:#1f9d55;color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+@media (max-width:640px){.help-fab{width:42px;height:42px;padding:0!important;display:grid;place-items:center;font-size:0!important;right:10px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;opacity:.92}.help-fab::before{content:"?";font-size:22px;font-weight:800;line-height:1}}
 .foot{border-top:1px solid var(--s-line);padding-block:22px;display:grid;gap:8px;font-size:15px}
 .dtable{color:inherit;width:100%;border-collapse:collapse;font-size:15px}
 .dtable td{padding:8px 4px;border-bottom:1px solid var(--s-line);vertical-align:top}
@@ -941,7 +942,7 @@ table.ordt td{vertical-align:top}table.ordt td:nth-child(3){min-width:130px;line
 details.mahboard>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}details.mahboard>summary::before{content:"▸";transition:transform .15s}details.mahboard[open]>summary::before{transform:rotate(90deg)}details.mahboard[open]>summary{margin-bottom:10px}
 .ilchips{display:flex;flex-wrap:wrap;gap:8px}.mchip.ilon{outline:3px solid var(--brand);outline-offset:1px}
 .ilmah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:start}@media (max-width:560px){.ilmah{grid-template-columns:1fr}}
-.ilmah .f>span{font-weight:600}
+.ilmah div.f{display:grid;gap:4px;font-weight:700;font-size:14px;min-width:0}.ilmah .f>span{font-weight:700}
 .mahres{display:grid;gap:6px;margin-top:6px}.mahbtn{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:10px 12px;border:1.5px solid var(--s-line,#ddd);border-radius:10px;background:var(--s-surface,#fff);color:inherit;font:inherit;font-weight:600;cursor:pointer}.mahbtn span{font-weight:400;opacity:.6;font-size:13px}.mahbtn:hover,.mahbtn:focus-visible{border-color:var(--s-accent)}
 .mahmore{font-size:13px;opacity:.7;padding:2px 4px}.mahnone{justify-self:start;background:none;border:0;padding:4px;color:var(--s-accent);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
 .mahsel{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--s-accent);border-radius:12px;padding:8px 12px;min-height:46px}
@@ -1985,7 +1986,7 @@ function cartCount(){var n=0;for(var k in S.cart)n+=S.cart[k];return n}
 function phDigits(v){var d=String(v||"").replace(/\D/g,"");if(d.indexOf("90")===0&&d.length>10)d=d.slice(2);if(d.charAt(0)==="0")d=d.slice(1);return d.slice(0,10)}
 function fmtPhone(v){var d=phDigits(v);return [d.slice(0,3),d.slice(3,6),d.slice(6,8),d.slice(8,10)].filter(Boolean).join(" ")}
 function phValid(v){var d=phDigits(v);return d.length===10&&d.charAt(0)==="5"}
-function phBox(id,val,extra){return '<div class="ps-inp"><span class="ps-cc" aria-hidden="true">+90</span><input class="inp" id="'+id+'" inputmode="numeric" autocomplete="tel-national" maxlength="13" '+(extra||'')+' value="'+esc(fmtPhone(val))+'" placeholder="5xx xxx xx xx" aria-label="Cep telefonu, başında 0 olmadan"></div>'}
+function phBox(id,val,extra){return '<div class="ps-inp"><span class="ps-cc" aria-hidden="true">+90</span><input class="inp" id="'+id+'" inputmode="numeric" autocomplete="tel-national" maxlength="24" '+(extra||'')+' value="'+esc(fmtPhone(val))+'" placeholder="5xx xxx xx xx" aria-label="Cep telefonu, başında 0 olmadan"></div>'}
 function asciiUp(t){return String(t||"").toLocaleUpperCase("tr").replace(/Ç/g,"C").replace(/Ğ/g,"G").replace(/İ/g,"I").replace(/Ö/g,"O").replace(/Ş/g,"S").replace(/Ü/g,"U").replace(/[^A-Z0-9]/g,"")}
 function refAmt(sub,type,val){return type==="tutar"?Math.min(sub,+val||0):Math.round(sub*(+val||0)/100)}
 function refTxt(type,val){return type==="tutar"?tl(+val||0):"%"+(+val||0)}
@@ -2126,7 +2127,7 @@ function validateAddr0(){
  if(!phValid(d.phone))err.push("Cep telefonu numaranızı 5 ile başlayarak 10 hane yazın (örnek: 532 222 11 22).");
  if(kc&&!d.alt){if(!kc.lat&&!kc.masked)err.push("Kayıtlı konumunuz yok, farklı adres seçip haritadan işaretleyin.")}
  else{
-  if(!kc&&!String(d.name||"").trim())err.push("Adınızı yazın.");
+  if(!kc&&String(d.name||"").replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g,"").length<2)err.push("Adınızı ve soyadınızı yazın (en az 2 harf).");
   if(!d.ilce)err.push("İlçenizi seçin.");else if(!d.mah)err.push("Mahallenizi seçin.");else if(d.mah==="__yok"||!d.zone&&imConfigured())err.push("Seçtiğiniz mahalleye şu an teslimat yapmıyoruz.");else if(!d.zone)err.push("Haritada evinizin yerine dokunun.");
   if(!String(d.bina||"").trim())err.push("Kapı numarası gerekli.");
   if(!String(d.daire||"").trim())err.push("Daire numarası gerekli.");
@@ -2343,7 +2344,7 @@ function accInfo(c){
 }
 function saveInfo(c){
  var d=S.infoDraft[c.id],err=[];if(!d)return;
- if(!String(d.name).trim())err.push("Adınızı yazın.");
+ if(String(d.name||"").replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g,"").length<2)err.push("Adınızı ve soyadınızı yazın (en az 2 harf).");
  if(!String(d.bina).trim())err.push("Bina numarası gerekli.");
  if(!String(d.daire).trim())err.push("Daire numarası gerekli.");
  if(!String(d.blok||"").trim())err.push("Site veya blok adı gerekli (yoksa \"Yok\" yazın).");
@@ -4290,10 +4291,20 @@ document.addEventListener("change",function(e){if(e.target&&e.target.id==="ord-d
 });
 var PRATIOS=[["1/1","Kare"],["4/3","Yatay"],["3/4","Dikey"],["16/9","Geniş"]];
 function pRatio(){var r=S.settings&&S.settings.pRatio;return PRATIOS.some(function(x){return x[0]===r})?r:"1/1"}
+function whitenBg(im0){var W=im0.naturalWidth||im0.width,H=im0.naturalHeight||im0.height,c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");g.drawImage(im0,0,0);var id=g.getImageData(0,0,W,H),d=id.data,T=70,seen=new Uint8Array(W*H),st=new Int32Array(W*H),sp=0;
+ function dark(i){var o=i*4;return Math.max(d[o],d[o+1],d[o+2])<T}
+ function push(i){if(!seen[i]&&dark(i)){seen[i]=1;st[sp++]=i}}
+ for(var x=0;x<W;x++){push(x);push((H-1)*W+x)}for(var y=0;y<H;y++){push(y*W);push(y*W+W-1)}
+ while(sp){var i=st[--sp],x=i%W;if(x>0)push(i-1);if(x<W-1)push(i+1);if(i>=W)push(i-W);if(i<W*(H-1))push(i+W)}
+ var out=new Uint8ClampedArray(d);
+ for(var i2=0;i2<W*H;i2++){var o=i2*4;if(seen[i2]){out[o]=out[o+1]=out[o+2]=255;continue}
+  var x2=i2%W,nb=(x2>0&&seen[i2-1])||(x2<W-1&&seen[i2+1])||(i2>=W&&seen[i2-W])||(i2<W*(H-1)&&seen[i2+W]);
+  if(nb){var m=Math.max(d[o],d[o+1],d[o+2]);if(m<150){var t=Math.max(0,Math.min(1,1-(m-T)/(150-T)));out[o]=d[o]+(255-d[o])*t;out[o+1]=d[o+1]+(255-d[o+1])*t;out[o+2]=d[o+2]+(255-d[o+2])*t}}}
+ id.data.set(out);g.putImageData(id,0,0);return c.toDataURL("image/jpeg",.92)}
 function photoEdit(src,cb){var old=document.getElementById("pe-wrap");if(old)old.remove();
  var w=document.createElement("div");w.id="pe-wrap";w.className="pe-wrap";
- w.innerHTML='<div class="pe-box" role="dialog" aria-label="Fotoğrafı yerleştir"><b style="font-size:17px">Fotoğrafı yerleştir</b><p class="sub" style="margin:4px 0 10px">Fotoğrafı sürükleyerek kaydırın, alttaki çubukla yakınlaştırın. Çerçevenin içinde ne görüyorsanız sitede tam olarak o görünür.</p><div class="pe-lbl">Çerçeve şekli <span class="h">Sitedeki bütün ürün kartları bu şekilde görünür</span></div><div class="seg pe-rat">'+PRATIOS.map(function(x){return '<button type="button" data-pr="'+x[0]+'"><i class="pe-ico" style="aspect-ratio:'+x[0]+'"></i>'+x[1]+'</button>'}).join("")+'</div><div class="pe-stage"><div class="pe-frame"><img alt="" draggable="false"></div></div><div class="pe-zoom"><span>－</span><input type="range" min="0" max="100" step="1" value="0" aria-label="Yakınlaştır"><span>＋</span></div><div class="row" style="justify-content:space-between;margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn ghost small" data-pe="fill">Ortala</button><div class="row" style="gap:8px"><button class="btn ghost small" data-pe="cancel">Vazgeç</button><button class="btn small" data-pe="ok">Kaydet</button></div></div></div>';
- document.body.appendChild(w);var fr=w.querySelector(".pe-frame"),im=fr.querySelector("img"),rg=w.querySelector("input[type=range]"),img=new Image(),R=pRatio(),FW=0,FH=0,sMin=0,sMax=0,sc=0,ox=0,oy=0;
+ w.innerHTML='<div class="pe-box" role="dialog" aria-label="Fotoğrafı yerleştir"><b style="font-size:17px">Fotoğrafı yerleştir</b><p class="sub" style="margin:4px 0 10px">Fotoğrafı sürükleyerek kaydırın, alttaki çubukla yakınlaştırın. Çerçevenin içinde ne görüyorsanız sitede tam olarak o görünür.</p><div class="pe-lbl">Çerçeve şekli <span class="h">Sitedeki bütün ürün kartları bu şekilde görünür</span></div><div class="seg pe-rat">'+PRATIOS.map(function(x){return '<button type="button" data-pr="'+x[0]+'"><i class="pe-ico" style="aspect-ratio:'+x[0]+'"></i>'+x[1]+'</button>'}).join("")+'</div><div class="pe-stage"><div class="pe-frame"><img alt="" draggable="false"></div></div><div class="pe-zoom"><span>－</span><input type="range" min="0" max="100" step="1" value="0" aria-label="Yakınlaştır"><span>＋</span></div><div class="row" style="justify-content:space-between;margin-top:12px;gap:8px;flex-wrap:wrap"><div class="row" style="gap:8px"><button class="btn ghost small" data-pe="fill">Ortala</button><button class="btn ghost small" data-pe="bg" aria-pressed="false">Siyah zemini beyaz yap</button></div><div class="row" style="gap:8px"><button class="btn ghost small" data-pe="cancel">Vazgeç</button><button class="btn small" data-pe="ok">Kaydet</button></div></div></div>';
+ document.body.appendChild(w);var fr=w.querySelector(".pe-frame"),im=fr.querySelector("img"),rg=w.querySelector("input[type=range]"),img=new Image(),R=pRatio(),FW=0,FH=0,sMin=0,sMax=0,sc=0,ox=0,oy=0,orig=null;
  function rnum(r){var q=r.split("/");return +q[0]/+q[1]}
  function setR(r){R=r;fr.style.aspectRatio=r;var mx=Math.min(w.querySelector(".pe-stage").clientWidth,Math.round(Math.min(innerHeight*0.46,420)*rnum(r)));fr.style.width=mx+"px";
   [].forEach.call(w.querySelectorAll("[data-pr]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-pr")===r)});
@@ -4319,6 +4330,7 @@ function photoEdit(src,cb){var old=document.getElementById("pe-wrap");if(old)old
  function rs(){setR(R)}addEventListener("resize",rs);
  w.addEventListener("click",function(e){var pr=e.target.closest("[data-pr]");if(pr){setR(pr.getAttribute("data-pr"));return}var b=e.target.closest("[data-pe]");if(!b){if(e.target===w)close();return}var a=b.getAttribute("data-pe");
   if(a==="cancel")return close();if(a==="fill")return center();
+  if(a==="bg"){var on=b.getAttribute("aria-pressed")!=="true";if(on){orig=img;try{var nu=whitenBg(img),ni=new Image();ni.onload=function(){img=ni;im.src=nu;draw()};ni.src=nu;b.setAttribute("aria-pressed","true");b.textContent="Siyah zemini geri getir"}catch(er){toast("Zemin değiştirilemedi.")}}else{img=orig;im.src=orig.src;draw();b.setAttribute("aria-pressed","false");b.textContent="Siyah zemini beyaz yap"}return}
   if(a==="ok"){var OW=1200,OH=Math.round(OW/rnum(R)),k=OW/FW,c=document.createElement("canvas");c.width=OW;c.height=OH;var g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(img,ox*k,oy*k,img.width*sc*k,img.height*sc*k);
    var ch=R!==pRatio();if(ch){S.settings=S.settings||{};S.settings.pRatio=R;if(typeof save==="function")save()}close();cb(c.toDataURL("image/jpeg",.85));if(ch)setTimeout(function(){toast("Çerçeve şekli değişti. Diğer ürünlerin fotoğraflarını da “Yerleşimi düzenle” ile yeni şekle oturtabilirsiniz.")},1800)}})}
 function readImg(f,cb,raw){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var m=1400,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);var du=c.toDataURL("image/jpeg",.8);if(raw){cb(du);return}storeImg(du,cb)};img.src=r.result};r.readAsDataURL(f)}
