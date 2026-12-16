@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797442602">
+<meta name="build" content="1797443526">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1767,7 +1767,9 @@ function densTools(){if(PUBLIC||view!=="yonetici")return;document.querySelectorA
 function render(){if(COMPOSING){RPEND=true;return}
  var ae=document.activeElement,ok=ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA")&&!/^(checkbox|radio|range|file|button)$/.test(ae.type||"")&&(ae.id||(ae.dataset&&(ae.dataset.draft||ae.dataset.admsubq))),sel=null;
  if(ok){try{sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}}
+ var cev=null;try{var cid0=S.draft&&S.draft.cedit;if(cid0&&document.getElementById("ce-pos")&&document.getElementById("ce-pos").closest(".cmpf")){cev={id:cid0,v:{},a:ae&&ae.id&&/^ce-/.test(ae.id)?ae.id:"",s:sel};[].forEach.call(document.querySelectorAll('.cmpf [id^="ce-"]'),function(e){if((e.tagName==="INPUT"||e.tagName==="SELECT"||e.tagName==="TEXTAREA")&&e.id)cev.v[e.id]=e.value})}}catch(e){}
  renderCore();try{densTools()}catch(e){}
+ try{if(cev&&S.draft.cedit===cev.id&&document.getElementById("ce-pos")){var ch=false;Object.keys(cev.v).forEach(function(k){var e=document.getElementById(k);if(e&&e.value!==cev.v[k]){e.value=cev.v[k];ch=true;if(k==="ce-zone")ch="z"}});if(ch==="z"||document.getElementById("ce-zone")&&ch)try{ceZoneRefresh()}catch(e){}}}catch(e){}
  if(ok&&!document.body.contains(ae)){var q=ae.id?document.getElementById(ae.id):(ae.dataset.draft?document.querySelector('[data-draft="'+ae.dataset.draft+'"]'):document.querySelector('[data-admsubq="'+ae.dataset.admsubq+'"][data-p="'+ae.dataset.p+'"]'));
   if(q&&q!==ae&&q.tagName===ae.tagName&&q.value===ae.value&&q.parentNode){q.parentNode.replaceChild(ae,q);try{ae.focus({preventScroll:true});if(sel&&sel[0]!=null)ae.setSelectionRange(sel[0],sel[1])}catch(e){}}}}
 function renderCore(){
@@ -3407,7 +3409,7 @@ function custEditBox(){var id=S.draft.cedit,c=id&&S.customers.filter(function(x)
  '<div class="gf">'+f("name","Ad soyad",c.name).replace('class="f"','class="f c4"')+f("phone","Telefon",c.phone,' inputmode="tel" placeholder="0532 111 22 33"').replace('class="f"','class="f c4"')+
  '<label class="f c4">Bölge<select class="inp" id="ce-zone">'+S.zones.map(function(z){return '<option'+(z.name===c.zone?' selected':'')+'>'+esc(z.name)+'</option>'}).join("")+'</select><span class="note" id="ce-zdays">Dağıtım günleri: <b>'+esc(zoneDaysText(c.zone))+'</b></span></label>'+f("mahalle","Mahalle",c.mahalle).replace('class="f"','class="f c6"')+f("street","Sokak / cadde",c.street).replace('class="f"','class="f c6"')+
  f("bina","Bina no",c.bina).replace('class="f"','class="f c2"')+f("daire","Daire no",c.daire).replace('class="f"','class="f c2"')+f("blok","Site / blok adı",c.blok).replace('class="f"','class="f c8"')+
- '<label class="f c8">Konum (enlem, boylam)<input class="inp" id="ce-pos" placeholder="40.123456, 30.123456" value="'+(c.noPos||c.lat==null?"":(+c.lat).toFixed(6)+", "+(+c.lng).toFixed(6))+'"></label><div class="c4"><button class="btn ghost small" type="button" data-act="ce-rev" style="width:100%">📍 Konumdan adresi bul</button></div><div id="ce-revmsg" class="note" style="grid-column:span 12"></div>'+f("note","Not (dağıtıcı görür)",c.note)+'</div>'+
+ '<label class="f c8">Konum (enlem, boylam)<input class="inp" id="ce-pos" placeholder="40.123456, 30.123456" value="'+(c.noPos||c.lat==null?"":(+c.lat).toFixed(6)+", "+(+c.lng).toFixed(6))+'"></label><div class="c4" style="display:grid;gap:6px"><button class="btn ghost small" type="button" data-act="ce-rev" style="width:100%">📍 Konumdan adresi bul</button>'+(c.lat!=null&&!c.noPos?'<button class="btn ghost small" type="button" data-act="pin-open" data-id="'+c.id+'" style="width:100%">🗺 Konumu haritada göster</button>':'')+'</div><div id="ce-revmsg" class="note" style="grid-column:span 12"></div>'+f("note","Not (dağıtıcı görür)",c.note)+'</div>'+
  '<div class="rtinfo" id="ce-subs"><b>Abonelik:</b> '+(subs.length?subs.map(function(x){var it=Object.keys(x.items||{}).filter(function(k){return x.items[k]}).length;return '<div class="row" style="gap:6px;margin:6px 0;align-items:center"><span>'+(it?it+' çeşit ürün':'ürün girilmemiş')+(x.active?'':' · <b>durdurulmuş</b>')+' · Gün:</span>'+admDaySelect(c.zone,x.day,'data-admsubday="'+x.id+'"')+'<span class="note" id="ce-dnote-'+x.id+'"></span><button class="btn ghost small" data-act="sub-toggle" data-id="'+x.id+'">'+(x.active?"Durdur":"Başlat")+'</button><button class="btn ghost small" data-act="sub-del" data-id="'+x.id+'">Abonelikten çıkar</button></div>'}).join(''):'yok <button class="btn ghost small" data-act="sub-pick" data-id="'+c.id+'">Abone yap</button>')+'<div style="margin-top:4px"><b>Bekleyen sipariş:</b> '+ord+'</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn ghost small" data-act="sub-edit" data-id="'+c.id+'">Abonelik ürünlerini düzenle</button><button class="btn ghost small" data-act="tab" data-id="siparis">Siparişlere git</button></div></div>'+
  '<div class="savebar"><button class="btn" data-act="cust-edit-save">Kaydet</button><button class="btn ghost" data-act="rm-cust" data-id="'+c.id+'" style="margin-left:auto">🗑 Kişiyi sil</button><span id="ce-err" class="err" role="alert" style="color:var(--bad)"></span></div></div>'}
 function cmpBox(){var f=S.draft.cmpf||"todo",q=rtNorm(S.draft.cmpq||"");
@@ -3703,7 +3705,7 @@ function geoRun(mode){if(GEO.run){GEO.run=false;softRender();return}
   .then(function(){return sleep(GM.ok?350:1100)}).then(next)})()}
 /* konum işaretleme penceresi */
 var PIN=null;
-function openPin(cid){var c=S.customers.filter(function(x){return x.id===cid})[0];if(!c||!(window.L||GM.ok))return;closePin();
+function openPin(cid){var c=S.customers.filter(function(x){return x.id===cid})[0];if(!c)return;if(!(window.L||GM.ok)){toast("Harita henüz yüklenmedi, birkaç saniye sonra tekrar deneyin.");return}closePin();
  var z=zoneBy(c.zone)||{},start=(!c.noPos&&c.lat!=null)?[c.lat,c.lng]:[z.lat||40.77,z.lng||30.40];
  var w=document.createElement("div");w.className="pinmodal";w.innerHTML='<div class="pinbox"><div class="pinhead"><div><b>'+esc(c.name)+'</b><span class="note">'+esc(c.street||c.zone||"")+'</span></div><button class="btn ghost small" data-pin="close">✕</button></div><div id="pinmap"></div><div class="pinfoot"><span class="note" id="pin-msg">Haritada evin üstüne dokunun (iğneyi sürükleyerek de taşıyabilirsiniz).</span><div class="row"><button class="btn ghost small" data-pin="search">🔎 Adresi haritada ara</button><button class="btn ghost small" data-pin="gps">📍 Bulunduğum yer</button><button class="btn" data-pin="save">Kaydet</button></div></div></div>';
  document.body.appendChild(w);
