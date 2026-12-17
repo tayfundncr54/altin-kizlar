@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797528882">
+<meta name="build" content="1797529298">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1885,9 +1885,12 @@ function heroBadge(edit){
  var css=["--bs:"+(st.bsize||210)+"px"];if(st.op&&st.op<100)css.push("opacity:"+(st.op/100));if(st.dx||st.dy)css.push("transform:translate("+(st.dx||0)+"px,"+(st.dy||0)+"px)");
  return '<div class="hbadge-wrap hb-'+show+(edit&&S.draft.selTk==="c_badge"?' selected':'')+'"'+(edit?' data-tdrag="c_badge" data-tk="c_badge" title="Dokunun: düzenleyin · Sürükleyin: taşıyın"':'')+' style="'+css.join(";")+'">'+svg+'</div>';
 }
+function heroBgPhoto(t){var u=!bgImg(t)&&U(t.bgImg);if(!u)return null;var b=THEMES[t.preset]||THEMES.altin,c=bgCfg(t);
+ return {img:'<div class="hero-img" aria-hidden="true" style="background-image:url('+u+');background-position:'+c.x+'% '+c.y+'%;transform:scale('+(c.z/100)+');transform-origin:'+c.x+'% '+c.y+'%"></div>',ov:'background:'+b.hero+';opacity:.66'}}
 function heroHTML(t,edit,extra){
  var items=heroOrder().map(function(k){var a=tsAttr(k,true);return '<div class="hitem'+a.cls+(edit&&S.draft.selTk===k?' selected':'')+'" data-tk="'+k+'"'+(edit?' data-tdrag="'+k+'" title="Dokunun: düzenleyin · Sürükleyin: taşıyın"':'')+' style="'+a.style+'">'+heroItem(k)+'</div>'}).join("");
- return '<header class="hero compact'+(bgImg(t)?' has-img':'')+(edit?' hero-edit':'')+'"'+(extra||'')+' style="'+heroStyle(t)+'">'+heroImgDiv(t)+'<div class="hero-ov" style="'+heroOverlay(t)+'"></div><div class="hero-in wrap s-wide">'+items+heroBadge(edit)+'</div></header>';
+ var hb=heroBgPhoto(t);
+ return '<header class="hero compact'+(bgImg(t)?' has-img':'')+(edit?' hero-edit':'')+'"'+(extra||'')+' style="'+heroStyle(t)+'">'+(hb?hb.img:heroImgDiv(t))+'<div class="hero-ov" style="'+(hb?hb.ov:heroOverlay(t))+'"></div><div class="hero-in wrap s-wide">'+items+heroBadge(edit)+'</div></header>';
 }
 function hAttr(k){var a=tsAttr(k,false);return ' class="tk'+a.cls+'" data-tk="'+k+'" style="'+a.style+'"'}
 function siteShell(t,inner){return '<div class="site" style="'+themeVars(t)+'">'+inner+'</div>'}
