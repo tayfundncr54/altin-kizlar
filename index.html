@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797529298">
+<meta name="build" content="1797529475">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1184,6 +1184,7 @@ body:not(.pub) .panel .tw{border-radius:14px}
 .hero .perk{display:inline-block;line-height:1.35;padding:8px 14px 8px 12px;border-radius:999px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.12);text-shadow:none}
 .hero .perk::before{content:"";display:inline-block;vertical-align:-3px;margin-right:8px;width:16px;height:16px;border-radius:50%;background:var(--s-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4l2.4 2.4 5-5.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
 .hero.compact .perk{font-size:13.5px;padding:7px 13px 7px 11px}
+@media (max-width:760px){.hero-img.hart{background-position:50% 96%!important;transform:none!important}}
 /* Güven şeridi: üst bölümün üstüne binen yüzen kart */
 .trustband{background:transparent!important;border:0!important;margin-top:-30px;position:relative;z-index:3;padding:0 14px}
 .trustband .trust{background:var(--s-surface);border:1px solid var(--s-line);border-radius:22px;box-shadow:0 18px 40px -14px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.05);padding:10px 8px!important;gap:0}
@@ -1885,8 +1886,8 @@ function heroBadge(edit){
  var css=["--bs:"+(st.bsize||210)+"px"];if(st.op&&st.op<100)css.push("opacity:"+(st.op/100));if(st.dx||st.dy)css.push("transform:translate("+(st.dx||0)+"px,"+(st.dy||0)+"px)");
  return '<div class="hbadge-wrap hb-'+show+(edit&&S.draft.selTk==="c_badge"?' selected':'')+'"'+(edit?' data-tdrag="c_badge" data-tk="c_badge" title="Dokunun: düzenleyin · Sürükleyin: taşıyın"':'')+' style="'+css.join(";")+'">'+svg+'</div>';
 }
-function heroBgPhoto(t){var u=!bgImg(t)&&U(t.bgImg);if(!u)return null;var b=THEMES[t.preset]||THEMES.altin,c=bgCfg(t);
- return {img:'<div class="hero-img" aria-hidden="true" style="background-image:url('+u+');background-position:'+c.x+'% '+c.y+'%;transform:scale('+(c.z/100)+');transform-origin:'+c.x+'% '+c.y+'%"></div>',ov:'background:'+b.hero+';opacity:.66'}}
+function heroBgPhoto(t){if(bgImg(t))return null;var own=U(t.bgImg),u=own||artURL();if(!u)return null;var b=THEMES[t.preset]||THEMES.altin,c=bgCfg(t),y=own?c.y:(t.bgY==null?74:t.bgY);
+ return {img:'<div class="hero-img'+(own?'':' hart')+'" aria-hidden="true" style="background-image:url('+u+');background-position:'+c.x+'% '+y+'%;transform:scale('+(c.z/100)+');transform-origin:'+c.x+'% '+y+'%"></div>',ov:'background:'+b.hero+';opacity:.68'}}
 function heroHTML(t,edit,extra){
  var items=heroOrder().map(function(k){var a=tsAttr(k,true);return '<div class="hitem'+a.cls+(edit&&S.draft.selTk===k?' selected':'')+'" data-tk="'+k+'"'+(edit?' data-tdrag="'+k+'" title="Dokunun: düzenleyin · Sürükleyin: taşıyın"':'')+' style="'+a.style+'">'+heroItem(k)+'</div>'}).join("");
  var hb=heroBgPhoto(t);
