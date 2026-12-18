@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797631089">
+<meta name="build" content="1797631350">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1815,7 +1815,7 @@ function render(){if(COMPOSING){RPEND=true;return}
  try{if(cev&&S.draft.cedit===cev.id&&document.getElementById("ce-pos")&&document.getElementById("ce-pos").closest(".cmpf").getAttribute("data-cid")===cev.id){var ch=false;Object.keys(cev.v).forEach(function(k){var e=document.getElementById(k);if(e&&e.value!==cev.v[k]){e.value=cev.v[k];ch=true;if(k==="ce-zone")ch="z"}});if(ch==="z"||document.getElementById("ce-zone")&&ch)try{ceZoneRefresh()}catch(e){}}}catch(e){}
  if(ok&&!document.body.contains(ae)){var q=ae.id?document.getElementById(ae.id):(ae.dataset.draft?document.querySelector('[data-draft="'+ae.dataset.draft+'"]'):document.querySelector('[data-admsubq="'+ae.dataset.admsubq+'"][data-p="'+ae.dataset.p+'"]'));
   if(q&&q!==ae&&q.tagName===ae.tagName&&q.value===ae.value&&q.parentNode){q.parentNode.replaceChild(ae,q);try{ae.focus({preventScroll:true});if(sel&&sel[0]!=null)ae.setSelectionRange(sel[0],sel[1])}catch(e){}}}}
-function renderCore(){
+function renderCore(){try{mwRefresh()}catch(e){}
  if(rendering){setTimeout(render,0);return}
  try{var pr0=pRatio(),pq=pr0.split("/");document.documentElement.style.setProperty("--pratio",pr0);document.documentElement.style.setProperty("--pratio-n",(+pq[0]/+pq[1]).toFixed(4))}catch(e){}
  rendering=true;try{renderNow()}finally{rendering=false}
@@ -3693,7 +3693,8 @@ function startPublic(){document.body.classList.add("pub");gmLoad();var msg=docum
  db.collection("stockres").onSnapshot(function(sn){var o={};sn.forEach(function(d){o[+d.id]=d.data()});PUBRESV=o;softRender()},function(){});
  firebase.auth().onAuthStateChanged(function(u){if(!u||AUTHUID===u.uid)return;AUTHUID=u.uid;myWebListen(db,u.uid,0)})}
 var MYWEBERR="",MYWEBOK=false;
-function myWebListen(db,uid,n){db.collection("weborders").where("uid","==",uid).onSnapshot(function(sn){MYWEBOK=true;MYWEBERR="";MYWEB=sn.docs.map(function(x){var o=x.data();o.id=x.id;return o});var j=S.draft&&S.draft.justWeb;if(j&&MYWEB.some(function(w){return w.id===j&&w.status!=="yeni"&&w.status!=="isleniyor"})){delete S.draft.justWeb;try{save()}catch(e){}}softRender()},function(e){MYWEBERR=(e&&e.code)||"hata";if(n<2)setTimeout(function(){myWebListen(db,uid,n+1)},4000);softRender()})}
+var MYWEBALL=null;function mwRefresh(){if(!MYWEBALL)return;var lp=(S.acct&&S.acct.phone)?phDigits(S.acct.phone):"";MYWEB=lp?MYWEBALL.filter(function(w){return phDigits(w.phone)===lp}):MYWEBALL.slice()}
+function myWebListen(db,uid,n){db.collection("weborders").where("uid","==",uid).onSnapshot(function(sn){MYWEBOK=true;MYWEBERR="";MYWEBALL=sn.docs.map(function(x){var o=x.data();o.id=x.id;return o});mwRefresh();var j=S.draft&&S.draft.justWeb;if(j&&MYWEB.some(function(w){return w.id===j&&w.status!=="yeni"&&w.status!=="isleniyor"})){delete S.draft.justWeb;try{save()}catch(e){}}softRender()},function(e){MYWEBERR=(e&&e.code)||"hata";if(n<2)setTimeout(function(){myWebListen(db,uid,n+1)},4000);softRender()})}
 function webDismiss(){if(S.draft){delete S.draft.justWeb;delete S.draft.justSub}try{save()}catch(e){}render()}
 /* ===== YÖNETİM: herkese açık bilgi, telefon defteri, web siparişleri, personel ===== */
 function publicDoc(){var T=S.demo.abs,av={},pl={};for(var k=0;k<28;k++){var a=T+k;if(!serviceDay(a))continue;var m={};S.products.forEach(function(p){m[p.id]=availDay(p,a)});av[a]=m;var q={};S.products.forEach(function(p){if(q[p.stock]===undefined)q[p.stock]=Math.max(0,remOn(a,p.stock))});pl[a]=q}
