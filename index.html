@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797635733">
+<meta name="build" content="1797636856">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -4080,7 +4080,7 @@ document.addEventListener("click",function(e){
   case "w-sub-cancel":webSubCancel();break;
   case "ws-skip":webSubSkip(id,+el.dataset.abs);break;
   case "ws-pause":webSubPause(id);break;
-  case "ws-edit":{var ew=MYWEB.filter(function(x){return x.id===id})[0];if(ew){S.draft.subEd={id:id,items:Object.assign({},ew.items),day:+ew.day};rerenderForm()}break}
+  case "ws-edit":{var ew=MYWEB.filter(function(x){return x.id===id})[0];if(!ew){toast("Aboneliğiniz hesabınıza bağlanıyor. Birkaç saniye sonra tekrar deneyin.");break}S.draft.subEd={id:id,items:Object.assign({},ew.items),day:+ew.day};if(custScreen!=="account"){custScreen="account";S.acct=Object.assign({},S.acct,{tab:"abo"});render();window.scrollTo(0,0)}else rerenderForm();break}
   case "ws-stop":webSubStop(id);break;
   case "se-inc":{var E1=S.draft.subEd;if(E1){E1.items[id]=Math.min(20,(E1.items[id]||0)+1);rerenderForm()}break}
   case "se-dec":{var E2=S.draft.subEd;if(E2){E2.items[id]=Math.max(0,(E2.items[id]||0)-1);rerenderForm()}break}
