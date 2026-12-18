@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797636856">
+<meta name="build" content="1797637015">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Altın Kızlar Çiftliği</title>
+<script>(function(){if(!/^#personel/.test(location.hash))return;document.title="Dağıtım · Altın Kızlar";function A(t,o){var e=document.createElement(t);for(var k in o)e.setAttribute(k,o[k]);document.head.appendChild(e)}A("link",{rel:"manifest",href:"personel.webmanifest"});A("meta",{name:"theme-color",content:"#0b4d2a"});A("link",{rel:"apple-touch-icon",href:"personel-180.png"});if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})})()</script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1579,12 +1580,12 @@ function backupOffer(){if(ROLE!=="owner")return;var B=null;try{B=JSON.parse(loca
 function startBeta(){if(!BETA)return;var ov=document.getElementById("beta-load");
  var to=setTimeout(function(){if(!dbReady){syncNote("Kayıtlara ulaşılamıyor. İnternet bağlantınızı kontrol edin.",true);if(ov)ov.querySelector("p").textContent="Kayıtlara ulaşılamıyor. İnternet bağlantınızı kontrol edin; sayfa bağlanınca kendiliğinden açılır."}},10000);
  (function(db){DB=db;var gotState=false,gotC=false,gotO=false;
-  db.collection("media").onSnapshot(function(sn){sn.docChanges().forEach(function(c){if(c.type==="removed")delete MEDIA[c.doc.id];else MEDIA[c.doc.id]=(c.doc.data()||{}).d||""});if(dbReady){softRender();applyBg()}},function(){});
+  if(ROLE!=="crew")db.collection("media").onSnapshot(function(sn){sn.docChanges().forEach(function(c){if(c.type==="removed")delete MEDIA[c.doc.id];else MEDIA[c.doc.id]=(c.doc.data()||{}).d||""});if(dbReady){softRender();applyBg()}},function(){});
   function ready(){if(dbReady||!(gotState&&gotC&&gotO))return;clearTimeout(to);dbReady=true;if(ROLE!=="crew"&&!S.imV2){var imr=imMigrate();if(imr)setTimeout(function(){try{save()}catch(e){}if(imr.moved||imr.names)toast("Mahalle listesi resmi Sakarya listesine geçirildi: "+imr.moved+" mahallenin bölgesi korundu"+(imr.drop?", "+imr.drop+" tanesi eşleşmedi (Mahalleler bölümünden yeniden bağlayın)":"")+".")},1500)}if(ROLE!=="crew")gmLoad();setTimeout(backupOffer,1200);startStaffDoc();if(ROLE!=="crew"){startWebInbox();db.collection("live").onSnapshot(function(sn){LIVE={};sn.docs.forEach(function(d){LIVE[d.id]=d.data()});if(TMAP)truckMark();else if(view==="yonetici")softRender()},function(){})}var uu=FA().currentUser;if(uu)AUTHUID=uu.uid;liveSync();if(ov)ov.remove();ensureExtras();realClock();softRender();syncNote("✓ Kayıtlar güncel");flush()}
   db.doc("app/state").onSnapshot(function(d){if(d.metadata.fromCache&&!gotState)return;if(d.metadata.hasPendingWrites)return;
    if(!d.exists){gotState=true;synced.state="";ready();return}var body=fsDec(d.data()),j=JSON.stringify(body);if(j!==synced.state){var loc=JSON.stringify(sharedState());if(!dbReady||loc===synced.state||!synced.state){Object.keys(body).forEach(function(k){S[k]=JSON.parse(JSON.stringify(body[k]))});synced.state=j;if(dbReady)softRender()}}gotState=true;ready()},function(e){dbErr=e.code;var ov2=document.getElementById("beta-load");if(e.code==="permission-denied"&&ov2){document.getElementById("lg-msg").textContent="Bu hesabın kayıtlara erişim izni yok. Yöneticiye başvurun.";}syncNote("Ayarlar okunamadı ("+e.code+")",true)});
   db.collection("customers").onSnapshot(function(sn){if(!gotC&&!sn.size&&sn.metadata.fromCache)return;if(!gotC){S.customers=[];synced.c={}}var ch=applyColl(sn,S.customers,"c");gotC=true;if(dbReady&&ch)softRender();ready()},function(e){syncNote("Kişiler okunamadı ("+e.code+")",true)});
-  db.collection("orders").onSnapshot(function(sn){if(!gotO&&!sn.size&&sn.metadata.fromCache)return;if(!gotO){S.orders=[];synced.o={}}var ch=applyColl(sn,S.orders,"o");gotO=true;if(dbReady&&ch)softRender();ready()},function(e){syncNote("Siparişler okunamadı ("+e.code+")",true)});
+  (ROLE==="crew"?db.collection("orders").where("abs",">=",realAbs()-60):db.collection("orders")).onSnapshot(function(sn){if(!gotO&&!sn.size&&sn.metadata.fromCache)return;if(!gotO){S.orders=[];synced.o={}}var ch=applyColl(sn,S.orders,"o");gotO=true;if(dbReady&&ch)softRender();ready()},function(e){syncNote("Siparişler okunamadı ("+e.code+")",true)});
  })(FS())}
 var FB_CFG={apiKey:"AIzaSyASBD-cZujSOK0giNTf6_V1Hq8hm9Fn5Tk",authDomain:"altin-kizlar.firebaseapp.com",projectId:"altin-kizlar",storageBucket:"altin-kizlar.firebasestorage.app",messagingSenderId:"738723092835",appId:"1:738723092835:web:f00e203d3e4aeaa0dedb56"};
 var MEDIA={},BLOBU={};
