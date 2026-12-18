@@ -1,7 +1,7 @@
 /* Altın Kızlar Dağıtım: yalnızca personel panelinden kaydedilir.
    Amaç: sayfa ve Firebase dosyaları telefonda saklansın, uygulama hızlı açılsın.
    Sipariş verileri buraya girmez; her zaman doğrudan Firebase'den gelir. */
-var V = "dagitim-v1";
+var V = "dagitim-v2";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
@@ -31,7 +31,7 @@ self.addEventListener("fetch", function (e) {
       var t = setTimeout(function () {
         caches.match(r, { ignoreSearch: true }).then(function (m) { if (m && !done) { done = true; resolve(m); } });
       }, 3500);
-      fetch(r).then(function (res) { clearTimeout(t); if (!done) { done = true; resolve(put(r, res)); } else put(r, res); })
+      fetch(r, { cache: "no-cache" }).then(function (res) { clearTimeout(t); if (!done) { done = true; resolve(put(r, res)); } else put(r, res); })
         .catch(function () { clearTimeout(t); caches.match(r, { ignoreSearch: true }).then(function (m) { if (!done) { done = true; resolve(m || Response.error()); } }); });
     }));
     return;
