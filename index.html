@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797637015">
+<meta name="build" content="1797637871">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -979,6 +979,55 @@ body.pub .demo{display:none!important}
 body.crewonly .views a:not([data-view="personel"]){display:none!important}
 body.crewonly .clock,body.crewonly .views a[data-view="musteri"]{display:none!important}
 .lpick{height:300px;border-radius:12px;border:1.5px solid var(--s-line);overflow:hidden}
+
+/* Aboneliğim: düzenli, profesyonel kart tasarımı */
+.acctab .cdot{position:static;margin-left:6px;vertical-align:middle}
+.subx{gap:16px;padding:18px}
+.subx-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.subx-eye{display:block;font-size:calc(11.5px*var(--s-fz,1));font-weight:800;letter-spacing:.14em;color:var(--s-muted,#6b6b6b)}
+.subx-title{margin:3px 0 0;font-size:calc(26px*var(--s-fz,1));line-height:1.1;font-weight:800}
+.subx-items{list-style:none;margin:0;padding:0;display:grid;border:1px solid var(--s-line);border-radius:14px;overflow:hidden}
+.subx-items li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:10px;padding:11px 14px}
+.subx-items li+li{border-top:1px solid var(--s-line)}
+.subx-items .q{font-size:calc(17px*var(--s-fz,1));font-weight:800;color:var(--s-accent,#0b4d2a)}
+.subx-items .n{display:grid;gap:1px}.subx-items .n b{font-size:calc(15.5px*var(--s-fz,1))}
+.subx small,.subx-ed small{font-size:calc(13px*var(--s-fz,1));color:var(--s-muted,#6b6b6b);font-weight:500}
+.subx-next{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:rgba(224,169,59,.14);border:1.5px solid rgba(224,169,59,.55)}
+.subx-next .dt{display:grid;gap:1px}.subx-next .dt b{font-size:calc(20px*var(--s-fz,1));line-height:1.15}.subx-next .dt span{font-size:calc(15px*var(--s-fz,1));font-weight:600}
+.subx-next.off{background:var(--s-tint,rgba(0,0,0,.05));border-color:var(--s-line)}
+.subx-next.off .dt b,.subx-next.off .dt span{text-decoration:line-through;opacity:.55}
+.subx-more{display:grid;gap:0}.subx-more>small{margin-bottom:4px;font-weight:700;letter-spacing:.04em}
+.subx-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-top:1px solid var(--s-line);font-size:calc(15px*var(--s-fz,1))}
+.subx-row .dd em{font-style:normal;font-size:calc(12px*var(--s-fz,1));font-weight:800;color:#a03a1b;background:rgba(160,58,27,.1);padding:2px 8px;border-radius:999px;margin-left:8px}
+.subx-row.off .dd{opacity:.6}
+.subx-link{border:0;background:none;font:inherit;font-weight:800;font-size:calc(14px*var(--s-fz,1));color:var(--s-accent,#0b4d2a);padding:8px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.subx-closed{font-size:calc(13px*var(--s-fz,1));color:var(--s-muted,#6b6b6b)}
+.subx-main{width:100%;min-height:52px}
+.subx-sec{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.subx-sec .btn{width:100%;min-height:46px;padding:10px 8px;font-size:calc(14.5px*var(--s-fz,1))}
+.subx-danger{color:#a03a1b!important;border-color:rgba(160,58,27,.35)!important}
+.subx-note{margin:0;font-size:calc(13.5px*var(--s-fz,1));color:var(--s-muted,#6b6b6b)}
+.subx-ed{display:grid;gap:14px}
+.subx-h{display:flex;align-items:center;gap:10px;font-size:calc(17px*var(--s-fz,1))}
+.subx-h .no{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--s-accent,#0b4d2a);color:var(--s-accent-fg,#fff);font-size:calc(13px*var(--s-fz,1));font-weight:800;flex:none}
+.subx-plist{display:grid;border:1px solid var(--s-line);border-radius:14px;overflow:hidden}
+.subx-prow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:11px 14px;background:transparent}
+.subx-prow+.subx-prow{border-top:1px solid var(--s-line)}
+.subx-prow.has{background:rgba(224,169,59,.10)}
+.subx-prow .pn{display:grid;gap:1px;min-width:0}.subx-prow .pn b{font-size:calc(15.5px*var(--s-fz,1))}
+.stepper{display:grid;grid-template-columns:40px 34px 40px;align-items:center;justify-items:center}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--s-line);background:var(--s-surface);color:var(--s-fg);font-size:calc(20px*var(--s-fz,1));font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper b{font-size:calc(17px*var(--s-fz,1));text-align:center}
+.subx-dlist{display:grid;gap:8px}
+.subx-day{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1.5px solid var(--s-line);border-radius:14px;cursor:pointer}
+.subx-day.on{border-color:var(--s-accent,#0b4d2a);background:rgba(224,169,59,.12)}
+.subx-day input{width:22px;height:22px;accent-color:var(--s-accent,#0b4d2a);flex:none;margin:0}
+.subx-day .dt{display:grid;gap:1px}.subx-day .dt b{font-size:calc(16px*var(--s-fz,1))}
+.subx-ed .err:empty{display:none}
+.acctab{padding:10px 8px!important;font-size:calc(14.5px*var(--s-fz,1))!important}
+.subx-act2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.subx-act2 .btn{width:100%;min-height:50px}
 .webord{gap:8px}
 
 .tmap{height:360px;border-radius:12px;border:1px solid var(--line);overflow:hidden}
@@ -3616,16 +3665,22 @@ function subVehicleBox(w){var v=PUBVEH;if(!v||!v.at||Date.now()-v.at>15*60000||v
  var cp={lat:+v.lat,lng:+v.lng},home=w.addr&&w.addr.lat?{lat:+w.addr.lat,lng:+w.addr.lng}:null,pts=home?[cp,home]:[cp,{lat:cp.lat+0.012,lng:cp.lng+0.012},{lat:cp.lat-0.012,lng:cp.lng-0.012}];
  return '<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:calc(18px*var(--s-fz,1))">Dağıtım aracı nerede?</b><span class="livechip"><span class="dot live"></span> Canlı</span></div><div class="mapbox">'+mapSVG({truck:cp,pin:home,box:fitBox(pts,0.8,true),small:true,label:"Dağıtım aracının konumu"})+'</div><p class="muted" style="margin:0;font-size:calc(13px*var(--s-fz,1))">Mavi nokta dağıtım aracımız'+(home?', kırmızı işaret sizin adresiniz':'')+'. Konum birkaç saniyede bir güncellenir.</p></div>'}
 function webZone(w){return (w.addr&&w.addr.zone)||(PB[phDigits(w.phone)]||{}).zone||""}
-function subEditor(w,E){var z=zoneBy(webZone(w)),days=z&&z.days.length?sortDays(z.days):[+w.day];
- return '<div style="display:grid;gap:10px"><b>Ürünleri seçin</b>'+S.products.map(function(p){var q=E.items[p.id]||0;return '<div class="row" style="justify-content:space-between"><span>'+esc(p.name+' · '+p.size)+'</span><span class="row" style="gap:8px"><button type="button" class="btn ghost small" data-act="se-dec" data-id="'+p.id+'" aria-label="Azalt">−</button><b class="num" style="min-width:22px;text-align:center">'+q+'</b><button type="button" class="btn ghost small" data-act="se-inc" data-id="'+p.id+'" aria-label="Artır">+</button></span></div>'}).join("")+
-  '<b>Hangi gün gelsin?</b>'+days.map(function(x){var n=nextOnDay(x);return '<label class="subday'+(E.day===x?' on':'')+'"><input type="radio" name="se-day" data-act="se-day" data-v="'+x+'"'+(E.day===x?' checked':'')+'><span><b>Her '+GUN[x]+'</b>'+(n!=null?'<span class="muted" style="display:block;font-size:calc(13px*var(--s-fz,1))">Sonraki teslimat: '+dayLabel(n)+'</span>':'')+'</span></label>'}).join("")+
-  '<p class="err" id="se-err" role="alert"></p><div class="row" style="gap:8px"><button class="btn small" data-act="se-save">Kaydet</button><button class="btn ghost small" data-act="se-cancel">Vazgeç</button></div></div>'}
-function webSubCard(w){var act=w.active!==false,sk=w.skip||[],st=act?"Aktif":"Durduruldu",E=S.draft.subEd,h='<div class="card webord"><div class="row" style="justify-content:space-between"><b>Haftalık abonelik · her '+GUN[w.day]+'</b><span class="chip '+(act?'c-ok':'c-info')+'">'+st+'</span></div><div class="muted">'+esc(itemsText(S,w.items||{}))+'</div>';
- if(w.cd)return h+'<p class="muted" style="margin:0;font-size:calc(13px*var(--s-fz,1))">Aboneliğiniz hesabınıza bağlanıyor. Birkaç saniye sonra buradan değiştirebilirsiniz.</p></div>';
- if(E&&E.id===w.id&&custScreen==="account")return h+subEditor(w,E)+'</div>';
- if(act){var a0=nextOnDay(w.day);if(a0!=null){h+='<div style="display:grid;gap:6px"><span class="muted" style="font-size:calc(13px*var(--s-fz,1))">Önümüzdeki teslimatlar. İstemediğiniz haftayı atlayabilirsiniz:</span>';for(var k=0;k<4;k++){var a=a0+7*k,sx=sk.indexOf(a)>=0;h+='<div class="row" style="justify-content:space-between"><span>'+dayLabel(a)+(sx?' · <b>atlanacak</b>':'')+'</span>'+(subCanChange(a)?'<button class="btn ghost small" data-act="ws-skip" data-id="'+w.id+'" data-abs="'+a+'">'+(sx?'Geri al':'Bu haftayı atla')+'</button>':'<span class="muted" style="font-size:calc(13px*var(--s-fz,1))">değişiklik kapandı</span>')+'</div>'}h+='</div>'}
+function subPN(p){return {n:esc(p.name),z:esc(String(p.size||"").replace(" şişe","").replace(" viyol",""))}}
+function subEditor(w,E){var z=zoneBy(webZone(w)),days=z&&z.days.length?sortDays(z.days):[+w.day],tot=0;
+ var rows=S.products.map(function(p){var q=E.items[p.id]||0,t=subPN(p);tot+=q;return '<div class="subx-prow'+(q?' has':'')+'"><span class="pn"><b>'+t.n+'</b><small>'+t.z+'</small></span><span class="stepper"><button type="button" data-act="se-dec" data-id="'+p.id+'" aria-label="Azalt"'+(q?'':' disabled')+'>−</button><b class="num">'+q+'</b><button type="button" data-act="se-inc" data-id="'+p.id+'" aria-label="Artır">+</button></span></div>'}).join("");
+ var dys=days.map(function(x){var n=nextOnDay(x);return '<label class="subx-day'+(E.day===x?' on':'')+'"><input type="radio" name="se-day" data-act="se-day" data-v="'+x+'"'+(E.day===x?' checked':'')+'><span class="dt"><b>Her '+GUN[x]+'</b>'+(n!=null?'<small>Sıradaki teslimat: '+dayLabel(n)+'</small>':'')+'</span></label>'}).join("");
+ return '<div class="subx-ed"><div class="subx-h"><span class="no">1</span><b>Ürünleri seçin</b></div><div class="subx-plist">'+rows+'</div><div class="subx-h"><span class="no">2</span><b>Hangi gün gelsin?</b></div><div class="subx-dlist">'+dys+'</div><p class="err" id="se-err" role="alert"></p><div class="subx-act2"><button class="btn" data-act="se-save">Kaydet</button><button class="btn ghost" data-act="se-cancel">Vazgeç</button></div></div>'}
+function webSubCard(w){var act=w.active!==false,sk=w.skip||[],E=S.draft.subEd,its=S.products.filter(function(p){return (w.items||{})[p.id]}).map(function(p){var t=subPN(p);return '<li><span class="q num">'+w.items[p.id]+'×</span><span class="n"><b>'+t.n+'</b><small>'+t.z+'</small></span></li>'}).join("");
+ var h='<div class="card subx"><div class="subx-top"><div><span class="subx-eye">HAFTALIK ABONELİK</span><h3 class="subx-title">Her '+GUN[w.day]+'</h3></div><span class="chip '+(act?'c-ok':'c-info')+'">'+(act?'Aktif':'Durduruldu')+'</span></div><ul class="subx-items">'+(its||'<li><span class="n"><small>Ürün seçilmemiş</small></span></li>')+'</ul>';
+ if(w.cd)return h+'<p class="subx-note">Aboneliğiniz hesabınıza bağlanıyor. Birkaç saniye sonra buradan değiştirebilirsiniz.</p></div>';
+ if(E&&E.id===w.id&&custScreen==="account")return h.replace(/<ul class="subx-items">.*<\/ul>$/,'')+subEditor(w,E)+'</div>';
+ if(act){var a0=nextOnDay(w.day);if(a0!=null){
+   var dl=function(a){var d=absDate(a);return {g:GUN[d.getDay()],t:d.getDate()+" "+AY[d.getMonth()]}},x0=dl(a0),s0=sk.indexOf(a0)>=0;
+   h+='<div class="subx-next'+(s0?' off':'')+'"><div class="dt"><small>'+(s0?'Bu hafta atlanacak':'Sıradaki teslimat')+'</small><b>'+x0.g+'</b><span>'+x0.t+'</span></div>'+(subCanChange(a0)?'<button class="btn ghost small" data-act="ws-skip" data-id="'+w.id+'" data-abs="'+a0+'">'+(s0?'Geri al':'Bu haftayı atla')+'</button>':'<span class="subx-closed">Değişiklik kapandı</span>')+'</div>';
+   var more='';for(var k=1;k<4;k++){var a=a0+7*k,sx=sk.indexOf(a)>=0,d2=dl(a);more+='<div class="subx-row'+(sx?' off':'')+'"><span class="dd"><b>'+d2.g+'</b> '+d2.t+(sx?'<em>atlanacak</em>':'')+'</span>'+(subCanChange(a)?'<button type="button" class="subx-link" data-act="ws-skip" data-id="'+w.id+'" data-abs="'+a+'">'+(sx?'Geri al':'Atla')+'</button>':'<span class="subx-closed">kapandı</span>')+'</div>'}
+   h+='<div class="subx-more"><small>Sonraki teslimatlar</small>'+more+'</div>'}
   if(wd(S.demo.abs)===w.day&&sk.indexOf(S.demo.abs)<0)h+=subVehicleBox(w)}
- h+='<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn small" data-act="ws-edit" data-id="'+w.id+'">Ürün / günü değiştir</button><button class="btn ghost small" data-act="ws-pause" data-id="'+w.id+'">'+(act?'Aboneliği durdur':'Aboneliği yeniden başlat')+'</button><button class="btn ghost small" data-act="ws-stop" data-id="'+w.id+'">Aboneliği iptal et</button></div></div>';return h}
+ h+='<button class="btn subx-main" data-act="ws-edit" data-id="'+w.id+'">Ürün / günü değiştir</button><div class="subx-sec"><button class="btn ghost" data-act="ws-pause" data-id="'+w.id+'">'+(act?'Durdur':'Yeniden başlat')+'</button><button class="btn ghost subx-danger" data-act="ws-stop" data-id="'+w.id+'">Aboneliği iptal et</button></div></div>';return h}
 function webSubSave(){var E=S.draft.subEd,w=E&&MYWEB.filter(function(x){return x.id===E.id})[0],er=document.getElementById("se-err");if(!w)return;
  var items={};Object.keys(E.items).forEach(function(k){if(E.items[k]>0)items[k]=E.items[k]});
  if(!Object.keys(items).length){if(er)er.textContent="En az bir ürün seçin.";return}
