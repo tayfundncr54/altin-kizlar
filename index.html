@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797692073">
+<meta name="build" content="1797692336">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1982,6 +1982,7 @@ function rtcEnsure(route){if(!GM.ok||!window.google||!google.maps||!google.maps.
    var req={origin:origin,destination:LL(dest),waypoints:wps,travelMode:"DRIVING",optimizeWaypoints:false,region:"TR",drivingOptions:{departureTime:new Date(Date.now()+60000),trafficModel:"BESTGUESS"}};
    return svc.route(req).catch(function(e){var mm=String((e&&e.message)||"")+" "+String((e&&e.code)||"");if(/DENIED|OVER_|QUERY_LIMIT/.test(mm))throw e;var r2={};for(var k in req)if(k!=="drivingOptions")r2[k]=req[k];return svc.route(r2)}).then(function(res){var r=res.routes[0];r.legs.forEach(function(lg,k){var id=ch[k]&&ch[k].id;if(!id)return;var d=lg.duration_in_traffic||lg.duration;legs[id]={min:Math.max(1,Math.round(d.value/60)),km:Math.round(lg.distance.value/100)/10};var pp=[];lg.steps.forEach(function(st){(st.path||[]).forEach(function(pt){pp.push([pt.lat(),pt.lng()])})});var stp=Math.max(1,Math.ceil(pp.length/140)),out=[];for(var z=0;z<pp.length;z+=stp)out.push([+pp[z][0].toFixed(5),+pp[z][1].toFixed(5)]);if(pp.length)out.push([+pp[pp.length-1][0].toFixed(5),+pp[pp.length-1][1].toFixed(5)]);paths[id]=out});origin=LL(dest)})})});
   return p}).then(function(){if(RTC.key!==key)return;RTC={key:key,ok:true,legs:legs,paths:paths,at:Date.now(),busy:false,err:""};rtcStore({key:key,legs:legs,paths:paths,at:RTC.at});softRender()}).catch(function(e){if(RTC.key!==key)return;var m=String((e&&e.message)||"")+" "+String((e&&e.code)||"")+" "+(e&&e.message?"":String(e));var st=(m.match(/(REQUEST_DENIED|ZERO_RESULTS|NOT_FOUND|MAX_WAYPOINTS_EXCEEDED|OVER_QUERY_LIMIT|OVER_DAILY_LIMIT|INVALID_REQUEST|UNKNOWN_ERROR|MAX_ROUTE_LENGTH_EXCEEDED)/)||[""])[0];RTC={key:key,ok:false,legs:{},paths:{},at:0,busy:false,err:/DENIED|not enabled|not authorized|ApiNotActivated|API.*(disabled|not)/i.test(m)?"denied":"fail",st:st};try{console.warn("rota",m)}catch(x){}softRender()})}
+var STOPMIN=5; // her durakta teslim + bina içi + araca dönüş payı (dk)
 function etas(){
  // kalan teslimatlar için tahmini varış (dk)
  var route=getRoute().map(byId).filter(Boolean),cw=S.crew[S.demo.abs]||{};
@@ -1989,7 +1990,7 @@ function etas(){
  var lastDone=null;route.forEach(function(o){if(o.status==="teslim")lastDone=o});
  if(lastDone)curPos=lastDone;
  var rk=RTC.ok&&RTC.key===rtcKeyOf(route)?RTC:null;
- route.forEach(function(o){if(o.status==="teslim")return;var lg=rk&&rk.legs[o.id];t+=(lg?lg.min:dist(curPos,o)/32*60)+3;res[o.id]=Math.max(3,Math.round(t));curPos=o});
+ route.forEach(function(o){if(o.status==="teslim")return;var lg=rk&&rk.legs[o.id];t+=(lg?lg.min:dist(curPos,o)/32*60);res[o.id]=Math.max(3,Math.round(t));t+=STOPMIN;curPos=o});
  return res;
 }
 
