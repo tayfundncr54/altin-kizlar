@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797685270">
+<meta name="build" content="1797692073">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1442,7 +1442,9 @@ function hm(m){m=Math.round(m);return String(Math.floor(m/60)).padStart(2,"0")+"
 function toMin(s){var p=String(s||"0:0").split(":");return (+p[0])*60+(+p[1]||0)}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function phoneWa(p){var d=String(p||"").replace(/\D/g,"");if(d.startsWith("0"))d=d.slice(1);if(!d.startsWith("90"))d="90"+d;return d}
-function crewWaMsg(o){return "Merhaba "+String(o.name||"").trim()+" hanım/bey, size ulaşamadığımız için Jersey sütünüzü adresinize bıraktık"}
+var WA_F="asiye aslı ayla aylin aynur aysel aysun ayten ayça ayşe ayşegül ayşen bahar banu behiye belgin berna berrin beyza buket büsra büşra canan cansu cemile cennet ceren damla derya dilara dilek dudu duriye duygu ebru ece elif elvan emel emine esma esra eylem fadime fatma feride fidan figen filiz fulya gamze gizem gonca gül gülay gülizar gülnur gülsüm gülten gülşen hacer hafize halime handan hanife hatice havva hayriye hilal hülya hümeyra ilknur ipek irem işıl jale kader kadriye kamile kevser kezban kübra kıymet lale latife leman leyla makbule mediha medine mehtap melahat melek melike melis merve meryem mine mualla mukaddes müberra müge münevver müzeyyen naciye naime nalan nazan nazlı necla necmiye nermin neslihan nesrin nezahat nigar nihal nilay nilüfer nur nuray nurcan nurgül nurhan nurten pelin perihan pınar rabia rabiye rana reyhan reşide rukiye sabiha safiye sakine saliha seda selin selma sema semiha semra serpil sevcan sevda sevgi sevil sevim sevinç sevtap sibel songül sultan suna sümeyye sündüs tuba tuğba tuğçe tülay türkan yasemin yağmur yeliz yıldız zehra zeliha zerrin zeynep zuhal zübeyde çiğdem özlem ümmü şenay şerife şeyma şule şükran".split(" "),WA_M="adem adnan ahmet ali alper arif atilla aydın ayhan barış batuhan bayram bekir bilal birol burak bülent cafer caner celal cem cemal cengiz cevdet cihan coşkun davut demir doğan durmuş dursun ekrem emre enes engin ercan erdal erdem eren erkan erol ersin ertuğrul esat eyüp fahri faruk fatih ferhat fevzi feyzullah fikret gökhan gürkan güven habib hakan halil hamza harun hasan haydar hayrettin hayri hikmet hilmi hüseyin hüsnü ibrahim ilhan ilyas irfan ismail işık kadir kamil kazım kemal kenan kerem kerim koray kürşat levent mahmut mazlum mehmet melih mesut metin muhammed muhittin murat musa mustafa mücahit mümin naci nail necati necmettin nedim nihat nurettin nuri okan oktay oral orhan orkun osman oğuz oğuzhan ramazan rasim recep reşit rıza sabri sadık sait salih samet selim selçuk sercan serdar serkan sinan süleyman tahir talha taner tarık tayfun tevfik tuncay turan turgut ufuk umut uğur vedat veli volkan yakup yasin yavuz yaşar yunus yusuf yılmaz zafer zekeriya zeki ziya ömer ünal şaban şener şevket şükrü".split(" ");
+function nameTitle(nm){var t=String(nm||"").trim().toLocaleLowerCase("tr").split(/\s+/),w=t.slice(0,-1);if(!w.length)w=t;for(var i=0;i<w.length;i++){if(WA_F.indexOf(w[i])>=0)return "hanım";if(WA_M.indexOf(w[i])>=0)return "bey"}var f=w[0]||"";if(/(gül|nur)$/.test(f)&&f.length>4)return "hanım";return "hanım/bey"}
+function crewWaMsg(o){return "Merhaba "+String(o.name||"").trim()+" "+nameTitle(o.name)+", size ulaşamadığımız için Jersey sütünüzü adresinize bıraktık"}
 function waLink(p,t){return "https://wa.me/"+phoneWa(p)+"?text="+encodeURIComponent(t)}
 var NAV_APPS=[["yandexnavi","Yandex Navigasyon"],["yandexmaps","Yandex Haritalar"],["google","Google Haritalar"],["apple","Apple Haritalar"]];
 function navApp(){return (S.settings&&S.settings.navApp)||"yandexnavi"}
