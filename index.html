@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797639365">
+<meta name="build" content="1797639549">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -690,7 +690,7 @@ table.t td.r,table.t th.r{text-align:right}
 .crew .stop .row.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
 .crew .stop .navpick{margin-left:auto}.crew .stop .navpick label{font-size:calc(12px*var(--s-fz,1));display:flex;align-items:center;gap:6px}.crew .stop .navpick select{padding:6px 8px;font-size:calc(13px*var(--s-fz,1))}
 .crewdock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(29,36,49,.14);display:grid;gap:8px;max-width:620px;margin:0 auto}
-.crewdock .dk1,.crewdock .dk2{display:grid;gap:8px}.crewdock .dk1{grid-template-columns:1fr 56px}.crewdock .dk2{grid-template-columns:1.25fr 1fr}
+.crewdock .dk1,.crewdock .dk2{display:grid;gap:8px}.crewdock .dk1{grid-template-columns:1fr 104px}.crewdock .dk2{grid-template-columns:1.25fr 1fr}
 .crewdock .btn{min-height:50px;border-radius:15px;font-size:calc(15px*var(--s-fz,1));width:100%;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.15;padding:8px 10px}
 .crewdock .btn small{display:block;font-size:calc(12px*var(--s-fz,1));opacity:.9;margin-left:4px}
 .crewdock .dnav{background:var(--accent);color:#fff}.crewdock .dcall{background:var(--sunk);color:var(--fg);font-size:calc(20px*var(--s-fz,1));border:1px solid var(--line)}
@@ -1023,6 +1023,28 @@ details.mahboard>summary{cursor:pointer;list-style:none;display:flex;gap:8px;ali
 .leaflet-container{font:inherit}
 
 body.pub .demo{display:none!important}
+/* dağıtıcı: açık renk teması */
+body.crewonly{--bg:#faf8f3;--surface:#fff;--sunk:#f4f1ea;--line:#e9e4d8;--accent:#c4822c;--shadow:0 1px 2px rgba(29,36,49,.04),0 8px 24px rgba(29,36,49,.06);--ok:#2f8f5b;--ok-bg:#e8f5ee;--bad:#c2453a;--bad-bg:#fcebe8;--warn:#9a6a12;--warn-bg:#fdf3dc;background:var(--bg)}
+body.crewonly .demo{background:#fff;color:#1d2431;border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(29,36,49,.05)}
+body.crewonly::before{background:#fff}
+body.crewonly .views{background:transparent;padding:0}
+body.crewonly .views a[aria-current="page"]{background:color-mix(in srgb,var(--accent) 14%,#fff);color:#8a5416;border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+body.crewonly .syncnote{color:var(--ok);opacity:1}
+body.crewonly .demo-note a,body.crewonly .lglink{color:#1d2431!important}
+body.crewonly .crew .stop{box-shadow:0 6px 22px rgba(29,36,49,.07);border:1px solid var(--line)}
+body.crewonly .sno{background:color-mix(in srgb,var(--accent) 16%,#fff);color:#8a5416}
+body.crewonly .crew .stop .addr{background:#f7f4ec}
+body.crewonly .crewdock{background:rgba(255,255,255,.94)}
+body.crewonly .crewdock .dnav{background:color-mix(in srgb,var(--accent) 18%,#fff);color:#7a470f;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff)}
+body.crewonly .crewdock .dcall{background:#f1f6fd;color:#1f4fd8;border:1px solid #d6e4fb}
+body.crewonly .crewdock .btn.dok{background:#e3f4ea!important;color:#1d7a47!important;border:1px solid #bfe3cd!important}
+body.crewonly .crewdock .btn.dhv{background:#e8effd!important;color:#1f4fd8!important;border:1px solid #cddcf9!important}
+body.crewonly .cqs .plus{background:color-mix(in srgb,var(--accent) 18%,#fff);color:#7a470f;border:1px solid color-mix(in srgb,var(--accent) 35%,#fff)}
+body.crewonly .ced .btn.dok{background:#e3f4ea;color:#1d7a47;border:1px solid #bfe3cd}
+body.crewonly .notify{background:#eaf6ee}
+body.crewonly .crew .btn.wa{background:#d9f1e2!important;color:#1b6b40!important;border:1px solid #b9e2c9}
+body.crewonly .crew .btn.big:not(.pc-cash):not(.pc-hv):not(.wa){background:color-mix(in srgb,var(--accent) 16%,#fff);color:#7a470f}
+body.crewonly .vanrow{background:#f4f1ea}
 body.crewonly .demo-note{display:none}body.crewonly.accopen .demo-note{display:block;opacity:1;font-size:calc(13px*var(--s-fz,1));padding:6px 12px}
 .acctog{margin-left:auto;margin-right:10px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:18px;display:none}body.crewonly .acctog{display:block}
 .cednote{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:calc(13px*var(--s-fz,1));font-weight:600}
@@ -3338,6 +3360,7 @@ function crewPrep(list,cw){
   (liters?'<p class="note" style="margin:0">Toplam süt: <b class="num">'+liters+' litre</b></p>':'')+
   (all?'<div class="chip c-ok" style="justify-self:start;font-size:calc(15px*var(--s-fz,1));padding:6px 12px">Hepsi yüklendi, yola çıkabilirsiniz</div>':'')+'</div>'}
 var UNPAID_R=["Evde yoktu, kapıya bırakıldı","Sonra ödeyecek","Havale yapacak","Komşuya / kapıcıya bırakıldı"];
+function crewNavLink(o){if(/Android/i.test(navigator.userAgent)){var c=custOf(o);if(c&&needsPos(c)&&(o.street||c.street))return "geo:0,0?q="+encodeURIComponent((o.zone?o.zone+", ":"")+(o.street||c.street));return "geo:"+o.lat+","+o.lng+"?q="+o.lat+","+o.lng}return dirLinkO(o)}
 function crewEditChip(o){return o&&o.crewEdit?' <span class="chip c-warn" title="Dağıtıcı teslimat sırasında siparişi değiştirdi">✎ Dağıtıcı düzenledi'+(o.crewEdit.at!=null?' · '+hm(o.crewEdit.at):'')+'</span>':''}
 function crewEditNote(o){if(!o||!o.crewEdit)return '';var f={};try{f=JSON.parse(o.crewEdit.from||"{}")}catch(e){}return '<div class="cednote"><b>✎ Dağıtıcı düzenledi</b> · önceki sipariş: '+esc(itemsShort(f)||"–")+(o.extraCash?' · fark nakit alındı '+tl(o.extraCash):'')+'</div>'}
 function xDiff(o){return o&&o.pay==="havale"&&o.paid&&o.paidAmt!=null&&o.total>o.paidAmt?o.total-o.paidAmt:0}
@@ -3358,7 +3381,7 @@ function renderCrew(){
  var a=S.demo.abs,list=todayOrders();
  var cw=S.crew[a]=S.crew[a]||{started:false,notified:[]};
  var phH='<div class="ph"><div><h1>'+T("p_title")+'</h1><p>'+(BETA?'Dağıtım':'Mehmet (örnek)')+' · '+dayLabel(a)+'</p></div></div>',h='<div class="crew wrap">'+phH;
- var locNote='';if(cw.started&&todayOrders().some(function(o){return o.status!=="teslim"}))locNote='<div class="alert c-info" style="font-size:calc(14px*var(--s-fz,1));display:grid;gap:4px"><span><span class="dot live"></span> <b id="live-note">'+(LW.err==="izin"?'Konum izni verilmedi. Telefonun ayarlarından bu siteye konum izni verin.':LW.sent?'Konumunuz paylaşılıyor ✓ son gönderim '+hm2(LW.sent):'Konumunuz paylaşılmaya başlıyor…')+'</b></span><span class="note">Yönetici aracın yerini haritada görüyor. Navigasyona geçtiğinizde paylaşım durur, bu ekrana dönünce devam eder. Dağıtım bitince kendiliğinden kapanır.</span></div>';
+ var locNote='';
  if(!list.length)return h+'<div class="box"><h2>Bugün teslimat yok</h2><p class="sub">'+(BETA?(function(){var nx=S.orders.filter(function(o){return o.abs>a&&o.status==="bekliyor"}).map(function(o){return o.abs}).sort(function(x,y){return x-y})[0];return nx!=null?'Sıradaki teslimat: <b>'+dayLabel(nx)+'</b> ('+S.orders.filter(function(o){return o.abs===nx&&o.status==="bekliyor"}).length+' sipariş). O gün sabah liste burada hazır olur.':'Henüz bekleyen sipariş yok.'})():'Üstteki şeritten Pazartesi, Salı, Perşembe veya Cumartesi\'yi seçin.')+'</p></div></div>';
  var route=getRoute().map(byId).filter(Boolean),et=etas();
  var cur=route.filter(function(o){return o.status!=="teslim"})[0];
@@ -3388,8 +3411,8 @@ function renderCrew(){
    (cur.note?'<div class="warnnote'+(cur.noteNew?' fresh':'')+'">'+(cur.noteNew?'<span class="newtag">YENİ NOT'+(cur.noteAt!=null?' · '+hm(cur.noteAt):'')+'</span>':'')+esc(cur.note)+(cur.noteNew?'<button class="btn small" style="margin-top:8px;text-transform:none;display:flex" data-act="note-seen" data-id="'+cur.id+'">Gördüm</button>':'')+'</div>':'')+
    (ced?crewEditor(cur):'<div class="chips-h"><b>Sipariş</b><button class="btn ghost small" data-act="crew-edit" data-id="'+cur.id+'">✎ Düzenle</button></div><ul class="items">'+crewItems(cur.items)+'</ul>'+(cur.crewEdit?'<div class="cedited">Teslimatta düzenlendi'+(cur.crewEdit.at!=null?' · '+hm(cur.crewEdit.at):'')+'</div>':'')+payBox)+
    (needsPos(custOf(cur))?'<div class="nopos"><b>📍 Bu kişinin konumu henüz kayıtlı değil.</b><span>Kapıya varınca aşağıdaki düğmeye basın; telefonunuzun konumu kaydedilir.</span><button class="btn small" data-act="save-pos" data-id="'+cur.id+'">Konumu buraya kaydet</button><input class="inp posin" data-poscid="'+esc(cur.cid||"")+'" placeholder="Veya yapıştırın: 40.78123, 30.40456" autocomplete="off"></div>':'')+
-   '<div class="row sec"><button class="btn ghost small" data-act="later" data-id="'+cur.id+'">Evde yok, sonra bırak</button>'+navPick(cur.lat,cur.lng)+'</div></article>';
-  if(!ced)h+='<div class="crewdock" role="toolbar" aria-label="Teslimat işlemleri"><div class="dk1"><a class="btn dnav" target="_blank" rel="noopener" href="'+dirLinkO(cur)+'">🧭 Yol tarifi · '+(NAV_APPS.filter(function(x){return x[0]===navApp()})[0]||["",""])[1].replace(" Navigasyon","")+'</a><a class="btn dcall" aria-label="Müşteriyi ara" href="tel:'+esc(cur.phone.replace(/\s/g,""))+'">📞</a></div>'+
+   '<div class="row sec"><button class="btn ghost small" data-act="later" data-id="'+cur.id+'">Evde yok, sonra bırak</button>'+'</div></article>';
+  if(!ced)h+='<div class="crewdock" role="toolbar" aria-label="Teslimat işlemleri"><div class="dk1"><a class="btn dnav" target="_blank" rel="noopener" href="'+crewNavLink(cur)+'">🧭 Yol tarifi</a><a class="btn dcall" aria-label="Müşteriyi ara" href="tel:'+esc(cur.phone.replace(/\s/g,""))+'">📞 Ara</a></div>'+
    (cur.pay==="havale"&&cur.paid?(xDiff(cur)?'<div class="dk2"><button class="btn dok" data-act="deliver" data-id="'+cur.id+'" data-v="fark">💵 Fark nakit aldım<small>'+tl(xDiff(cur))+'</small></button><button class="btn dhv" data-act="deliver" data-id="'+cur.id+'" data-v="farkyok">Fark alınamadı</button></div>':'<button class="btn dok" data-act="deliver" data-id="'+cur.id+'" data-v="">✓ Teslim ettim · havalesi gelmişti</button>'):
     '<div class="dk2"><button class="btn dok pc-cash" data-act="deliver" data-id="'+cur.id+'" data-v="nakit">💵 Nakit aldım<small>'+tl(cur.total)+'</small></button><button class="btn dhv pc-hv" data-act="deliver" data-id="'+cur.id+'" data-v="havale">🏦 Havale yapacak</button></div>')+'</div>';
   h+=notifyH+prep+locNote;
