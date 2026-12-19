@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797641270">
+<meta name="build" content="1797681928">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1089,6 +1089,31 @@ body.crewonly #toast{bottom:calc(170px + env(safe-area-inset-bottom,0px))!import
 .qact{margin-left:auto;display:flex;gap:8px;flex:none}.qb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;text-decoration:none;border:1.5px solid #9aa4b2;background:#fff}.qb.wa{background:#15803d;border-color:#15803d;color:#fff}.qb.call{background:#fff}
 .partbox{display:grid;gap:8px;background:#fff8e6;border:1.5px solid #e8b84a;border-radius:12px;padding:10px 12px}.partbox b{font-size:calc(14px*var(--s-fz,1))}.partbox small{color:#4a5565}
 .partbox .odrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.partbox .inp{flex:1 1 100%;min-height:44px}.partbox .partok{background:#15803d;color:#fff}
+/* harita sekmesi */
+.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:#e2e7ee;border-radius:14px}
+.ctabs button{min-height:42px;border:0;border-radius:11px;background:transparent;color:#374151;font-size:calc(15px*var(--s-fz,1));font-weight:700}
+.ctabs button.on{background:#fff;color:#111827;box-shadow:0 1px 3px rgba(17,24,39,.18)}
+.crew:has(.rmapwrap){padding-bottom:28px}
+.rmap{position:sticky;top:59px;z-index:6;height:44vh;min-height:270px;margin:6px -12px 0;border-radius:0 0 20px 20px;overflow:hidden;box-shadow:0 10px 24px rgba(17,24,39,.18);background:#e9edf2}
+.rmap .tmap{height:100%;border:0;border-radius:0}
+.rtools{position:absolute;right:10px;bottom:12px;display:grid;gap:8px;z-index:7}
+.rtools button{width:52px;padding:6px 0 5px;border:0;border-radius:14px;background:#fff;color:#111827;font-size:20px;line-height:1.1;box-shadow:0 2px 8px rgba(17,24,39,.28);display:grid;justify-items:center}
+.rtools button span{font-size:10px;font-weight:700;color:#4a5565}
+.rlist{display:grid;gap:12px;padding-top:12px}
+.rcard{background:#fff;border:1.5px solid #d3d9e2;border-radius:18px;padding:12px;display:grid;gap:10px;box-shadow:0 2px 4px rgba(17,24,39,.05),0 8px 20px rgba(17,24,39,.06);scroll-margin-top:calc(59px + 44vh + 16px)}
+.rcard.cur{border-color:#1d4ed8}.rcard.sel{box-shadow:0 0 0 3px rgba(29,78,216,.28),0 8px 20px rgba(17,24,39,.10);border-color:#1d4ed8}.rcard.done{opacity:.62;padding:10px 12px;gap:0}
+.rtop{display:flex;align-items:center;gap:12px;cursor:pointer}
+.rpin{flex:none;width:38px;height:38px;border-radius:50%;background:#1b6b3f;color:#fff;display:grid;place-items:center;font-weight:800;font-size:calc(16px*var(--s-fz,1));border:2.5px solid #fff;box-shadow:0 0 0 1.5px #1b6b3f}.rpin.cur{background:#1d4ed8;box-shadow:0 0 0 1.5px #1d4ed8}.rpin.done{background:#8a94a3;box-shadow:0 0 0 1.5px #8a94a3}
+.rwho{min-width:0;display:grid;gap:2px;flex:1}.rwho b{font-size:calc(17px*var(--s-fz,1));color:#0b1220;line-height:1.2}.rwho small{font-size:calc(12px*var(--s-fz,1));color:#4a5565;line-height:1.3}
+.reta{display:grid;justify-items:end;gap:1px;flex:none}.reta b{font-size:calc(17px*var(--s-fz,1));color:#111827}.reta small{font-size:calc(12px*var(--s-fz,1));color:#4a5565}.rdone{font-size:calc(12px*var(--s-fz,1));font-weight:800;color:#15803d}
+.ritems{background:#eef1f5;border-radius:12px;padding:9px 12px;font-size:calc(14px*var(--s-fz,1));color:#111827;display:flex;flex-wrap:wrap;gap:4px 8px}.ritems b{color:#1b6b3f}.ritems i{color:#9aa4b2;font-style:normal}
+.rtags{display:flex;flex-wrap:wrap;gap:6px}.rtag{font-size:calc(12px*var(--s-fz,1));font-weight:700;border-radius:99px;padding:4px 10px;background:#e9edf2;color:#374151}
+.rtag.cash{background:#fde4e1;color:#9b1c10}.rtag.ok{background:#dcf3e4;color:#0f5e2c}.rtag.wait{background:#ffefc2;color:#5c3700}.rtag.bad{background:#b42318;color:#fff}.rtag.note{background:#fff3c8;color:#5c3700;border-radius:10px;font-weight:600}
+.ract{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid #e1e5ec;padding-top:10px}
+.ra{display:grid;justify-items:center;align-content:center;gap:2px;height:56px;border-radius:14px;border:1.5px solid #c3cad5;background:#fff;color:#111827;text-decoration:none;font:inherit}
+.ra i{font-style:normal;font-size:20px;line-height:1}.ra span{font-size:calc(11px*var(--s-fz,1));font-weight:700}
+.ra.nav{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.ra.wa{background:#e1f3e8;border-color:#a9d9bb;color:#0f5e2c}.ra.ok{background:#15803d;border-color:#15803d;color:#fff}
+.ra:active{transform:scale(.97)}
 body.crewonly .demo-note{display:none}body.crewonly.accopen .demo-note{display:block;opacity:1;font-size:calc(13px*var(--s-fz,1));padding:6px 12px}
 .acctog{margin:0 0 0 4px;width:38px;height:38px;border-radius:999px;border:1.5px solid #9aa4b2;background:#fff;font-size:17px;line-height:1;display:none;align-self:center;padding:0}body.crewonly .acctog{display:block}
 .cednote{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:calc(13px*var(--s-fz,1));font-weight:600}
@@ -1850,8 +1875,20 @@ function showUndo(label,snap){var b=document.getElementById("undo-bar");if(!b){b
  var secs=(snap&&snap.secs)||3,left=secs,uact=(snap&&snap.act)||"undo-deliver";clearInterval(undoTimer);window._undo=snap;b.hidden=false;
  var draw=function(){b.innerHTML='<span>'+esc(label)+'</span><button type="button" data-act="'+uact+'">Geri al <b class="num">'+left+'</b></button><i style="animation-duration:'+secs+'s"></i>'};draw();
  undoTimer=setInterval(function(){left--;if(left<=0)hideUndo();else{var n2=b.querySelector("b");if(n2)n2.textContent=left}},1000)}
-function crewGo(id){var o=byId(id);if(!o||o.status==="teslim")return;var r=getRoute(),cur=r.map(byId).filter(function(x){return x&&x.status!=="teslim"})[0];if(!cur||cur.id===id){window.scrollTo(0,0);return}
- var snap={act:"undo-route",secs:8,route:r.slice(),abs:S.demo.abs};r.splice(r.indexOf(id),1);r.splice(r.indexOf(cur.id),0,id);S.draft.crewEdit="";S.draft.debtPart="";render();window.scrollTo(0,0);showUndo(o.name+" öne alındı · şimdi bu adrese",snap)}
+function crewMapTab(route,cw,cur,et){var f=S.settings.farm,prev=f&&f.lat?f:null,cum=0,base=cw.started?S.demo.min:toMin(S.settings.depart);
+ var LB={milk3:"3 lt süt",milk5:"5 lt süt",butter:"Tereyağı",cheese:"Peynir",egg15:"15'li yumurta",egg30:"30'lu yumurta"};
+ var cards=route.map(function(o,i){var km=null;if(prev&&o.lat){cum+=dist(prev,o);km=cum}if(o.lat)prev=o;
+  var done=o.status==="teslim",isC=cur&&o.id===cur.id,col=done?"done":(isC?"cur":"");
+  var arr=!done&&et[o.id]!=null?hm(base+et[o.id]):"";
+  var items=S.products.filter(function(p){return o.items[p.id]}).map(function(p){return '<b>'+o.items[p.id]+'×</b> '+esc(LB[p.id]||p.name)}).join('<i>·</i>');
+  var db=debtOf(o.cid||o.phone),bal=db?db.list.filter(function(x){return x.id!==o.id}).reduce(function(x,y){return x+debtLeft(y)},0):0;
+  var pay=o.pay==="kapida"?'<span class="rtag cash">💵 '+tl(o.total)+' nakit</span>':(o.paid?'<span class="rtag ok">🏦 Havale ödendi</span>':'<span class="rtag wait">🏦 Havale bekleniyor</span>');
+  return '<article class="rcard '+col+(S.draft.rsel===o.id?' sel':'')+'" id="rc-'+o.id+'" data-id="'+o.id+'"><div class="rtop" data-act="rmap-pin" data-id="'+o.id+'"><span class="rpin '+col+'">'+(done?"✓":i+1)+'</span><div class="rwho"><b>'+esc(o.name)+'</b><small>'+esc(o.zone)+' · '+esc(o.street||"")+' · Bina '+esc(o.bina)+(o.daire?' D '+esc(o.daire):'')+'</small></div><div class="reta">'+(done?'<span class="rdone">Teslim edildi</span>':'<b class="num">'+arr+'</b>'+(km!=null?'<small class="num">'+km.toFixed(1).replace(".",",")+' km</small>':''))+'</div></div>'+
+   (done?'':'<div class="ritems">'+items+'</div><div class="rtags">'+pay+(bal?'<span class="rtag bad">Bakiye '+tl(bal)+'</span>':'')+(o.note?'<span class="rtag note">'+(o.noteNew?'Yeni not: ':'Not: ')+esc(o.note)+'</span>':'')+'</div>'+
+   '<div class="ract"><a class="ra nav" target="_blank" rel="noopener" href="'+crewNavLink(o)+'"><i>➤</i><span>Yol tarifi</span></a><a class="ra" href="tel:'+esc(o.phone.replace(/\s/g,""))+'"><i>📞</i><span>Ara</span></a><a class="ra wa" target="_blank" rel="noopener" href="'+waLink(o.phone,"Merhaba "+o.name.split(" ")[0]+", Altın Kızlar Jersey Süt Çiftliği'nden yazıyoruz.")+'"><i>💬</i><span>Yaz</span></a><button type="button" class="ra ok" data-act="rmap-deliver" data-id="'+o.id+'"><i>✓</i><span>Teslim</span></button></div>')+'</article>'}).join("");
+ return '<div class="rmapwrap"><div class="rmap"><div id="tmap" class="tmap rtmap"></div><div class="rtools"><button type="button" data-act="rmap-fit" aria-label="Tüm duraklar">⤢<span>Tümü</span></button><button type="button" data-act="rmap-cur" aria-label="Sıradaki durak">◎<span>Sıradaki</span></button></div></div><div class="rlist">'+cards+'</div></div>'}
+function crewGo(id){var o=byId(id);if(!o||o.status==="teslim")return;var r=getRoute(),cur=r.map(byId).filter(function(x){return x&&x.status!=="teslim"})[0];if(!cur||cur.id===id){window.scrollTo(0,0);return false}
+ var snap={act:"undo-route",secs:8,route:r.slice(),abs:S.demo.abs};r.splice(r.indexOf(id),1);r.splice(r.indexOf(cur.id),0,id);S.draft.crewEdit="";S.draft.debtPart="";render();window.scrollTo(0,0);showUndo(o.name+" öne alındı · şimdi bu adrese",snap);return true}
 function takeSnap(ids,label){var o={};ids.forEach(function(i){var x=byId(i);if(x)o[i]=JSON.parse(JSON.stringify(x))});return{act:"undo-gen",secs:8,orders:o,pay:JSON.parse(JSON.stringify(S.payments)),stock:JSON.parse(JSON.stringify(S.stock)),debtPart:S.draft.debtPart||""}}
 function toast(t){var el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){el.hidden=true},2600)}
 function zoneBy(n){return S.zones.filter(function(z){return z.name===n})[0]}
@@ -3434,7 +3471,8 @@ function renderCrew(){
  var route=getRoute().map(byId).filter(Boolean),et=etas();
  var cur=route.filter(function(o){return o.status!=="teslim"})[0];
  var done=route.filter(function(o){return o.status==="teslim"}).length;
- h=h.replace(phH,'<div class="chead"><div class="ct"><b>'+dayLabel(a)+'</b><span>'+(done<route.length?(route.length-done)+' teslimat kaldı':'Hepsi tamamlandı')+'</span></div><div class="cprog" aria-label="'+done+' / '+route.length+' teslim edildi"><span class="num">'+done+'<small>/'+route.length+'</small></span><i><u style="width:'+(route.length?Math.round(done/route.length*100):0)+'%"></u></i></div></div>');
+ h=h.replace(phH,'<div class="chead"><div class="ct"><b>'+dayLabel(a)+'</b><span>'+(done<route.length?(route.length-done)+' teslimat kaldı':'Hepsi tamamlandı')+'</span></div><div class="cprog" aria-label="'+done+' / '+route.length+' teslim edildi"><span class="num">'+done+'<small>/'+route.length+'</small></span><i><u style="width:'+(route.length?Math.round(done/route.length*100):0)+'%"></u></i></div></div><div class="ctabs" role="tablist"><button type="button" role="tab" class="'+(S.draft.ctab==="harita"?'':'on')+'" data-act="ctab" data-v="liste">📋 Teslimat</button><button type="button" role="tab" class="'+(S.draft.ctab==="harita"?'on':'')+'" data-act="ctab" data-v="harita">🗺 Harita</button></div>');
+ if(S.draft.ctab==="harita")return h+crewMapTab(route,cw,cur,et)+'</div>';
  var prep=crewPrep(list,cw);if(!cw.started)h+=prep;
  if(cw.started)h+=crewAlerts();
 
@@ -3474,8 +3512,7 @@ function renderCrew(){
    '<div class="handover">Çiftliğe teslim edilecek nakit: <b class="num">'+tl(cs.gotSum)+'</b>'+(cs.oldGot?'<div class="note">Bunun '+tl(cs.oldGot)+' eski bakiye tahsilatı</div>':'')+'</div>'+
    (cs.un.length?'<div class="unlist"><b>Ödeme alınamayanlar</b>'+cs.un.map(function(o){return '<div class="row" style="justify-content:space-between"><span>'+esc(o.name)+' <span class="note">· '+esc(o.unpaidReason||"")+'</span></span><b class="num">'+tl(debtLeft(o))+'</b></div>'}).join("")+'<span class="note">Yönetici bu listeyi panelde görüyor.</span></div>':'')+'</div>';
  }
- var rc=cashSummary(route);if(cw.started&&!cur)return h+'</div>';h+='<div class="box"><div class="row" style="justify-content:space-between"><h2>Harita</h2><span class="note">Numaraya dokununca o adrese geçilir</span></div><div class="crewmap"><div id="tmap" class="tmap"></div></div></div>';
- h+='<div class="box"><div class="row" style="justify-content:space-between"><h2>Bugünün listesi ('+done+' / '+route.length+')</h2><button class="btn ghost small" data-act="rt-calc">↻ Bulunduğum yerden en kısa sıra</button></div>'+(rc.got.length||rc.un.length?'<p class="sub" style="margin:0">Toplanan nakit: <b class="num">'+tl(rc.gotSum)+'</b>'+(rc.un.length?' · Alınamayan: <b class="num" style="color:var(--bad)">'+tl(rc.unSum)+'</b>':'')+'</p>':'')+'<div class="upcoming">'+route.map(function(o,i){var e=et[o.id];var isC=cw.started&&cur&&o.id===cur.id,canGo=o.status!=="teslim"&&!(cur&&o.id===cur.id);return '<div class="up'+(o.status==="teslim"?' done':'')+(canGo?' go':'')+(isC?' iscur':'')+'"'+(canGo?' role="button" tabindex="0" data-act="crew-go" data-id="'+o.id+'"':'')+'><span class="n">'+(o.status==="teslim"?"✓":i+1)+'</span><div style="min-width:0"><b>'+esc(o.name)+'</b><br><span class="note">'+esc(o.zone)+' · Bina '+esc(o.bina)+(o.blok?' '+esc(o.blok):'')+' D '+esc(o.daire)+'</span>'+(o.note&&o.status!=="teslim"?'<br><span class="chip '+(o.noteNew?'c-bad':'c-warn')+'">'+(o.noteNew?'Yeni not: ':'Not: ')+esc(o.note)+'</span>':'')+'</div><span class="note num rgt">'+(o.status==="teslim"?"Teslim":(isC?'<b class="nowchip">Şu an</b>':(o.notified?"Haber verildi":(cw.started&&e?"~"+e+" dk":""))))+(canGo?'<span class="gochip">Önce git ›</span>':'')+'</span></div>'}).join("")+'</div></div>';
+ var rc=cashSummary(route);if(cw.started&&!cur)return h+'</div>';h+='<div class="box"><div class="row" style="justify-content:space-between"><h2>Bugünün listesi ('+done+' / '+route.length+')</h2><button class="btn ghost small" data-act="rt-calc">↻ Bulunduğum yerden en kısa sıra</button></div>'+(rc.got.length||rc.un.length?'<p class="sub" style="margin:0">Toplanan nakit: <b class="num">'+tl(rc.gotSum)+'</b>'+(rc.un.length?' · Alınamayan: <b class="num" style="color:var(--bad)">'+tl(rc.unSum)+'</b>':'')+'</p>':'')+'<div class="upcoming">'+route.map(function(o,i){var e=et[o.id];var isC=cw.started&&cur&&o.id===cur.id,canGo=o.status!=="teslim"&&!(cur&&o.id===cur.id);return '<div class="up'+(o.status==="teslim"?' done':'')+(canGo?' go':'')+(isC?' iscur':'')+'"'+(canGo?' role="button" tabindex="0" data-act="crew-go" data-id="'+o.id+'"':'')+'><span class="n">'+(o.status==="teslim"?"✓":i+1)+'</span><div style="min-width:0"><b>'+esc(o.name)+'</b><br><span class="note">'+esc(o.zone)+' · Bina '+esc(o.bina)+(o.blok?' '+esc(o.blok):'')+' D '+esc(o.daire)+'</span>'+(o.note&&o.status!=="teslim"?'<br><span class="chip '+(o.noteNew?'c-bad':'c-warn')+'">'+(o.noteNew?'Yeni not: ':'Not: ')+esc(o.note)+'</span>':'')+'</div><span class="note num rgt">'+(o.status==="teslim"?"Teslim":(isC?'<b class="nowchip">Şu an</b>':(o.notified?"Haber verildi":(cw.started&&e?"~"+e+" dk":""))))+(canGo?'<span class="gochip">Önce git ›</span>':'')+'</span></div>'}).join("")+'</div></div>';
  return h+'</div>';
 }
 
@@ -4090,18 +4127,31 @@ function addrFindRun(force){var d=S.draft,key=addrKey(),mhn=d.mah&&d.mah!=="__yo
   save()},function(){if(tok!==AF.tok)return;setFindMsg("Adres aranamadı. Lütfen haritada binanızın üstüne dokunun.")})}
 var TMAP=null,TMK=null,TV=null;
 function truckMark(){if(GH.track&&GM.ok&&document.getElementById("tmap")){var h=GH.track;gClear(h,"tk");var lv0=liveFresh();if(lv0)h.tk=[gEmoji(h.map,lv0.lat,lv0.lng,"🚚","Dağıtım aracı · "+agoTxt(lv0.at),99)];return}if(!TMAP)return;var lv=liveFresh();if(TMK){try{TMK.remove()}catch(e){}TMK=null}if(lv)TMK=L.marker([lv.lat,lv.lng],{icon:L.divIcon({className:"tm-truck",html:"🚚",iconSize:[30,30]}),zIndexOffset:1000}).addTo(TMAP).bindTooltip("Dağıtım aracı · "+agoTxt(lv.at))}
-function mountTrackG(el){var h=gHost("track",el),route=getRoute().map(byId).filter(Boolean),cw=S.crew[S.demo.abs]||{},cur=route.filter(function(o){return o.status!=="teslim"})[0],b=new google.maps.LatLngBounds(),n=0;gClear(h);
- var f=S.settings.farm,line=[];if(f&&f.lat){h.ov.push(gEmoji(h.map,f.lat,f.lng,"🏠","Çiftlik",3));b.extend({lat:f.lat,lng:f.lng});n++;line.push({lat:f.lat,lng:f.lng})}
- route.forEach(function(o,i){var q=posOf(o);if(!q)return;var col=o.status==="teslim"?"#2f7d4f":(cw.started&&cur&&o.id===cur.id?"#b0412e":"#3a2a1e");var mk=gBadge(h.map,q.lat,q.lng,o.status==="teslim"?"✓":i+1,col,(i+1)+". "+o.name+(q.ok?"":" (yaklaşık konum)"),10);if(view==="personel"&&o.status!=="teslim")mk.addListener("click",function(){crewGo(o.id)});h.ov.push(mk);b.extend(q);n++;line.push({lat:q.lat,lng:q.lng})});
- if(line.length>1)h.ov.push(new google.maps.Polyline({path:line,map:h.map,strokeColor:"#3a2a1e",strokeOpacity:0,icons:[{icon:{path:"M 0,-1 0,1",strokeOpacity:.5,scale:3},offset:"0",repeat:"12px"}],clickable:false}));
+function mountTrackG(el){var h=gHost("track",el),route=getRoute().map(byId).filter(Boolean),cw=S.crew[S.demo.abs]||{},cur=route.filter(function(o){return o.status!=="teslim"})[0],b=new google.maps.LatLngBounds(),n=0,rich=el.classList.contains("rtmap");gClear(h);
+ h.map.setOptions({mapTypeControl:!rich,fullscreenControl:!rich,zoomControl:rich,gestureHandling:"greedy"});h.mk={};h.pts={};
+ var f=S.settings.farm,line=[],lineDone=[];if(f&&f.lat){h.ov.push(gEmoji(h.map,f.lat,f.lng,"🏠","Çiftlik",3));b.extend({lat:f.lat,lng:f.lng});n++;line.push({lat:f.lat,lng:f.lng});lineDone.push({lat:f.lat,lng:f.lng})}
+ var PIN="M0,0 C-2,-12 -13,-17 -13,-29 A13,13 0 1,1 13,-29 C13,-17 2,-12 0,0 Z";
+ route.forEach(function(o,i){var q=posOf(o);if(!q)return;var done=o.status==="teslim",isC=cur&&o.id===cur.id;
+  var mk;if(rich){var col=done?"#8a94a3":(isC?"#1d4ed8":"#1b6b3f");mk=new google.maps.Marker({position:{lat:q.lat,lng:q.lng},map:h.map,title:(i+1)+". "+o.name+(q.ok?"":" (yaklaşık konum)"),zIndex:done?2:(isC?30:10+(100-i)),label:{text:done?"✓":String(i+1),color:"#ffffff",fontSize:"13px",fontWeight:"800"},icon:{path:PIN,fillColor:col,fillOpacity:done?.9:1,strokeColor:"#ffffff",strokeWeight:2,scale:isC?1.3:1,labelOrigin:new google.maps.Point(0,-29)}});
+   if(!done)mk.addListener("click",function(){crewPin(o.id)})}
+  else{var col2=done?"#2f7d4f":(cw.started&&isC?"#b0412e":"#3a2a1e");mk=gBadge(h.map,q.lat,q.lng,done?"✓":i+1,col2,(i+1)+". "+o.name+(q.ok?"":" (yaklaşık konum)"),10)}
+  h.ov.push(mk);h.mk[o.id]=mk;h.pts[o.id]=q;b.extend(q);n++;line.push({lat:q.lat,lng:q.lng});if(done)lineDone.push({lat:q.lat,lng:q.lng})});
+ if(rich){var arrow={path:google.maps.SymbolPath.FORWARD_CLOSED_ARROW,scale:2.6,strokeColor:"#ffffff",strokeWeight:1,fillColor:"#1d4ed8",fillOpacity:1};
+  if(line.length>1){h.ov.push(new google.maps.Polyline({path:line,map:h.map,strokeColor:"#1d4ed8",strokeOpacity:.8,strokeWeight:5,zIndex:1,clickable:false,icons:[{icon:arrow,offset:"50%",repeat:"110px"}]}));
+   if(lineDone.length>1)h.ov.push(new google.maps.Polyline({path:lineDone,map:h.map,strokeColor:"#8a94a3",strokeOpacity:1,strokeWeight:5,zIndex:2,clickable:false}))}}
+ else if(line.length>1)h.ov.push(new google.maps.Polyline({path:line,map:h.map,strokeColor:"#3a2a1e",strokeOpacity:0,icons:[{icon:{path:"M 0,-1 0,1",strokeOpacity:.5,scale:3},offset:"0",repeat:"12px"}],clickable:false}));
  var lv=liveFresh();truckMark();if(lv){b.extend({lat:lv.lat,lng:lv.lng});n++}
- var sz=el.clientWidth+"x"+el.clientHeight,key=S.demo.abs+"|"+route.length+"|"+sz;
- var fit=function(){try{if(google.maps.event&&google.maps.event.trigger)google.maps.event.trigger(h.map,"resize")}catch(e){}if(h.fitKey!==key){h.fitKey=key;if(n>1)h.map.fitBounds(b,40);else if(n){h.map.setCenter(b.getCenter());h.map.setZoom(13)}}};
+ h.bounds=b;h.n=n;var sz=el.clientWidth+"x"+el.clientHeight,key=S.demo.abs+"|"+route.length+"|"+sz;
+ var fit=function(){try{if(google.maps.event&&google.maps.event.trigger)google.maps.event.trigger(h.map,"resize")}catch(e){}if(h.fitKey!==key){h.fitKey=key;if(n>1)h.map.fitBounds(b,rich?{top:30,left:24,right:24,bottom:24}:40);else if(n){h.map.setCenter(b.getCenter());h.map.setZoom(13)}}};
  fit();setTimeout(fit,350)}
+function crewPin(id){var c=document.getElementById("rc-"+id);Array.prototype.forEach.call(document.querySelectorAll(".rcard"),function(x){x.classList.toggle("sel",x===c)});if(c)c.scrollIntoView({behavior:"smooth",block:"start"});
+ var h=GH.track;if(h&&h.mk&&h.mk[id]&&window.google){try{h.map.panTo(h.mk[id].getPosition());if(h.map.getZoom()<14)h.map.setZoom(14);var m=h.mk[id];m.setAnimation(google.maps.Animation.BOUNCE);setTimeout(function(){try{m.setAnimation(null)}catch(e){}},1300)}catch(e){}}
+ else if(TMAP&&TMK&&0){}}
+
 function mountTrack(){var el=document.getElementById("tmap");if(GM.ok){if(el)mountTrackG(el);return}if(TMAP){try{TV={c:TMAP.getCenter(),z:TMAP.getZoom(),a:S.demo.abs}}catch(e){}try{TMAP.remove()}catch(e){}TMAP=null;TMK=null}if(!el||!window.L)return;var route=getRoute().map(byId).filter(Boolean),cw=S.crew[S.demo.abs]||{},cur=route.filter(function(o){return o.status!=="teslim"})[0],pts=[];
  TMAP=L.map(el);tiles(TMAP);var f=S.settings.farm;if(f&&f.lat){L.marker([f.lat,f.lng],{icon:L.divIcon({className:"tm-farm",html:"🏠",iconSize:[26,26]})}).addTo(TMAP).bindTooltip("Çiftlik");pts.push([f.lat,f.lng])}
  var line=[];if(f&&f.lat)line.push([f.lat,f.lng]);
- route.forEach(function(o,i){var q=posOf(o);if(!q)return;var cls=o.status==="teslim"?"done":(cw.started&&cur&&o.id===cur.id?"cur":"");var lm=L.marker([q.lat,q.lng],{icon:L.divIcon({className:"tm-n "+cls,html:o.status==="teslim"?"✓":String(i+1),iconSize:[26,26]})}).addTo(TMAP).bindTooltip((i+1)+". "+o.name+(q.ok?"":" (yaklaşık konum)"));if(view==="personel"&&o.status!=="teslim")lm.on("click",function(){crewGo(o.id)});pts.push([q.lat,q.lng]);line.push([q.lat,q.lng])});
+ route.forEach(function(o,i){var q=posOf(o);if(!q)return;var cls=o.status==="teslim"?"done":(cw.started&&cur&&o.id===cur.id?"cur":"");var lm=L.marker([q.lat,q.lng],{icon:L.divIcon({className:"tm-n "+cls,html:o.status==="teslim"?"✓":String(i+1),iconSize:[26,26]})}).addTo(TMAP).bindTooltip((i+1)+". "+o.name+(q.ok?"":" (yaklaşık konum)"));if(el.classList.contains("rtmap")&&o.status!=="teslim")lm.on("click",function(){crewPin(o.id)});pts.push([q.lat,q.lng]);line.push([q.lat,q.lng])});
  if(line.length>1)L.polyline(line,{color:"#3a2a1e",weight:2,opacity:.45,dashArray:"5 6"}).addTo(TMAP);
  var lv=liveFresh();truckMark();if(lv)pts.push([lv.lat,lv.lng]);
  if(TV&&TV.a===S.demo.abs)TMAP.setView(TV.c,TV.z);else if(pts.length>1)TMAP.fitBounds(pts,{padding:[24,24]});else if(pts.length)TMAP.setView(pts[0],13);else TMAP.setView([40.77,30.40],11);setTimeout(function(){if(TMAP)TMAP.invalidateSize()},60)}
@@ -4458,6 +4508,11 @@ document.addEventListener("click",function(e){
   case "part-open":S.draft.partOpen=id;var yp1=window.scrollY;render();window.scrollTo(0,yp1);break;
   case "part-cancel":S.draft.partOpen="";var yp2=window.scrollY;render();window.scrollTo(0,yp2);break;
   case "crew-go":crewGo(id);break;
+  case "ctab":S.draft.ctab=el.dataset.v==="harita"?"harita":"liste";S.draft.rsel="";render();window.scrollTo(0,0);break;
+  case "rmap-pin":crewPin(id);break;
+  case "rmap-deliver":S.draft.ctab="liste";if(!crewGo(id)){render();window.scrollTo(0,0)}break;
+  case "rmap-fit":var hf=GH.track;if(hf&&hf.bounds&&hf.n>1)hf.map.fitBounds(hf.bounds,{top:30,left:24,right:24,bottom:24});break;
+  case "rmap-cur":var hc=GH.track,rc0=getRoute().map(byId).filter(function(x){return x&&x.status!=="teslim"})[0];if(hc&&rc0&&hc.pts&&hc.pts[rc0.id]){hc.map.panTo(hc.pts[rc0.id]);hc.map.setZoom(15);crewPin(rc0.id)}break;
   case "undo-route":var UR=window._undo;if(UR&&UR.act==="undo-route"){S.routes[UR.abs]=UR.route;hideUndo();render();window.scrollTo(0,0);toast("Sıra eski haline döndü.")}break;
   case "undo-gen":var UG=window._undo;if(UG&&UG.act==="undo-gen"){Object.keys(UG.orders).forEach(function(k){var ox=byId(k);if(ox){Object.keys(ox).forEach(function(q){delete ox[q]});Object.assign(ox,UG.orders[k])}});S.payments.splice(0,S.payments.length);UG.pay.forEach(function(p){S.payments.push(p)});Object.keys(UG.stock).forEach(function(k){S.stock[k]=UG.stock[k]});hideUndo();var yug=window.scrollY;render();window.scrollTo(0,yug);toast("Geri alındı.")}break;
   case "undo-deliver":var U=window._undo;if(U){var ou2=byId(U.id);if(ou2){Object.keys(ou2).forEach(function(k){delete ou2[k]});Object.assign(ou2,U.o)}S.crew[S.demo.abs]=U.crew;S.demo.min=U.min;var cu9=S.customers.filter(function(c){return c.id===U.o.cid})[0];if(cu9&&U.cl!=null)cu9.lastDaysAgo=U.cl;hideUndo();fillClock();render();window.scrollTo(0,0);toast("Geri alındı. "+U.o.name+" yeniden sırada.")}break;
