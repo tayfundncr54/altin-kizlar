@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797638585">
+<meta name="build" content="1797639011">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -663,6 +663,52 @@ table.t td.r,table.t th.r{text-align:right}
 .crew .big{border-radius:16px}
 .crew .up{border-radius:14px}
 .loadrow{border-radius:14px}
+/* ===== personel v3: kompakt, başparmak erişimli ===== */
+.crew{gap:10px;padding-block:10px 170px;padding-inline:max(12px,env(safe-area-inset-left,0px))}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:2px 2px 4px}
+.chead .ct{display:grid;gap:1px}.chead .ct b{font-size:calc(19px*var(--s-fz,1));font-weight:800;letter-spacing:-.3px}
+.chead .ct span{font-size:calc(13px*var(--s-fz,1));color:var(--muted);font-weight:600}
+.cprog{display:grid;gap:5px;justify-items:end;min-width:96px}
+.cprog .num{font-size:calc(18px*var(--s-fz,1));font-weight:800;line-height:1}.cprog small{font-size:calc(13px*var(--s-fz,1));color:var(--muted);font-weight:700}
+.cprog i{display:block;width:96px;height:6px;border-radius:99px;background:var(--sunk);overflow:hidden}.cprog u{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.crew .stop{padding:16px;gap:11px;border-radius:20px;border-top-width:0;box-shadow:0 8px 26px rgba(29,36,49,.10)}
+.shead{display:flex;gap:12px;align-items:center}
+.sno{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:calc(18px*var(--s-fz,1))}
+.swho{min-width:0}.crew .stop .who{font-size:calc(21px*var(--s-fz,1));line-height:1.15;letter-spacing:-.3px}
+.smeta{font-size:calc(12px*var(--s-fz,1));font-weight:700;letter-spacing:.4px;color:var(--muted);margin-top:2px}
+.crew .stop .addr{font-size:calc(15px*var(--s-fz,1));line-height:1.45;padding:10px 12px;background:var(--sunk);border-radius:12px}
+.crew .stop .addr b{font-size:calc(16px*var(--s-fz,1))}.addr .tarif{color:var(--muted)}
+.crew .stop .warnnote{font-size:calc(14px*var(--s-fz,1));padding:9px 12px;text-transform:none;border-radius:12px}
+.chips-h{display:flex;justify-content:space-between;align-items:center}.chips-h b{font-size:calc(13px*var(--s-fz,1));letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.crew .stop ul.items{display:flex;flex-wrap:wrap;gap:6px}
+.crew .stop ul.items li{font-size:calc(15px*var(--s-fz,1));padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 26%,transparent)}
+.crew .stop ul.items b{font-size:calc(15px*var(--s-fz,1));margin-right:3px;color:var(--accent)}
+.cpay{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;font-weight:700;font-size:calc(14px*var(--s-fz,1))}
+.cpay b{font-size:calc(24px*var(--s-fz,1));font-weight:800;margin-left:auto;letter-spacing:-.4px}.cpay small{font-size:calc(12px*var(--s-fz,1));opacity:.8;font-weight:600}
+.cpay.cash{background:var(--bad-bg);color:var(--bad)}.cpay.ok{background:var(--ok-bg);color:var(--ok)}.cpay.wait{background:var(--warn-bg);color:var(--warn)}
+.cedited{font-size:calc(12px*var(--s-fz,1));font-weight:700;color:var(--ok)}
+.crew .stop .row.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
+.crew .stop .navpick{margin-left:auto}.crew .stop .navpick label{font-size:calc(12px*var(--s-fz,1));display:flex;align-items:center;gap:6px}.crew .stop .navpick select{padding:6px 8px;font-size:calc(13px*var(--s-fz,1))}
+.crewdock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(29,36,49,.14);display:grid;gap:8px;max-width:620px;margin:0 auto}
+.crewdock .dk1,.crewdock .dk2{display:grid;gap:8px}.crewdock .dk1{grid-template-columns:1fr 56px}.crewdock .dk2{grid-template-columns:1.25fr 1fr}
+.crewdock .btn{min-height:50px;border-radius:15px;font-size:calc(15px*var(--s-fz,1));width:100%;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.15;padding:8px 10px}
+.crewdock .btn small{display:block;font-size:calc(12px*var(--s-fz,1));opacity:.9;margin-left:4px}
+.crewdock .dnav{background:var(--accent);color:#fff}.crewdock .dcall{background:var(--sunk);color:var(--fg);font-size:calc(20px*var(--s-fz,1));border:1px solid var(--line)}
+.crewdock .dok{background:var(--ok);color:#fff}.crewdock .dhv{background:#1f4fd8;color:#fff}
+.crew .ced{display:grid;gap:10px}.cqlist{display:grid;gap:6px}
+.cq{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px 8px 12px;border-radius:14px;background:var(--sunk);border:1.5px solid transparent}.cq.on{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.cqn{display:grid;gap:1px;min-width:0}.cqn b{font-size:calc(15px*var(--s-fz,1))}.cqn small{font-size:calc(12px*var(--s-fz,1));color:var(--muted)}.cqn .dif{color:var(--accent);font-weight:800}
+.cqs{display:flex;align-items:center;gap:4px}.cqs output{min-width:30px;text-align:center;font-weight:800;font-size:calc(18px*var(--s-fz,1))}
+.cqs button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:calc(22px*var(--s-fz,1));font-weight:700}.cqs .plus{background:var(--accent);color:#fff;border-color:transparent}
+.cedtot{display:flex;align-items:baseline;gap:8px;justify-content:flex-end;font-weight:700}.cedtot b{font-size:calc(24px*var(--s-fz,1));letter-spacing:-.4px}.cedtot small{color:var(--muted)}.cedtot span{margin-right:auto;color:var(--muted);font-size:calc(14px*var(--s-fz,1))}
+.cedwarn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:9px 12px;font-size:calc(13px*var(--s-fz,1));font-weight:700}
+.ced .btn.dok{background:var(--ok);color:#fff;min-height:50px;border-radius:15px}.ced .btn.dok:disabled{opacity:.4}
+.crew .notify{padding:12px;border-radius:16px;gap:8px}.crew .notify h3{font-size:calc(14px*var(--s-fz,1))}.crew .notify .btn.big{min-height:50px;font-size:calc(15px*var(--s-fz,1))}
+.vanbox{padding:12px!important}.vanlist{display:flex;flex-wrap:wrap;gap:6px}
+.vanrow{display:inline-flex;grid-template-columns:none;gap:6px;padding:6px 10px;border-radius:99px;font-size:calc(13px*var(--s-fz,1))}.vanrow b{font-size:calc(14px*var(--s-fz,1))}
+.crew .box{padding:14px;border-radius:18px}.crew .box h2{font-size:calc(16px*var(--s-fz,1))}
+.crew .up{padding:8px 10px;font-size:calc(14px*var(--s-fz,1))}
+.crew .big{min-height:54px;font-size:calc(16px*var(--s-fz,1))}
 .strip b{font-size:calc(20px*var(--s-fz,1))}
 /* yazı stilleri */
 .hasw,.hasw *{font-weight:var(--tw)!important}
@@ -3295,15 +3341,23 @@ function crewItems(items){var L={milk3:"3 litrelik süt",milk5:"5 litrelik süt"
 function crewAlerts(){var a=S.demo.abs,h="";S.orders.forEach(function(o){if(o.abs!==a||o.crewSeen!==false)return;
   if(o.lateCancel)h+='<div class="lateal bad"><b>⚠ '+esc(o.name)+' siparişini iptal etti</b><span>'+esc(o.zone)+' · '+esc(o.lateReason||"")+' · '+hm(o.lateAt)+'</span><span>Bu adrese gitmeyin. Ürünler araçta kaldı:</span><ul class="items">'+crewItems(o.items)+'</ul><button class="btn small" data-act="crew-seen" data-id="'+o.id+'">Gördüm</button></div>';
   else if(o.fromSurplus&&o.status==="bekliyor")h+='<div class="lateal ok"><b>➕ Yeni sipariş eklendi: '+esc(o.name)+'</b><span>'+esc(o.zone)+' · araçtaki fazla üründen. Listenin sonuna eklendi.</span><ul class="items">'+crewItems(o.items)+'</ul><button class="btn small" data-act="crew-seen" data-id="'+o.id+'">Gördüm</button></div>'});return h}
+function crewEditor(o){var ei=S.draft.crewItems||{},sub=orderTotal(S,ei),L={milk3:"3 litrelik süt",milk5:"5 litrelik süt",butter:"Tereyağı 500 gr",cheese:"Kızartmalık peynir 1 kg",egg15:"15'li yumurta",egg30:"30'lu yumurta"};
+ var rows=S.products.map(function(p){var q=ei[p.id]||0,old=o.items[p.id]||0;return '<div class="cq'+(q?' on':'')+'"><div class="cqn"><b>'+esc(L[p.id]||p.name+" "+p.size)+'</b><small>'+tl(p.price)+(q!==old?' · <span class="dif">'+(q>old?'+':'')+(q-old)+'</span>':'')+'</small></div><div class="cqs"><button type="button" aria-label="Azalt" data-act="crew-ed-dec" data-id="'+p.id+'">–</button><output class="num">'+q+'</output><button type="button" class="plus" aria-label="Artır" data-act="crew-ed-inc" data-id="'+p.id+'">+</button></div></div>'}).join("");
+ var nd=Math.max(0,sub-scaledDisc(o,sub)),changed=JSON.stringify(normItems(ei))!==JSON.stringify(normItems(o.items)),empty=!sub;
+ return '<div class="ced"><div class="chips-h"><b>Siparişi düzenle</b><span class="note">Araçtan eklediklerinizi de yazın</span></div><div class="cqlist">'+rows+'</div><div class="cedtot"><span>Yeni toplam</span><b class="num">'+tl(nd)+'</b>'+(nd!==o.total?'<small>önceki '+tl(o.total)+'</small>':'')+'</div>'+
+  (o.pay==="havale"&&o.paid&&nd>(o.paidAmt!=null?o.paidAmt:o.total)?'<div class="cedwarn">Havale ile '+tl(o.paidAmt!=null?o.paidAmt:o.total)+' ödenmişti. Fark olan '+tl(nd-(o.paidAmt!=null?o.paidAmt:o.total))+' nakit alınacak.</div>':'')+
+  (empty?'<div class="cedwarn">En az bir ürün kalmalı. Teslim edilmeyecekse "Evde yok, sonra bırak"ı kullanın.</div>':'')+
+  '<div class="row"><button class="btn dok" style="flex:1" data-act="crew-ed-save" data-id="'+o.id+'"'+(changed&&!empty?'':' disabled')+'>Kaydet</button><button class="btn ghost" data-act="crew-ed-cancel">Vazgeç</button></div></div>'}
 function renderCrew(){
  var a=S.demo.abs,list=todayOrders();
  var cw=S.crew[a]=S.crew[a]||{started:false,notified:[]};
- var h='<div class="crew wrap"><div class="ph"><div><h1>'+T("p_title")+'</h1><p>'+(BETA?'Dağıtım':'Mehmet (örnek)')+' · '+dayLabel(a)+'</p></div></div>';
+ var phH='<div class="ph"><div><h1>'+T("p_title")+'</h1><p>'+(BETA?'Dağıtım':'Mehmet (örnek)')+' · '+dayLabel(a)+'</p></div></div>',h='<div class="crew wrap">'+phH;
  var locNote='';if(cw.started&&todayOrders().some(function(o){return o.status!=="teslim"}))locNote='<div class="alert c-info" style="font-size:calc(14px*var(--s-fz,1));display:grid;gap:4px"><span><span class="dot live"></span> <b id="live-note">'+(LW.err==="izin"?'Konum izni verilmedi. Telefonun ayarlarından bu siteye konum izni verin.':LW.sent?'Konumunuz paylaşılıyor ✓ son gönderim '+hm2(LW.sent):'Konumunuz paylaşılmaya başlıyor…')+'</b></span><span class="note">Yönetici aracın yerini haritada görüyor. Navigasyona geçtiğinizde paylaşım durur, bu ekrana dönünce devam eder. Dağıtım bitince kendiliğinden kapanır.</span></div>';
  if(!list.length)return h+'<div class="box"><h2>Bugün teslimat yok</h2><p class="sub">'+(BETA?(function(){var nx=S.orders.filter(function(o){return o.abs>a&&o.status==="bekliyor"}).map(function(o){return o.abs}).sort(function(x,y){return x-y})[0];return nx!=null?'Sıradaki teslimat: <b>'+dayLabel(nx)+'</b> ('+S.orders.filter(function(o){return o.abs===nx&&o.status==="bekliyor"}).length+' sipariş). O gün sabah liste burada hazır olur.':'Henüz bekleyen sipariş yok.'})():'Üstteki şeritten Pazartesi, Salı, Perşembe veya Cumartesi\'yi seçin.')+'</p></div></div>';
  var route=getRoute().map(byId).filter(Boolean),et=etas();
  var cur=route.filter(function(o){return o.status!=="teslim"})[0];
  var done=route.filter(function(o){return o.status==="teslim"}).length;
+ h=h.replace(phH,'<div class="chead"><div class="ct"><b>'+dayLabel(a)+'</b><span>'+(done<route.length?(route.length-done)+' teslimat kaldı':'Hepsi tamamlandı')+'</span></div><div class="cprog" aria-label="'+done+' / '+route.length+' teslim edildi"><span class="num">'+done+'<small>/'+route.length+'</small></span><i><u style="width:'+(route.length?Math.round(done/route.length*100):0)+'%"></u></i></div></div>');
  var prep=crewPrep(list,cw);if(!cw.started)h+=prep;
  if(cw.started)h+=crewAlerts();
 
@@ -3320,11 +3374,18 @@ function renderCrew(){
    var wait=Date.now()<notifyCooldown;
    notifyH='<div class="notify"><h3>'+T("p_notify_head")+' ('+queue.length+' kişi)</h3><a class="btn wa big" target="_blank" rel="noopener" data-act="notify" data-id="'+n.id+'" href="'+waLink(n.phone,msg)+'"'+(wait?' aria-disabled="true" style="opacity:.5;pointer-events:none"':'')+'>Haber ver: '+esc(n.name)+' (yaklaşık '+dk+' dk)</a><span class="note">Dokununca WhatsApp hazır mesajla açılır; Gönder\'e basıp buraya dönün. Her müşteriye bir kez haber verilir.</span><button class="btn ghost small" data-act="notify-skip" style="justify-self:start">Haber vermeden yola devam et</button></div>';
   }
-  h+='<article class="stop"><div class="no">'+(idx+1)+'. teslimat · '+route.length+' teslimattan'+(cur.fromSurplus?' · <span style="color:var(--ok)">fazla üründen</span>':'')+'</div><div class="who">'+esc(cur.name)+'</div>'+(function(){var dk=cur.cid||cur.phone,dd=debtOf(dk),old=dd?dd.list.filter(function(o){return o.id!==cur.id}).reduce(function(a,o){return a+debtLeft(o)},0):0;return old?'<div class="olddebt"><span>Önceki ödenmemiş borcu: <b class="num">'+tl(old)+'</b></span><button class="btn small" data-act="crew-debt" data-id="'+esc(dk)+'" data-v="'+old+'">Eski borcu da aldım</button></div>':''})()+'<div class="addr">'+esc(cur.zone)+', '+esc(cur.street)+'<br><b>Bina '+esc(cur.bina)+(cur.blok?' · '+esc(cur.blok):'')+' · Daire '+esc(cur.daire)+'</b>'+(cur.tarif?'<br>'+esc(cur.tarif):'')+'</div>'+(cur.note?'<div class="warnnote'+(cur.noteNew?' fresh':'')+'">'+(cur.noteNew?'<span class="newtag">YENİ NOT'+(cur.noteAt!=null?' · '+hm(cur.noteAt):'')+'</span>':'')+esc(cur.note)+(cur.noteNew?'<button class="btn small" style="margin-top:10px;text-transform:none;display:flex" data-act="note-seen" data-id="'+cur.id+'">Gördüm</button>':'')+'</div>':'')+'<ul class="items">'+crewItems(cur.items)+'</ul>'+(cur.pay==="kapida"?'<div class="cash num">Tahsil edilecek: '+tl(cur.total)+' nakit</div>':(cur.paid?'<div class="hvok">✓ Havalesi geldi. Para almayın.</div>':'<div class="hvwait"><b>Havale seçmişti, para henüz gelmedi ('+tl(cur.total)+')</b><span>Nakit verirse alın ve "Nakit aldım"a basın. Vermezse "havale yapacak"a basın.</span></div>'))+
-  '<a class="btn big" target="_blank" rel="noopener" href="'+dirLinkO(cur)+'">'+T("p_route")+' · '+(NAV_APPS.filter(function(x){return x[0]===navApp()})[0]||["",""])[1]+'</a>'+navPick(cur.lat,cur.lng)+(needsPos(custOf(cur))?'<div class="nopos"><b>📍 Bu kişinin konumu henüz kayıtlı değil.</b><span>Yol tarifi adresle açılır. Kapıya varınca aşağıdaki düğmeye basın; telefonunuzun konumu bu kişi için kaydedilir, bir dahaki sefere tam yerine götürür.</span><button class="btn small" data-act="save-pos" data-id="'+cur.id+'">Konumu buraya kaydet</button><span class="note">Düğme çalışmazsa: harita uygulamasında bulunduğunuz yere basılı tutun, koordinatı kopyalayıp buraya yapıştırın.</span><input class="inp posin" data-poscid="'+esc(cur.cid||"")+'" placeholder="Yapıştırın: 40.78123, 30.40456" autocomplete="off"></div>':'')+
-  (cur.pay==="havale"&&cur.paid?'<button class="btn big" style="background:var(--ok);color:#fff" data-act="deliver" data-id="'+cur.id+'" data-v="">'+T("p_done")+' · havalesi gelmişti</button>':
-   '<div class="paychoice"><b>Teslim ettiniz. Ödeme nasıl oldu?</b><button class="btn big pc-cash" data-act="deliver" data-id="'+cur.id+'" data-v="nakit">💵 Nakit aldım · '+tl(cur.total)+'</button><button class="btn big pc-hv" data-act="deliver" data-id="'+cur.id+'" data-v="havale">🏦 Ödeme almadım, havale yapacak</button></div>')+
-  '<div class="row"><a class="btn ghost small" href="tel:'+esc(cur.phone.replace(/\s/g,""))+'">Müşteriyi ara · '+esc(cur.phone)+'</a><button class="btn ghost small" data-act="later" data-id="'+cur.id+'">'+T("p_later")+'</button></div></article>';
+  var ced=S.draft.crewEdit===cur.id,dk0=cur.cid||cur.phone,dd0=debtOf(dk0),old0=dd0?dd0.list.filter(function(o){return o.id!==cur.id}).reduce(function(x,o){return x+debtLeft(o)},0):0;
+  var payBox=cur.pay==="kapida"?'<div class="cpay cash"><span>Tahsil edilecek</span><b class="num">'+tl(cur.total)+'</b><small>nakit</small></div>':(cur.paid?'<div class="cpay ok"><span>✓ Havalesi geldi</span><small>Para almayın'+(cur.paidAmt!=null&&cur.total>cur.paidAmt?' · fark '+tl(cur.total-cur.paidAmt)+' nakit alın':'')+'</small></div>':'<div class="cpay wait"><span>Havale seçmişti, para henüz gelmedi</span><b class="num">'+tl(cur.total)+'</b><small>Nakit verirse "Nakit aldım"a basın</small></div>');
+  h+='<article class="stop"><div class="shead"><span class="sno num">'+(idx+1)+'</span><div class="swho"><div class="who">'+esc(cur.name)+'</div><div class="smeta">'+(idx+1)+' / '+route.length+(cur.fromSurplus?' · <span style="color:var(--ok)">fazla üründen</span>':'')+'</div></div></div>'+
+   (old0?'<div class="olddebt"><span>Önceki borcu: <b class="num">'+tl(old0)+'</b></span><button class="btn small" data-act="crew-debt" data-id="'+esc(dk0)+'" data-v="'+old0+'">Eski borcu da aldım</button></div>':'')+
+   '<div class="addr">'+esc(cur.zone)+', '+esc(cur.street)+'<br><b>Bina '+esc(cur.bina)+(cur.blok?' · '+esc(cur.blok):'')+' · Daire '+esc(cur.daire)+'</b>'+(cur.tarif?'<br><span class="tarif">'+esc(cur.tarif)+'</span>':'')+'</div>'+
+   (cur.note?'<div class="warnnote'+(cur.noteNew?' fresh':'')+'">'+(cur.noteNew?'<span class="newtag">YENİ NOT'+(cur.noteAt!=null?' · '+hm(cur.noteAt):'')+'</span>':'')+esc(cur.note)+(cur.noteNew?'<button class="btn small" style="margin-top:8px;text-transform:none;display:flex" data-act="note-seen" data-id="'+cur.id+'">Gördüm</button>':'')+'</div>':'')+
+   (ced?crewEditor(cur):'<div class="chips-h"><b>Sipariş</b><button class="btn ghost small" data-act="crew-edit" data-id="'+cur.id+'">✎ Düzenle</button></div><ul class="items">'+crewItems(cur.items)+'</ul>'+(cur.crewEdit?'<div class="cedited">Teslimatta düzenlendi'+(cur.crewEdit.at!=null?' · '+hm(cur.crewEdit.at):'')+'</div>':'')+payBox)+
+   (needsPos(custOf(cur))?'<div class="nopos"><b>📍 Bu kişinin konumu henüz kayıtlı değil.</b><span>Kapıya varınca aşağıdaki düğmeye basın; telefonunuzun konumu kaydedilir.</span><button class="btn small" data-act="save-pos" data-id="'+cur.id+'">Konumu buraya kaydet</button><input class="inp posin" data-poscid="'+esc(cur.cid||"")+'" placeholder="Veya yapıştırın: 40.78123, 30.40456" autocomplete="off"></div>':'')+
+   '<div class="row sec"><button class="btn ghost small" data-act="later" data-id="'+cur.id+'">Evde yok, sonra bırak</button>'+navPick(cur.lat,cur.lng)+'</div></article>';
+  if(!ced)h+='<div class="crewdock" role="toolbar" aria-label="Teslimat işlemleri"><div class="dk1"><a class="btn dnav" target="_blank" rel="noopener" href="'+dirLinkO(cur)+'">🧭 Yol tarifi · '+(NAV_APPS.filter(function(x){return x[0]===navApp()})[0]||["",""])[1].replace(" Navigasyon","")+'</a><a class="btn dcall" aria-label="Müşteriyi ara" href="tel:'+esc(cur.phone.replace(/\s/g,""))+'">📞</a></div>'+
+   (cur.pay==="havale"&&cur.paid?'<button class="btn dok" data-act="deliver" data-id="'+cur.id+'" data-v="">✓ Teslim ettim · havalesi gelmişti</button>':
+    '<div class="dk2"><button class="btn dok pc-cash" data-act="deliver" data-id="'+cur.id+'" data-v="nakit">💵 Nakit aldım<small>'+tl(cur.total)+'</small></button><button class="btn dhv pc-hv" data-act="deliver" data-id="'+cur.id+'" data-v="havale">🏦 Havale yapacak</button></div>')+'</div>';
   h+=notifyH+prep+locNote;
  }else{
   var cs=cashSummary(route),f=S.settings.farm;
@@ -4299,6 +4360,13 @@ document.addEventListener("click",function(e){
   case "look-cancel":S.theme.draft=null;var pt=clone(S.pubText);S.texts=pt.texts||{};S.tstyle=pt.tstyle||{};S.layout=pt.layout||{};S.draft.selTk="";var sy14=window.scrollY;render();window.scrollTo(0,sy14);toast("Yayınlanmamış değişiklikler bırakıldı.");if(DZ.open){DZ.sel=null;DZ.info=null;DZ.hist=[];DZ.fut=[];dzPanel();dzTop()}break;
   case "look-undo":var pv=S.theme.prev;S.theme.prev=S.theme.pub;if(pv)S.theme.pub=pv;if(S.theme.prevText){var cur=clone(S.pubText);S.pubText=clone(S.theme.prevText);S.theme.prevText=cur;var pt2=clone(S.pubText);S.texts=pt2.texts||{};S.tstyle=pt2.tstyle||{};S.layout=pt2.layout||{}}S.theme.draft=null;render();toast("Önceki görünüme dönüldü.");break;
   case "farm-save":var fl=parseLinks(document.getElementById("farm-link").value)[0];if(fl){S.settings.farm=fl;S.routes={};toast("Çiftlik konumu kaydedildi.")}else toast("Bağlantıda konum bulunamadı.");render();break;
+  case "crew-edit":var ceo=byId(id);if(ceo){S.draft.crewEdit=id;S.draft.crewItems=Object.assign({},ceo.items)}var syce=window.scrollY;render();window.scrollTo(0,syce);break;
+  case "crew-ed-inc":case "crew-ed-dec":var cei=S.draft.crewItems=S.draft.crewItems||{},cqq=(cei[id]||0)+(act==="crew-ed-inc"?1:-1);if(cqq<=0)delete cei[id];else cei[id]=Math.min(99,cqq);var syc2=window.scrollY;render();window.scrollTo(0,syc2);break;
+  case "crew-ed-cancel":S.draft.crewEdit="";S.draft.crewItems=null;var syc3=window.scrollY;render();window.scrollTo(0,syc3);break;
+  case "crew-ed-save":var cso=byId(id),cni=normItems(S.draft.crewItems||{});if(!cso||!Object.keys(cni).length)break;
+   var cold=cso.items,cnsub=orderTotal(S,cni),cwasP=cso.pay==="havale"&&cso.paid;if(cwasP&&cso.paidAmt==null)cso.paidAmt=cso.total;
+   cso.discount=scaledDisc(cso,cnsub);applyStock(S,cold,1);applyStock(S,cni,-1);cso.items=cni;cso.total=cnsub-cso.discount;
+   cso.crewEdit={at:S.demo.min,from:JSON.stringify(normItems(cold))};S.draft.crewEdit="";S.draft.crewItems=null;render();toast("Sipariş güncellendi. Yeni toplam: "+tl(cso.total));break;
   case "load":var cwl=S.crew[S.demo.abs];cwl.loaded=cwl.loaded||{};cwl.loaded[id]=!cwl.loaded[id];var sy15=window.scrollY;render();window.scrollTo(0,sy15);break;
   case "crew-start":S.crew[S.demo.abs].started=true;S.crew[S.demo.abs].startedAt=BETA?S.demo.min:Math.max(S.demo.min,toMin(S.settings.depart));if(!BETA&&S.demo.min<toMin(S.settings.depart)){S.demo.min=toMin(S.settings.depart);fillClock()}render();liveSync();break;
   case "notify-skip":todayOrders().forEach(function(o){var e2=etas()[o.id];if(o.status!=="teslim"&&!o.notified&&e2<=S.settings.notifyWin)o.skipNotify=true});S.crew[S.demo.abs].atStop=false;render();break;
