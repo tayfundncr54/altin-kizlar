@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797638177">
+<meta name="build" content="1797638585">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -644,6 +644,7 @@ table.t td.r,table.t th.r{text-align:right}
 .up.done{opacity:.55}
 .up.done .n{background:var(--ok);color:#fff}
 .crewmap{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9e2d2}
+.crewmap{align-self:start}.crewmap .tmap{height:520px;border:0;border-radius:0}@media (max-width:820px){.crewmap .tmap{height:380px}}
 .crewmap svg{display:block;width:100%;height:auto}
 /* ===== v2 panel tasarımı ===== */
 .ph h1{font-weight:800;letter-spacing:-.5px;font-size:calc(30px*var(--s-fz,1))}
@@ -3955,7 +3956,9 @@ function mountTrackG(el){var h=gHost("track",el),route=getRoute().map(byId).filt
  route.forEach(function(o,i){var q=posOf(o);if(!q)return;var col=o.status==="teslim"?"#2f7d4f":(cw.started&&cur&&o.id===cur.id?"#b0412e":"#3a2a1e");h.ov.push(gBadge(h.map,q.lat,q.lng,o.status==="teslim"?"✓":i+1,col,(i+1)+". "+o.name+(q.ok?"":" (yaklaşık konum)"),10));b.extend(q);n++;line.push({lat:q.lat,lng:q.lng})});
  if(line.length>1)h.ov.push(new google.maps.Polyline({path:line,map:h.map,strokeColor:"#3a2a1e",strokeOpacity:0,icons:[{icon:{path:"M 0,-1 0,1",strokeOpacity:.5,scale:3},offset:"0",repeat:"12px"}],clickable:false}));
  var lv=liveFresh();truckMark();if(lv){b.extend({lat:lv.lat,lng:lv.lng});n++}
- var key=S.demo.abs+"|"+route.length;if(h.fitKey!==key){h.fitKey=key;if(n>1)h.map.fitBounds(b,40);else if(n){h.map.setCenter(b.getCenter());h.map.setZoom(13)}}}
+ var sz=el.clientWidth+"x"+el.clientHeight,key=S.demo.abs+"|"+route.length+"|"+sz;
+ var fit=function(){try{if(google.maps.event&&google.maps.event.trigger)google.maps.event.trigger(h.map,"resize")}catch(e){}if(h.fitKey!==key){h.fitKey=key;if(n>1)h.map.fitBounds(b,40);else if(n){h.map.setCenter(b.getCenter());h.map.setZoom(13)}}};
+ fit();setTimeout(fit,350)}
 function mountTrack(){var el=document.getElementById("tmap");if(GM.ok){if(el)mountTrackG(el);return}if(TMAP){try{TV={c:TMAP.getCenter(),z:TMAP.getZoom(),a:S.demo.abs}}catch(e){}try{TMAP.remove()}catch(e){}TMAP=null;TMK=null}if(!el||!window.L)return;var route=getRoute().map(byId).filter(Boolean),cw=S.crew[S.demo.abs]||{},cur=route.filter(function(o){return o.status!=="teslim"})[0],pts=[];
  TMAP=L.map(el);tiles(TMAP);var f=S.settings.farm;if(f&&f.lat){L.marker([f.lat,f.lng],{icon:L.divIcon({className:"tm-farm",html:"🏠",iconSize:[26,26]})}).addTo(TMAP).bindTooltip("Çiftlik");pts.push([f.lat,f.lng])}
  var line=[];if(f&&f.lat)line.push([f.lat,f.lng]);
