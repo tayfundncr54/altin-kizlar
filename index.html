@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797640046">
+<meta name="build" content="1797640331">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -467,6 +467,7 @@ table.xl td.z{color:var(--muted)}
 .pc-cash{background:var(--ok)!important;color:#fff!important}
 .pc-hv{background:#1d4ed8!important;color:#fff!important}
 .undobar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;gap:14px;align-items:center;background:#1f2328;color:#fff;border-radius:14px;padding:12px 12px 12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);width:min(520px,calc(100% - 24px));overflow:hidden;font-size:calc(15px*var(--s-fz,1))}
+body.crewonly .undobar{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 .undobar span{flex:1;min-width:0}
 .undobar button{flex:none;background:#fff;color:#1f2328;border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:calc(16px*var(--s-fz,1));min-height:44px}
 .undobar i{position:absolute;left:0;bottom:0;height:4px;background:#f0b44c;width:100%;animation:undoShrink linear forwards}
@@ -689,8 +690,8 @@ table.t td.r,table.t th.r{text-align:right}
 .cedited{font-size:calc(12px*var(--s-fz,1));font-weight:700;color:var(--ok)}
 .crew .stop .row.sec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
 .crew .stop .navpick{margin-left:auto}.crew .stop .navpick label{font-size:calc(12px*var(--s-fz,1));display:flex;align-items:center;gap:6px}.crew .stop .navpick select{padding:6px 8px;font-size:calc(13px*var(--s-fz,1))}
-.crewdock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(29,36,49,.14);display:grid;gap:8px;max-width:620px;margin:0 auto}
-.crewdock .dk1,.crewdock .dk2{display:grid;gap:8px}.crewdock .dk1{grid-template-columns:1fr 104px}.crewdock .dk2{grid-template-columns:1.25fr 1fr}
+.crewdock{gap:10px!important;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(29,36,49,.14);display:grid;gap:8px;max-width:620px;margin:0 auto}
+.crewdock .dk1,.crewdock .dk2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 .crewdock .btn{min-height:50px;border-radius:15px;font-size:calc(15px*var(--s-fz,1));width:100%;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.15;padding:8px 10px}
 .crewdock .btn small{display:block;font-size:calc(12px*var(--s-fz,1));opacity:.9;margin-left:4px}
 .crewdock .dnav{background:var(--accent);color:#fff}.crewdock .dcall{background:var(--sunk);color:var(--fg);font-size:calc(20px*var(--s-fz,1));border:1px solid var(--line)}
@@ -1073,6 +1074,11 @@ body.crewonly .olddebt{background:#fff1ef;border:1.5px solid #e58b82}body.crewon
 .olddebt .odh{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.olddebt .odh b{font-size:calc(22px*var(--s-fz,1));color:var(--bad)}
 .olddebt small{font-size:calc(12px*var(--s-fz,1));color:var(--muted);line-height:1.4}.olddebt .odnote{opacity:.85}
 .olddebt .odrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.olddebt .odrow .inp{flex:1;min-width:120px;min-height:40px}
+/* alt çubuk: eşit boy ve eşit yazı */
+.crewdock .btn{height:56px;min-height:56px!important;font-size:calc(15px*var(--s-fz,1))!important;font-weight:700!important;white-space:nowrap;letter-spacing:.1px;border-radius:16px!important;padding:0 8px!important;box-shadow:0 2px 0 rgba(17,24,39,.10),0 6px 14px rgba(17,24,39,.10);transition:transform .08s ease,box-shadow .08s ease}
+.crewdock .btn:active{transform:translateY(2px) scale(.985);box-shadow:0 0 0 rgba(0,0,0,0)}
+.crewdock>.btn{grid-column:auto}
+.crewdock .dk1 .btn,.crewdock .dk2 .btn{width:100%}
 body.crewonly .demo-note{display:none}body.crewonly.accopen .demo-note{display:block;opacity:1;font-size:calc(13px*var(--s-fz,1));padding:6px 12px}
 .acctog{margin-left:auto;margin-right:10px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:18px;display:none}body.crewonly .acctog{display:block}
 .cednote{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:calc(13px*var(--s-fz,1));font-weight:600}
@@ -1830,9 +1836,10 @@ var view="musteri", adminTab="bugun", custScreen="shop", trackId=null, pasteRows
 var undoTimer=null;
 function hideUndo(){clearInterval(undoTimer);window._undo=null;var b=document.getElementById("undo-bar");if(b)b.hidden=true}
 function showUndo(label,snap){var b=document.getElementById("undo-bar");if(!b){b=document.createElement("div");b.id="undo-bar";b.className="undobar";b.setAttribute("role","status");document.body.appendChild(b)}
- var left=3;clearInterval(undoTimer);window._undo=snap;b.hidden=false;
- var draw=function(){b.innerHTML='<span>'+esc(label)+'</span><button type="button" data-act="undo-deliver">Geri al <b class="num">'+left+'</b></button><i style="animation-duration:3s"></i>'};draw();
+ var secs=(snap&&snap.secs)||3,left=secs,uact=(snap&&snap.act)||"undo-deliver";clearInterval(undoTimer);window._undo=snap;b.hidden=false;
+ var draw=function(){b.innerHTML='<span>'+esc(label)+'</span><button type="button" data-act="'+uact+'">Geri al <b class="num">'+left+'</b></button><i style="animation-duration:'+secs+'s"></i>'};draw();
  undoTimer=setInterval(function(){left--;if(left<=0)hideUndo();else{var n2=b.querySelector("b");if(n2)n2.textContent=left}},1000)}
+function takeSnap(ids,label){var o={};ids.forEach(function(i){var x=byId(i);if(x)o[i]=JSON.parse(JSON.stringify(x))});return{act:"undo-gen",secs:8,orders:o,pay:JSON.parse(JSON.stringify(S.payments)),stock:JSON.parse(JSON.stringify(S.stock)),debtPart:S.draft.debtPart||""}}
 function toast(t){var el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){el.hidden=true},2600)}
 function zoneBy(n){return S.zones.filter(function(z){return z.name===n})[0]}
 function cutoffMin(){return toMin(S.settings.cutoff)}
@@ -3393,7 +3400,7 @@ function crewEditChip(o){return o&&o.crewEdit?' <span class="chip c-warn" title=
 function crewEditNote(o){if(!o||!o.crewEdit)return '';var f={};try{f=JSON.parse(o.crewEdit.from||"{}")}catch(e){}return '<div class="cednote"><b>✎ Dağıtıcı düzenledi</b> · önceki sipariş: '+esc(itemsShort(f)||"–")+(o.extraCash?' · fark nakit alındı '+tl(o.extraCash):'')+'</div>'}
 function xDiff(o){return o&&o.pay==="havale"&&o.paid&&o.paidAmt!=null&&o.total>o.paidAmt?o.total-o.paidAmt:0}
 function cashSummary(route){var T=function(o){return o.status==="teslim"},c=route.filter(function(o){return T(o)&&o.pay==="kapida"}),got=c.filter(function(o){return o.paid}),exG=route.filter(function(o){return T(o)&&o.extraCash}),un=c.filter(function(o){return o.unpaid&&!o.paid}).concat(route.filter(function(o){return T(o)&&o.pay==="havale"&&o.unpaid&&!o.paid&&o.paidPart}));
- return{got:got.concat(exG),un:un,oldGot:S.payments.filter(function(p){return p.abs===S.demo.abs&&p.method==="nakit"}).reduce(function(x,p){return x+p.amt},0),gotSum:got.reduce(function(x,o){return x+o.total},0)+exG.reduce(function(x,o){return x+o.extraCash},0)+S.payments.filter(function(p){return p.abs===S.demo.abs&&p.method==="nakit"}).reduce(function(x,p){return x+p.amt},0),unSum:un.reduce(function(x,o){return x+debtLeft(o)},0),hav:route.filter(function(o){return o.pay==="havale"&&T(o)&&o.paid}),hvw:route.filter(function(o){return o.pay==="havale"&&T(o)&&!o.paid&&!o.unpaid})}}
+ return{got:got.concat(exG),un:un,oldGot:S.payments.filter(function(p){return p.abs===S.demo.abs&&p.method==="nakit"}).reduce(function(x,p){return x+p.amt},0),gotSum:got.reduce(function(x,o){return x+o.total},0)+exG.reduce(function(x,o){return x+o.extraCash},0)+S.payments.filter(function(p){return p.abs===S.demo.abs&&p.method==="nakit"}).reduce(function(x,p){return x+p.amt},0),unSum:un.reduce(function(x,o){return x+debtLeft(o)},0),hav:route.filter(function(o){return o.pay==="havale"&&T(o)&&o.paid}),hvw:route.filter(function(o){return o.pay==="havale"&&T(o)&&!o.paid&&!o.paidPart})}}
 function crewItems(items){var L={milk3:"3 litrelik süt",milk5:"5 litrelik süt",butter:"tereyağı (500 gr)",cheese:"kızartmalık peynir (1 kg)",egg15:"15'li yumurta",egg30:"30'lu yumurta"};return S.products.filter(function(p){return items[p.id]}).map(function(p){return '<li><b class="num">'+items[p.id]+' adet</b> '+(L[p.id]||esc(p.name))+'</li>'}).join("")}
 function crewAlerts(){var a=S.demo.abs,h="";S.orders.forEach(function(o){if(o.abs!==a||o.crewSeen!==false)return;
   if(o.lateCancel)h+='<div class="lateal bad"><b>⚠ '+esc(o.name)+' siparişini iptal etti</b><span>'+esc(o.zone)+' · '+esc(o.lateReason||"")+' · '+hm(o.lateAt)+'</span><span>Bu adrese gitmeyin. Ürünler araçta kaldı:</span><ul class="items">'+crewItems(o.items)+'</ul><button class="btn small" data-act="crew-seen" data-id="'+o.id+'">Gördüm</button></div>';
@@ -3441,8 +3448,8 @@ function renderCrew(){
    (needsPos(custOf(cur))?'<div class="nopos"><b>📍 Bu kişinin konumu henüz kayıtlı değil.</b><span>Kapıya varınca aşağıdaki düğmeye basın; telefonunuzun konumu kaydedilir.</span><button class="btn small" data-act="save-pos" data-id="'+cur.id+'">Konumu buraya kaydet</button><input class="inp posin" data-poscid="'+esc(cur.cid||"")+'" placeholder="Veya yapıştırın: 40.78123, 30.40456" autocomplete="off"></div>':'')+
    '<div class="row sec"><button class="btn ghost small" data-act="later" data-id="'+cur.id+'">Evde yok, sonra bırak</button>'+'</div></article>';
   if(!ced)h+='<div class="crewdock" role="toolbar" aria-label="Teslimat işlemleri"><div class="dk1"><a class="btn dnav" target="_blank" rel="noopener" href="'+crewNavLink(cur)+'">🧭 Yol tarifi</a><a class="btn dcall" aria-label="Müşteriyi ara" href="tel:'+esc(cur.phone.replace(/\s/g,""))+'">📞 Ara</a></div>'+
-   (cur.pay==="havale"&&cur.paid?(xDiff(cur)?'<div class="dk2"><button class="btn dok" data-act="deliver" data-id="'+cur.id+'" data-v="fark">💵 Fark nakit aldım<small>'+tl(xDiff(cur))+'</small></button><button class="btn dhv" data-act="deliver" data-id="'+cur.id+'" data-v="farkyok">Fark alınamadı</button></div>':'<button class="btn dok" data-act="deliver" data-id="'+cur.id+'" data-v="">✓ Teslim ettim · havalesi gelmişti</button>'):
-    '<div class="dk2"><button class="btn dok pc-cash" data-act="deliver" data-id="'+cur.id+'" data-v="nakit">💵 Nakit aldım<small>'+tl(cur.total)+'</small></button><button class="btn dhv pc-hv" data-act="deliver" data-id="'+cur.id+'" data-v="havale">🏦 Havale yapacak</button></div>')+'</div>';
+   (cur.pay==="havale"&&cur.paid?(xDiff(cur)?'<div class="dk2"><button class="btn dok" data-act="deliver" data-id="'+cur.id+'" data-v="fark">💵 Fark aldım</button><button class="btn dhv" data-act="deliver" data-id="'+cur.id+'" data-v="farkyok">Fark alınamadı</button></div>':'<button class="btn dok" data-act="deliver" data-id="'+cur.id+'" data-v="">✓ Teslim ettim · havalesi gelmişti</button>'):
+    '<div class="dk2"><button class="btn dok pc-cash" data-act="deliver" data-id="'+cur.id+'" data-v="nakit">💵 Nakit aldım</button><button class="btn dhv pc-hv" data-act="deliver" data-id="'+cur.id+'" data-v="havale">🏦 Havale yapacak</button></div>')+'</div>';
   h+=notifyH+prep+locNote;
  }else{
   var cs=cashSummary(route),f=S.settings.farm;
@@ -4422,17 +4429,18 @@ document.addEventListener("click",function(e){
   case "crew-ed-inc":case "crew-ed-dec":var cei=S.draft.crewItems=S.draft.crewItems||{},cqq=(cei[id]||0)+(act==="crew-ed-inc"?1:-1);if(cqq<=0)delete cei[id];else cei[id]=Math.min(99,cqq);var syc2=window.scrollY;render();window.scrollTo(0,syc2);break;
   case "crew-ed-cancel":S.draft.crewEdit="";S.draft.crewItems=null;var syc3=window.scrollY;render();window.scrollTo(0,syc3);break;
   case "crew-ed-save":var cso=byId(id),cni=normItems(S.draft.crewItems||{});if(!cso||!Object.keys(cni).length)break;
-   var cold=cso.items,cnsub=orderTotal(S,cni),cwasP=cso.pay==="havale"&&cso.paid;if(cwasP&&cso.paidAmt==null)cso.paidAmt=cso.total;
+   var sn3=takeSnap([id]),cold=cso.items,cnsub=orderTotal(S,cni),cwasP=cso.pay==="havale"&&cso.paid;if(cwasP&&cso.paidAmt==null)cso.paidAmt=cso.total;
    cso.discount=scaledDisc(cso,cnsub);applyStock(S,cold,1);applyStock(S,cni,-1);cso.items=cni;cso.total=cnsub-cso.discount;
-   cso.crewEdit={at:S.demo.min,from:JSON.stringify(normItems(cold))};S.draft.crewEdit="";S.draft.crewItems=null;render();toast("Sipariş güncellendi. Yeni toplam: "+tl(cso.total));break;
+   cso.crewEdit={at:S.demo.min,from:JSON.stringify(normItems(cold))};S.draft.crewEdit="";S.draft.crewItems=null;render();showUndo("Sipariş güncellendi · yeni toplam "+tl(cso.total),sn3);break;
   case "load":var cwl=S.crew[S.demo.abs];cwl.loaded=cwl.loaded||{};cwl.loaded[id]=!cwl.loaded[id];var sy15=window.scrollY;render();window.scrollTo(0,sy15);break;
   case "crew-start":S.crew[S.demo.abs].started=true;S.crew[S.demo.abs].startedAt=BETA?S.demo.min:Math.max(S.demo.min,toMin(S.settings.depart));if(!BETA&&S.demo.min<toMin(S.settings.depart)){S.demo.min=toMin(S.settings.depart);fillClock()}render();liveSync();break;
   case "notify-skip":todayOrders().forEach(function(o){var e2=etas()[o.id];if(o.status!=="teslim"&&!o.notified&&e2<=S.settings.notifyWin)o.skipNotify=true});S.crew[S.demo.abs].atStop=false;render();break;
-  case "deliver":var od=byId(id);var undoSnap={id:id,o:JSON.parse(JSON.stringify(od)),crew:JSON.parse(JSON.stringify(S.crew[S.demo.abs]||{})),min:S.demo.min,cl:(S.customers.filter(function(c){return c.id===od.cid})[0]||{}).lastDaysAgo};
-   var pv=el.dataset.v;if(pv==="nakit"){if(od.pay==="havale")od.hvSwitched=true;od.pay="kapida";od.paid=true}else if(pv==="havale"){if(od.pay==="kapida")od.crewHv=true;od.pay="havale";od.paid=false;var dbo=debtOf(od.cid||od.phone);if(dbo&&dbo.bal>0){od.unpaid=true;od.unpaidReason="Havale yapacak (önceki bakiyesi vardı)"}}else if(pv==="fark"){od.extraCash=od.total-od.paidAmt;od.paidAmt=od.total}else if(pv==="farkyok"){od.unpaid=true;od.paid=false;od.paidPart=od.paidAmt;od.unpaidReason="Havale sonrası eklenen fark ödenmedi"}else if(od.pay==="kapida")od.paid=true;
+  case "deliver":var od=byId(id);var undoSnap={secs:8,id:id,o:JSON.parse(JSON.stringify(od)),crew:JSON.parse(JSON.stringify(S.crew[S.demo.abs]||{})),min:S.demo.min,cl:(S.customers.filter(function(c){return c.id===od.cid})[0]||{}).lastDaysAgo};
+   var pv=el.dataset.v;if(pv==="nakit"){if(od.pay==="havale")od.hvSwitched=true;od.pay="kapida";od.paid=true}else if(pv==="havale"){if(od.pay==="kapida")od.crewHv=true;od.pay="havale";od.paid=false;var dbo=debtOf(od.cid||od.phone);od.unpaid=true;od.unpaidReason=dbo&&dbo.bal>0?"Havale yapacak (önceki bakiyesi de vardı)":"Havale yapacak"}else if(pv==="fark"){od.extraCash=od.total-od.paidAmt;od.paidAmt=od.total}else if(pv==="farkyok"){od.unpaid=true;od.paid=false;od.paidPart=od.paidAmt;od.unpaidReason="Havale sonrası eklenen fark ödenmedi"}else if(od.pay==="kapida")od.paid=true;
    od.status="teslim";od.deliveredAt=S.demo.min;S.draft.unpaidFor="";S.crew[S.demo.abs].atStop=true;var cu=S.customers.filter(function(c){return c.id===od.cid})[0];if(cu)cu.lastDaysAgo=0;
    // zaman ilerlesin
-   S.demo.min=Math.min(18*60,S.demo.min+8);fillClock();render();window.scrollTo(0,0);showUndo(od.name+(pv==="fark"?": teslim edildi, fark nakit alındı":pv==="farkyok"?": teslim edildi, fark alınamadı (borca yazıldı)":pv==="nakit"?": teslim edildi, nakit alındı":pv==="havale"?": teslim edildi, havale yapacak":": teslim edildi"),undoSnap);break;
+   S.demo.min=Math.min(18*60,S.demo.min+8);fillClock();render();window.scrollTo(0,0);showUndo(od.name+(pv==="fark"?": teslim edildi, fark nakit alındı":pv==="farkyok"?": teslim edildi, fark alınamadı (borca yazıldı)":pv==="nakit"?": teslim edildi, nakit alındı":pv==="havale"?": teslim edildi, "+tl(od.total)+" alacak olarak kaydedildi":": teslim edildi"),undoSnap);break;
+  case "undo-gen":var UG=window._undo;if(UG&&UG.act==="undo-gen"){Object.keys(UG.orders).forEach(function(k){var ox=byId(k);if(ox){Object.keys(ox).forEach(function(q){delete ox[q]});Object.assign(ox,UG.orders[k])}});S.payments.splice(0,S.payments.length);UG.pay.forEach(function(p){S.payments.push(p)});Object.keys(UG.stock).forEach(function(k){S.stock[k]=UG.stock[k]});hideUndo();var yug=window.scrollY;render();window.scrollTo(0,yug);toast("Geri alındı.")}break;
   case "undo-deliver":var U=window._undo;if(U){var ou2=byId(U.id);if(ou2){Object.keys(ou2).forEach(function(k){delete ou2[k]});Object.assign(ou2,U.o)}S.crew[S.demo.abs]=U.crew;S.demo.min=U.min;var cu9=S.customers.filter(function(c){return c.id===U.o.cid})[0];if(cu9&&U.cl!=null)cu9.lastDaysAgo=U.cl;hideUndo();fillClock();render();window.scrollTo(0,0);toast("Geri alındı. "+U.o.name+" yeniden sırada.")}break;
   case "unpaid-open":S.draft.unpaidFor=id;var sy19=window.scrollY;render();window.scrollTo(0,sy19);break;
   case "unpaid-cancel":S.draft.unpaidFor="";var sy20=window.scrollY;render();window.scrollTo(0,sy20);break;
@@ -4445,8 +4453,8 @@ document.addEventListener("click",function(e){
   case "debt-pay":var am=+(document.getElementById("dp-amt")||{}).value,mt=(document.getElementById("dp-m")||{}).value;if(!(am>0)){toast("Alınan tutarı yazın.");break}var used=payDebt(id,am,mt);if(!debtOf(id))S.draft.debtSel="";var y6=window.scrollY;render();window.scrollTo(0,y6);toast(tl(used)+" ödeme kaydedildi."+(am>used?" Fazla yazılan "+tl(am-used)+" dikkate alınmadı.":""));break;
   case "crew-debt-open":S.draft.debtPart=id;var yd1=window.scrollY;render();window.scrollTo(0,yd1);break;
   case "crew-debt-cancel":S.draft.debtPart="";var yd2=window.scrollY;render();window.scrollTo(0,yd2);break;
-  case "crew-debt-part":var dai=document.getElementById("crew-debt-amt"),dav=Math.round(+(dai&&dai.value)||0),dmax=+el.dataset.v;if(!(dav>0)){toast("Alınan tutarı yazın.");break}if(dav>dmax){toast("Bakiyeden fazla olamaz: en fazla "+tl(dmax));break}var du=payDebt(id,dav,"nakit");S.draft.debtPart="";var yd3=window.scrollY;render();window.scrollTo(0,yd3);toast(tl(du)+" alındı. Kalan bakiye: "+tl(dmax-du));break;
-  case "crew-debt":var used2=payDebt(id,+el.dataset.v,"nakit");var y7=window.scrollY;render();window.scrollTo(0,y7);toast("Bakiye tamamen kapandı: "+tl(used2)+" alındı.");break;
+  case "crew-debt-part":var dai=document.getElementById("crew-debt-amt"),dav=Math.round(+(dai&&dai.value)||0),dmax=+el.dataset.v;if(!(dav>0)){toast("Alınan tutarı yazın.");break}if(dav>dmax){toast("Bakiyeden fazla olamaz: en fazla "+tl(dmax));break}var sn2=takeSnap((debtOf(id)||{list:[]}).list.map(function(o){return o.id}));var du=payDebt(id,dav,"nakit");S.draft.debtPart="";var yd3=window.scrollY;render();window.scrollTo(0,yd3);showUndo(tl(du)+" alındı · kalan bakiye "+tl(dmax-du),sn2);break;
+  case "crew-debt":var sn1=takeSnap((debtOf(id)||{list:[]}).list.map(function(o){return o.id}));var used2=payDebt(id,+el.dataset.v,"nakit");var y7=window.scrollY;render();window.scrollTo(0,y7);showUndo("Bakiye kapandı: "+tl(used2)+" alındı",sn1);break;
   case "paid-mark":var op=byId(id);if(op){payDebt(op.cid||op.phone,0,"nakit");var r9=debtLeft(op);op.paidPart=op.total;op.paid=true;op.paidLater=S.demo.min;S.payments.push({id:uid(),key:op.cid||op.phone,name:op.name,amt:r9,method:"nakit",abs:S.demo.abs,min:S.demo.min})}var sy21=window.scrollY;render();window.scrollTo(0,sy21);toast("Ödendi olarak işaretlendi.");break;
   case "rt-mv":moveStop(id,+el.dataset.v);var y31=window.scrollY;render();window.scrollTo(0,y31);break;
   case "rt-calc":var lvp=view==="personel"&&LW.last?LW.last:null;reRoute(lvp);var y32=window.scrollY;render();window.scrollTo(0,y32);toast("Sıra en kısa yola göre yeniden dizildi.");break;
