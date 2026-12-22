@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1797977328">
+<meta name="build" content="1797977959">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1119,6 +1119,7 @@ body.crewonly #toast{bottom:calc(170px + env(safe-area-inset-bottom,0px))!import
 .ra.wa i{display:grid;place-items:center}.ra.wa svg{width:28px;height:28px;color:#128c4a}.qb.wa svg{color:#fff;width:30px;height:30px}
 /* müşteri sitesi: bilgisayar genişliğinde yazılar ve boşluklar biraz küçük */
 @media (min-width:1100px){body.pub .site{zoom:.88;--site-w:1680px;--panel-w:2100px}}
+
 body.crewonly .demo-note{display:none}body.crewonly.accopen .demo-note{display:block;opacity:1;font-size:calc(13px*var(--s-fz,1));padding:6px 12px}
 .acctog{margin:0 0 0 4px;width:38px;height:38px;border-radius:999px;border:1.5px solid #9aa4b2;background:#fff;font-size:17px;line-height:1;display:none;align-self:center;padding:0}body.crewonly .acctog{display:block}
 .cednote{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:calc(13px*var(--s-fz,1));font-weight:600}
@@ -1394,6 +1395,29 @@ body:not(.pub) .panel .tw{border-radius:14px}
 .trustband .trust b{font-size:calc(15px*var(--s-fz,1));letter-spacing:-.1px}
 .trustband .trust li span span{font-size:calc(12.5px*var(--s-fz,1))}
 @media (max-width:760px){.trustband{margin-top:-24px;padding:0 10px}.trustband .trust{border-radius:18px;padding:8px 4px!important;row-gap:2px}.trustband .trust li{padding:8px 10px!important}.trustband .ti{width:38px;height:38px;border-radius:12px!important}}
+/* şerit hero ile tek parça (hemen altında, boşluksuz) */
+.trustband{margin-top:0!important;padding:0!important;background:var(--s-surface)!important;border-bottom:1px solid var(--s-line)!important;z-index:1}
+.trustband .trust{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:8px 8px!important}
+.trustband .trust li{padding:8px 14px!important}
+/* kompakt abonelik kartı */
+.hometrack{border-width:1.5px;border-radius:16px;padding:10px 12px;gap:8px}
+.hometrack h2{margin:2px 0 0!important;font-size:calc(15px*var(--s-fz,1))!important}
+.subx{gap:9px!important;padding:12px 14px!important}
+.subx-title{font-size:calc(19px*var(--s-fz,1))!important;margin-top:1px!important}
+.subx-eye{font-size:calc(10.5px*var(--s-fz,1))!important}
+.subx-items{display:flex!important;flex-wrap:wrap;gap:6px;border:0!important;border-radius:0!important;overflow:visible!important}
+.subx-items li{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1px solid var(--s-line);background:var(--s-tint,rgba(0,0,0,.04));font-size:calc(14px*var(--s-fz,1));line-height:1.2;border-top:1px solid var(--s-line)!important}
+.subx-items li .q{color:var(--s-accent,#0b4d2a)}.subx-items li{white-space:nowrap}.subx-items li small{display:inline!important;color:var(--s-muted,#6b6b6b);font-size:inherit;margin:0!important}.hometrack .subx{padding:4px 6px!important}
+.subx-next{padding:8px 12px!important;border-radius:12px!important}
+.subx-next .dt{display:flex!important;flex-direction:column;gap:0}.subx-next .dt small{font-size:calc(11.5px*var(--s-fz,1))}
+.subx-next .dt b{font-size:calc(16px*var(--s-fz,1))!important}.subx-next .dt b span{font-size:calc(14px*var(--s-fz,1))!important;font-weight:600}
+.subx-more{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.subx-more>small{margin:0!important;color:var(--s-muted,#6b6b6b)}
+.subx-chips{display:flex;gap:6px;flex-wrap:wrap}
+.subx-c{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 10px;border-radius:999px;border:1px solid var(--s-line);font-size:calc(13.5px*var(--s-fz,1))}
+.subx-c.off b{text-decoration:line-through;opacity:.55}.subx-c em{font-style:normal;font-size:.85em;color:var(--s-muted,#6b6b6b)}
+.subx-c .subx-link{padding:4px 8px;font-size:calc(13px*var(--s-fz,1))}
+.subx-act3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.subx-act3 .btn{min-height:42px!important;padding:6px 8px!important;font-size:calc(14px*var(--s-fz,1))!important;white-space:nowrap}
 </style>
 
 </head>
@@ -2183,14 +2207,15 @@ function renderSite(){
  if(custScreen==="checkout")return siteShell(t,renderCheckout());
  var c=S.contact;
  var sec=t.secs||{},P={},ord=secOrder(t);
- var h=topBar()+'<div data-ed="ust">'+heroHTML(t,false)+'</div>'+(PUBLIC?webEditBar()+pubTrack():"")+(PUBLIC?"":homeTrack())+surplusBanner();
+ var h=topBar()+'<div data-ed="ust">'+heroHTML(t,false)+'</div>';
  P.trust='<div class="trustband" data-ed="guven"><ul class="trust wrap s-wide" aria-label="Neden biz">'+[["sun","c_t1"],["drop","c_t2"],["leaf","c_t3"],["truck","c_t4"]].map(function(q){return '<li><span class="ti">'+ico(q[0])+'</span><span><b>'+T(q[1])+'</b><span>'+T(q[1]+"s")+'</span></span></li>'}).join("")+'</ul></div>';
  P.products='<div class="prodband" data-ed="urunalani"><div class="wrap s-wide"><section class="sec" aria-labelledby="urunler"><div class="sechead ctr" data-ed="urunler"><h2 id="urunler"'+hAttr("c_products")+'>'+T("c_products")+'</h2><span class="muted">'+T("c_prodsub")+'</span></div><div id="c-products" class="pgrid">'+productCards()+'</div></section></div></div>';
  P.how='<div class="wrap s-wide" data-ed="nasil"><section class="sec" aria-labelledby="nasil"><h2 class="ctr-h" id="nasil"'+hAttr("c_how")+'>'+T("c_how")+'</h2><ol class="how">'+[["c_how1","c_how1s"],["c_how2","c_how2s"],["c_how3","c_how3s"]].map(function(q,i){return '<li><span class="hn num">'+(i+1)+'</span><b>'+T(q[0])+'</b><span class="muted">'+T(q[1],{saat:S.settings.cutoff},true)+'</span></li>'}).join("")+'</ol></section></div>';
  var sbi=bgImg(t);P.sub='<div class="wrap s-wide"><section class="subband'+(sbi?' has-img':'')+'" data-ed="abone"'+(sbi?' style="background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('+sbi+')"':'')+'><div><h2'+hAttr("c_subhead")+'>'+T("c_subhead")+'</h2><p'+hAttr("c_subtext")+'>'+T("c_subtext")+'</p></div><button class="btn" data-act="start-sub">'+T("c_subcta")+'</button></section></div>';
  P.info='<div class="wrap s-wide" id="teslimat" data-ed="bilgi"><div class="info2" data-tab="'+(S.draft.infoTab||"yorum")+'"><div class="info-tabs" role="tablist"><button role="tab" aria-selected="'+((S.draft.infoTab||"yorum")==="yorum")+'" data-act="info-tab" data-id="yorum">'+T("c_reviews")+'</button><button role="tab" aria-selected="'+(S.draft.infoTab==="gun")+'" data-act="info-tab" data-id="gun">'+T("c_days")+'</button></div><div class="p-rev">'+reviewsSection()+'</div><div class="p-days">'+deliveryInfo()+'</div></div></div>';
  P.faq=(S.faq&&S.faq.length)?'<div class="wrap s-wide" data-ed="sss"><section class="sec faq" aria-labelledby="sss"><h2 class="ctr-h" id="sss">'+T("c_faq")+'</h2>'+S.faq.filter(function(f){return f.q}).map(function(f){return '<details><summary>'+esc(f.q)+'</summary><p>'+esc(f.a).replace(/\{saat\}/g,esc(S.settings.cutoff))+'</p></details>'}).join("")+'</section></div>':'';
- ord.forEach(function(k){if(sec[k]!==false||k==="products")h+=P[k]||""});
+ h+=(sec.trust!==false?P.trust:"")+(PUBLIC?webEditBar()+pubTrack():"")+(PUBLIC?"":homeTrack())+surplusBanner();
+ ord.forEach(function(k){if(k==="trust")return;if(sec[k]!==false||k==="products")h+=P[k]||""});
  var fl=U(t.logo);
  h+='<footer class="foot2" id="iletisim" data-ed="altbilgi"><div class="wrap s-wide f2-grid"><div class="f2-brand">'+(fl&&(t.logoMode||"ikisi")!=="yazi"?'<img class="f2-logo" alt="" src="'+fl+'">':'')+'<b>'+TB(1)+'</b><span class="f2-sub">'+TB(2)+'</span><p>'+T("c_foot")+'</p></div>'+
   '<div><h4>'+T("c_foot_h1")+'</h4><ul>'+siteProds().map(function(p){return '<li><button data-act="goto" data-id="urunler">'+esc(p.name)+' · '+esc(p.size)+'</button></li>'}).join("")+'</ul></div>'+
@@ -3873,17 +3898,17 @@ function subEditor(w,E){var z=zoneBy(webZone(w)),days=z&&z.days.length?sortDays(
  var rows=S.products.map(function(p){var q=E.items[p.id]||0,t=subPN(p);tot+=q;return '<div class="subx-prow'+(q?' has':'')+'"><span class="pn"><b>'+t.n+'</b><small>'+t.z+'</small></span><span class="stepper"><button type="button" data-act="se-dec" data-id="'+p.id+'" aria-label="Azalt"'+(q?'':' disabled')+'>−</button><b class="num">'+q+'</b><button type="button" data-act="se-inc" data-id="'+p.id+'" aria-label="Artır">+</button></span></div>'}).join("");
  var dys=days.map(function(x){var n=nextOnDay(x);return '<label class="subx-day'+(E.day===x?' on':'')+'"><input type="radio" name="se-day" data-act="se-day" data-v="'+x+'"'+(E.day===x?' checked':'')+'><span class="dt"><b>Her '+GUN[x]+'</b>'+(n!=null?'<small>Sıradaki teslimat: '+dayLabel(n)+'</small>':'')+'</span></label>'}).join("");
  return '<div class="subx-ed"><div class="subx-h"><span class="no">1</span><b>Ürünleri seçin</b></div><div class="subx-plist">'+rows+'</div><div class="subx-h"><span class="no">2</span><b>Hangi gün gelsin?</b></div><div class="subx-dlist">'+dys+'</div><p class="err" id="se-err" role="alert"></p><div class="subx-act2"><button class="btn" data-act="se-save">Kaydet</button><button class="btn ghost" data-act="se-cancel">Vazgeç</button></div></div>'}
-function webSubCard(w){var act=w.active!==false,sk=w.skip||[],E=S.draft.subEd,its=S.products.filter(function(p){return (w.items||{})[p.id]}).map(function(p){var t=subPN(p);return '<li><span class="q num">'+w.items[p.id]+'×</span><span class="n"><b>'+t.n+'</b><small>'+t.z+'</small></span></li>'}).join("");
- var h='<div class="card subx"><div class="subx-top"><div><span class="subx-eye">HAFTALIK ABONELİK</span><h3 class="subx-title">Her '+GUN[w.day]+'</h3></div><span class="chip '+(act?'c-ok':'c-info')+'">'+(act?'Aktif':'Durduruldu')+'</span></div><ul class="subx-items">'+(its||'<li><span class="n"><small>Ürün seçilmemiş</small></span></li>')+'</ul>';
+function webSubCard(w){var act=w.active!==false,sk=w.skip||[],E=S.draft.subEd,its=S.products.filter(function(p){return (w.items||{})[p.id]}).map(function(p){var t=subPN(p);return '<li><b class="q num">'+w.items[p.id]+'×</b> '+t.n+' <small>'+t.z+'</small></li>'}).join("");
+ var h='<div class="card subx"><div class="subx-top"><div><span class="subx-eye">HAFTALIK ABONELİK</span><h3 class="subx-title">Her '+GUN[w.day]+'</h3></div><span class="chip '+(act?'c-ok':'c-info')+'">'+(act?'Aktif':'Durduruldu')+'</span></div><ul class="subx-items">'+(its||'<li><small>Ürün seçilmemiş</small></li>')+'</ul>';
  if(w.cd)return h+'<p class="subx-note">Aboneliğiniz hesabınıza bağlanıyor. Birkaç saniye sonra buradan değiştirebilirsiniz.</p></div>';
  if(E&&E.id===w.id&&custScreen==="account")return h.replace(/<ul class="subx-items">.*<\/ul>$/,'')+subEditor(w,E)+'</div>';
  if(act){var a0=nextOnDay(w.day);if(a0!=null){
    var dl=function(a){var d=absDate(a);return {g:GUN[d.getDay()],t:d.getDate()+" "+AY[d.getMonth()]}},x0=dl(a0),s0=sk.indexOf(a0)>=0;
-   h+='<div class="subx-next'+(s0?' off':'')+'"><div class="dt"><small>'+(s0?'Bu hafta atlanacak':'Sıradaki teslimat')+'</small><b>'+x0.g+'</b><span>'+x0.t+'</span></div>'+(subCanChange(a0)?'<button class="btn ghost small" data-act="ws-skip" data-id="'+w.id+'" data-abs="'+a0+'">'+(s0?'Geri al':'Bu haftayı atla')+'</button>':'<span class="subx-closed">Değişiklik kapandı</span>')+'</div>';
-   var more='';for(var k=1;k<4;k++){var a=a0+7*k,sx=sk.indexOf(a)>=0,d2=dl(a);more+='<div class="subx-row'+(sx?' off':'')+'"><span class="dd"><b>'+d2.g+'</b> '+d2.t+(sx?'<em>atlanacak</em>':'')+'</span>'+(subCanChange(a)?'<button type="button" class="subx-link" data-act="ws-skip" data-id="'+w.id+'" data-abs="'+a+'">'+(sx?'Geri al':'Atla')+'</button>':'<span class="subx-closed">kapandı</span>')+'</div>'}
-   h+='<div class="subx-more"><small>Sonraki teslimatlar</small>'+more+'</div>'}
+   h+='<div class="subx-next'+(s0?' off':'')+'"><div class="dt"><small>'+(s0?'Bu hafta atlanacak':'Sıradaki teslimat')+'</small><b>'+x0.g+' <span>'+x0.t+'</span></b></div>'+(subCanChange(a0)?'<button class="btn ghost small" data-act="ws-skip" data-id="'+w.id+'" data-abs="'+a0+'">'+(s0?'Geri al':'Bu haftayı atla')+'</button>':'<span class="subx-closed">Değişiklik kapandı</span>')+'</div>';
+   var more='';for(var k=1;k<4;k++){var a=a0+7*k,sx=sk.indexOf(a)>=0,d2=dl(a);more+='<span class="subx-c'+(sx?' off':'')+'"><b>'+d2.t+'</b>'+(sx?'<em>atlanacak</em>':'')+(subCanChange(a)?'<button type="button" class="subx-link" data-act="ws-skip" data-id="'+w.id+'" data-abs="'+a+'">'+(sx?'Geri al':'Atla')+'</button>':'<span class="subx-closed">kapandı</span>')+'</span>'}
+   h+='<div class="subx-more"><small>Sonrakiler</small><div class="subx-chips">'+more+'</div></div>'}
   if(wd(S.demo.abs)===w.day&&sk.indexOf(S.demo.abs)<0)h+=subVehicleBox(w)}
- h+='<button class="btn subx-main" data-act="ws-edit" data-id="'+w.id+'">Ürün / günü değiştir</button><div class="subx-sec"><button class="btn ghost" data-act="ws-pause" data-id="'+w.id+'">'+(act?'Durdur':'Yeniden başlat')+'</button><button class="btn ghost subx-danger" data-act="ws-stop" data-id="'+w.id+'">Aboneliği iptal et</button></div></div>';return h}
+ h+='<div class="subx-act3"><button class="btn subx-main" data-act="ws-edit" data-id="'+w.id+'">Değiştir</button><button class="btn ghost" data-act="ws-pause" data-id="'+w.id+'">'+(act?'Durdur':'Yeniden başlat')+'</button><button class="btn ghost subx-danger" data-act="ws-stop" data-id="'+w.id+'">İptal et</button></div></div>';return h}
 function webSubSave(){var E=S.draft.subEd,w=E&&MYWEB.filter(function(x){return x.id===E.id})[0],er=document.getElementById("se-err");if(!w)return;
  var items={};Object.keys(E.items).forEach(function(k){if(E.items[k]>0)items[k]=E.items[k]});
  if(!Object.keys(items).length){if(er)er.textContent="En az bir ürün seçin.";return}
@@ -3899,7 +3924,7 @@ function webSubPause(id){var w=MYWEB.filter(function(x){return x.id===id})[0];if
  FS().doc("weborders/"+id).update({active:!act,chAt:Date.now()}).then(function(){toast(act?"Aboneliğiniz durduruldu.":"Aboneliğiniz yeniden başladı.")},function(){toast("Kaydedilemedi; WhatsApp'tan bize yazın.")})}
 function webCard(w){return '<div class="card webord"><div class="row" style="justify-content:space-between"><b>'+dayLabel(w.abs)+'</b><span class="chip '+(w.status==="iptal"?'c-bad':w.status==="teslim"?'c-ok':'c-info')+'">'+(WST[w.status]||w.status)+'</span></div><div class="muted">'+esc(itemsText(S,w.items||{}))+'</div><div class="row" style="justify-content:space-between"><span>'+(w.pay==="havale"?"Havale / EFT":"Kapıda nakit")+(w.no?' · Sipariş no '+w.no:'')+'</span><b class="num">'+tl(w.total||0)+'</b></div>'+(w.pay==="havale"&&w.status!=="iptal"?'<div class="muted" style="font-size:calc(13px*var(--s-fz,1))">IBAN: <b>'+esc(S.settings.iban||"")+'</b> · açıklamaya adınızı yazın</div>':'')+(webCanCancel(w)?'<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn small" data-act="w-edit" data-id="'+w.id+'">Siparişi güncelle</button><button class="btn ghost small" data-act="w-cancel" data-id="'+w.id+'">Siparişi iptal et</button></div>':'')+'</div>'}
 function pubTrack(){var LI=loggedIn(),SB=LI?mySubs():[];var L2=(LI?MYWEB:[]).filter(function(w){return w.kind!=="abone"&&w.kind!=="yedek"&&w.kind!=="adres"&&w.abs>=S.demo.abs&&w.status!=="iptal"&&w.status!=="teslim"}).sort(function(a,b){return a.abs-b.abs});var jw=S.draft.justWeb;
- if(!L2.length&&!jw&&!SB.length)return "";return '<div class="wrap s-col" style="padding-block:14px 4px"><section class="sec hometrack">'+(jw?'<div class="okbox"><b>'+(S.draft.justSub?'Aboneliğiniz başladı ✓':'Siparişiniz alındı ✓')+'</b><span>'+(S.draft.justSub?'Hesabım → Aboneliğim bölümünden dilediğiniz zaman değiştirebilirsiniz.':'Siparişinizin durumunu buradan ve Hesabım sayfasından görebilirsiniz.')+'</span><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn small" data-act="account">Siparişlerim</button><button class="btn ghost small" data-act="w-dismiss">Tamam, kapat</button></div></div>':'')+(MYWEBERR?'<p class="muted" style="font-size:calc(13px*var(--s-fz,1))">Siparişleriniz şu an okunamadı ('+esc(MYWEBERR)+'). Siparişiniz bize ulaşmıştır; sayfayı yenileyip tekrar deneyin.</p>':'')+(SB.length?'<h2 style="font-size:calc(20px*var(--s-fz,1))">Aboneliğiniz</h2>'+SB.map(webSubCard).join(""):'')+(L2.length?'<h2 style="font-size:calc(20px*var(--s-fz,1))">Siparişleriniz</h2>'+L2.map(webCard).join(""):'')+'</section></div>'}
+ if(!L2.length&&!jw&&!SB.length)return "";return '<div class="wrap s-col" style="padding-block:14px 4px"><section class="sec hometrack">'+(jw?'<div class="okbox"><b>'+(S.draft.justSub?'Aboneliğiniz başladı ✓':'Siparişiniz alındı ✓')+'</b><span>'+(S.draft.justSub?'Hesabım → Aboneliğim bölümünden dilediğiniz zaman değiştirebilirsiniz.':'Siparişinizin durumunu buradan ve Hesabım sayfasından görebilirsiniz.')+'</span><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn small" data-act="account">Siparişlerim</button><button class="btn ghost small" data-act="w-dismiss">Tamam, kapat</button></div></div>':'')+(MYWEBERR?'<p class="muted" style="font-size:calc(13px*var(--s-fz,1))">Siparişleriniz şu an okunamadı ('+esc(MYWEBERR)+'). Siparişiniz bize ulaşmıştır; sayfayı yenileyip tekrar deneyin.</p>':'')+(SB.length?SB.map(webSubCard).join(""):'')+(L2.length?'<h2 style="font-size:calc(20px*var(--s-fz,1))">Siparişleriniz</h2>'+L2.map(webCard).join(""):'')+'</section></div>'}
 function renderLogin(){var d=S.draft,up=S.acct&&S.acct.lmode==="up";
  var h='<div class="wrap s-col sec" style="padding-top:28px"><button class="btn ghost small" data-act="back-shop" style="justify-self:start">← Alışverişe dön</button><h2>'+(up?'Kayıt ol':'Giriş yap')+'</h2>';
  h+='<div class="acctabs" role="tablist"><button type="button" class="acctab'+(up?'':' on')+'" data-act="login-mode" data-id="in">Giriş yap</button><button type="button" class="acctab'+(up?' on':'')+'" data-act="login-mode" data-id="up">Kayıt ol</button></div>';
