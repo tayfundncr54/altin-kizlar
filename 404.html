@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Altın Kızlar Çiftliği</title>
+<script>
+(function(){
+  var p=location.pathname.replace(/^\/+|\/+$/g,"").toLowerCase();
+  var ok={yonetici:1,personel:1,tasarim:1};
+  location.replace(ok[p]?"/#"+p:"/");
+})();
+</script></head>
+<body><p>Yönlendiriliyor… <a href="/">Ana sayfa</a></p></body></html>
