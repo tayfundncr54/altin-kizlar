@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1798061205">
+<meta name="build" content="1798136005">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -2257,7 +2257,7 @@ var CV={VER:2,REF:{desktop:1280,mobile:390},TYPES:["logo","text","image","shape"
    out.grid={on:!!(c.grid&&c.grid.on),size:CV.num(c.grid&&c.grid.size,8,2,200)};out.snap=c.snap!==false;
    var seen={},arr=Array.isArray(c.layers)?c.layers:[];if(!Array.isArray(c.layers))issues.push("Katman listesi bozuktu.");
    arr.slice(0,CV.MAXL).forEach(function(l,i){var v=null;try{v=CV.layer(l)}catch(e){}
-    if(!v){issues.push((i+1)+". katman atıldı.");return}if(seen[v.id]){issues.push((i+1)+". katman kimliği tekrar ediyordu; atıldı.");return}seen[v.id]=1;out.layers.push(v)});
+    if(!v){issues.push((i+1)+". katman atıldı.");return}if(v.type==="text"&&v.content&&/^c_(eyebrow|title1|title2|sub)$/.test(v.content.legacy||"")){issues.push((i+1)+". katman (eski yerleşimden çevrilmiş yazı) atıldı.");return}if(seen[v.id]){issues.push((i+1)+". katman kimliği tekrar ediyordu; atıldı.");return}seen[v.id]=1;out.layers.push(v)});
    if(arr.length>CV.MAXL)issues.push("En fazla "+CV.MAXL+" katman tutulur.")
   }catch(e){return{canvas:CV.empty(),issues:["Tuval okunamadı; boş tuval kullanıldı."]}}return{canvas:out,issues:issues}},
  /* sitenin kullanacağı güvenli okuma: canvas yoksa/bozuksa null → çağıran eski görünüme düşer */
@@ -3411,7 +3411,7 @@ function edSection(sec,t){var b=THEMES[t.preset]||THEMES.altin,h='';
  return h}
 function aLook(){var t=edT(),sec=S.draft.edSec;if(!ED_SECS.some(function(q){return q[0]===sec}))sec=ED_SECS[0][0];
  var hasCV=!!(CV.get(S.theme.draft||S.theme.pub)&&CV.get(S.theme.draft||S.theme.pub).layers.length);
- return pubBar()+'<div class="box dz-cta"><div><b style="font-size:calc(17px*var(--s-fz,1))">Tasarım stüdyosu</b><p class="sub" style="margin:2px 0 0">Sitenin görünümü artık tamamen stüdyoda: yazı, görsel, logo, fotoğraf ve arka plan. Sürükleyin, büyütün, döndürün. Telefon ve bilgisayar ayrı ayarlanır. Siz <b>Yayınla</b> diyene kadar müşteriler eski hâlini görür.</p>'+(hasCV?'':'<p class="note" style="margin:6px 0 0">Stüdyoda soldaki <b>⚡ Sitedeki başlık ve yazıları katmana çevir</b> düğmesiyle başlayabilirsiniz.</p>')+'</div><div class="row"><button class="btn" data-act="dz-open">🎨 Tasarım stüdyosunu aç</button></div></div>'+cvSummaryBox()+histBoxHTML(false)+
+ return pubBar()+'<div class="box dz-cta"><div><b style="font-size:calc(17px*var(--s-fz,1))">Tasarım stüdyosu</b><p class="sub" style="margin:2px 0 0">Sitenin görünümü artık tamamen stüdyoda: yazı, görsel, logo, fotoğraf ve arka plan. Sürükleyin, büyütün, döndürün. Telefon ve bilgisayar ayrı ayarlanır. Siz <b>Yayınla</b> diyene kadar müşteriler eski hâlini görür.</p>'+''+'</div><div class="row"><button class="btn" data-act="dz-open">🎨 Tasarım stüdyosunu aç</button></div></div>'+cvSummaryBox()+histBoxHTML(false)+
   '<div class="box"><div><h2>Site içeriği</h2><p class="sub" style="margin:2px 0 0">Ürün yazıları, sitedeki bütün yazılar, bölümlerin açık/kapalı durumu, iletişim ve sık sorulan sorular.</p></div><div class="ed-nav" role="tablist" style="margin-top:10px">'+ED_SECS.map(function(q){return '<button role="tab" aria-pressed="'+(sec===q[0])+'" data-act="ed-sec" data-id="'+q[0]+'">'+q[1]+'</button>'}).join("")+'</div></div>'+
   '<div class="box ed-sec" id="ed-body"><h2>'+(ED_SECS.filter(function(q){return q[0]===sec})[0]||["",""])[1]+'</h2>'+edSection(sec,t)+'</div>'+
   '<div class="box"><div class="row"><button class="btn" id="ed-pub" data-act="look-pub"'+((JSON.stringify(t)!==JSON.stringify(S.theme.pub)||textDirty())?'':' disabled')+'>Yayınla</button><button class="btn ghost" data-act="look-cancel">Değişiklikleri bırak</button>'+(S.theme.prev?'<button class="btn ghost" data-act="look-undo">Önceki görünüme dön</button>':'')+'</div></div>';
@@ -3567,7 +3567,7 @@ function cvPatch(fn,panel){var c=CV.get(edT()),l=DZ.sel&&cvLayerOf(c,DZ.sel.slic
 function cvFontOf(ff){var f0=String(ff||"").split(",")[0].replace(/["'\s]+/g," ").trim().toLowerCase(),hit="";Object.keys(FONT_LIB).forEach(function(n){var q=String(fontStack(n)).split(",")[0].replace(/["'\s]+/g," ").trim().toLowerCase();if(!hit&&q===f0)hit=n});return hit}
 function cvHexOf(c){var m=/^rgba?\(([^)]+)\)$/.exec(String(c||"").trim());if(!m)return "";var a=m[1].split(/[,\s\/]+/).filter(Boolean).map(Number);if(a.length>3&&a[3]<1)return "rgba("+a[0]+","+a[1]+","+a[2]+","+a[3]+")";return "#"+[0,1,2].map(function(i){return ("0"+Math.max(0,Math.min(255,Math.round(a[i]||0))).toString(16)).slice(-2)}).join("")}
 var CV_CONV={c_title1:"Başlık 1. satır",c_title2:"Başlık 2. satır",c_sub:"Tanıtım yazısı"};
-function cvPending(){var t=edT(),c=CV.get(t),n=0;Object.keys(CV_CONV).forEach(function(k){if(!(c&&c.layers.some(function(l){return l.content&&l.content.legacy===k})))n++});return n}
+function cvPending(){return 0;var t=edT(),c=CV.get(t),n=0;Object.keys(CV_CONV).forEach(function(k){if(!(c&&c.layers.some(function(l){return l.content&&l.content.legacy===k})))n++});return n}
 function cvConvert(){var fr=document.getElementById("dzframe");if(!fr||DZ.convBusy)return;DZ.convBusy=true;var keep=DZ.dev||"pc",res={};toast("Sitedeki yazılar ölçülüyor, lütfen bekleyin…");
  function sw(dev,cb){var b=document.querySelector('#dz-dev [data-dz-dev="'+dev+'"]');if(b&&DZ.dev!==dev)b.click();setTimeout(function(){try{fr.contentWindow.scrollTo(0,0);res[dev]=fr.contentWindow.__cvMeasure()}catch(e){res[dev]=null}cb()},1200)}
  sw("pc",function(){sw("tel",function(){sw(keep,function(){DZ.convBusy=false;var d=res.pc,m=res.tel;if(!d||!m){toast("Ölçüm yapılamadı. Stüdyoyu kapatıp açın ve tekrar deneyin.");return}
