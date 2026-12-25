@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1798231727">
+<meta name="build" content="1798231997">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -2108,7 +2108,7 @@ function dzChild(){document.body.classList.add("dz-design");cvChild();
    Array.prototype.slice.call(sec.querySelectorAll(".hitem,h1,h2,h3,p,img,button,.perk"),0,60).forEach(function(q){if(q===el||q.contains(el)||el.contains(q))return;var r=q.getBoundingClientRect();if(!r.width||!r.height)return;X.push(r.left);Y.push(r.top,r.top+r.height/2,r.bottom)})}
   function mv(ev){var dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.abs(dx)+Math.abs(dy)<4)return;moved=true;DZC.drag={el:el};
    if(hd==="e"){res=Math.max(5,Math.min(100,Math.round((r0.width+dx)/pw*1000)/10));el.style.setProperty("width",res+"%","important");el.style.setProperty("max-width","100%","important")}
-   else if(hd==="c"){res=Math.max(8,Math.min(160,Math.round(fs0*Math.max(.15,(r0.height+dy*1+dx*.25)/r0.height))));el.style.setProperty("font-size",res+"px","important")}
+   else if(hd==="c"){res=Math.max(8,Math.min(160,Math.round(fs0*Math.max(.15,1+(dx*r0.width+dy*r0.height)/(r0.width*r0.width+r0.height*r0.height)))));el.style.setProperty("font-size",res+"px","important")}
    else{if(ev.shiftKey){if(Math.abs(dx)>Math.abs(dy))dy=0;else dx=0}var gx=[],gy=[];if(DZC.snap!==false&&!ev.altKey){var a1=cvSnapAxis(r0.left+dx,r0.width,X,5,false),a2=cvSnapAxis(r0.top+dy,r0.height,Y,5,false);if(a1){dx+=a1.d;gx.push(a1.line)}if(a2){dy+=a2.d;gy.push(a2.line)}}
     res=[Math.round(dx),Math.round(dy)];el.style.setProperty("transform","translate("+(ox0+dx)+"px,"+(oy0+dy)+"px)","important");cvGuides({ox:scrollX,oy:scrollY,s:1},gx,gy)}
    window.__dzRedraw()}
