@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1798304484">
+<meta name="build" content="1798305268">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1121,6 +1121,7 @@ body.crewonly #toast{bottom:calc(170px + env(safe-area-inset-bottom,0px))!import
 /* müşteri sitesi: bilgisayar genişliğinde yazılar ve boşluklar biraz küçük */
 @media (min-width:1100px){body.pub .site{zoom:.88;--site-w:1680px;--panel-w:2100px}}
 
+#desk-note button{float:right;width:44px;height:44px;margin:-6px -8px 0 8px;border:0;border-radius:10px;background:rgba(92,55,0,.12);color:inherit;font-size:20px;font-weight:700;cursor:pointer}
 #desk-note{background:#ffefc2;color:#5c3700;border-bottom:1.5px solid #e8b84a;padding:10px 14px;font-size:15px;line-height:1.4}
 body.crewonly .demo-note{display:none}body.crewonly.accopen .demo-note{display:block;opacity:1;font-size:calc(13px*var(--s-fz,1));padding:6px 12px}
 .acctog{margin:0 0 0 4px;width:38px;height:38px;border-radius:999px;border:1.5px solid #9aa4b2;background:#fff;font-size:17px;line-height:1;display:none;align-self:center;padding:0}body.crewonly .acctog{display:block}
@@ -1847,7 +1848,7 @@ function defaults(){
 }
 function addOrder(S,c,items,pay,abs,opt){
  opt=opt||{};
- var o={id:uid(),no:S.nextNo++,cid:c.id||"",name:c.name,phone:c.phone,zone:c.zone,street:c.street,bina:c.bina,blok:c.blok||"",daire:c.daire,tarif:c.tarif||"",note:c.note||"",lat:c.lat,lng:c.lng,items:items,pay:pay,abs:abs,status:"bekliyor",paid:false,notified:false,sub:!!opt.sub,discount:opt.discount||0,gift:opt.gift||"",createdMin:opt.min||540};
+ var o={id:opt.id||uid(),no:S.nextNo++,cid:c.id||"",name:c.name,phone:c.phone,zone:c.zone,street:c.street,bina:c.bina,blok:c.blok||"",daire:c.daire,tarif:c.tarif||"",note:c.note||"",lat:c.lat,lng:c.lng,items:items,pay:pay,abs:abs,status:"bekliyor",paid:false,notified:false,sub:!!opt.sub,discount:opt.discount||0,gift:opt.gift||"",createdMin:opt.min||540};
  o.total=orderTotal(S,items)-o.discount;
  S.orders.push(o);
  return o;
@@ -1939,6 +1940,14 @@ function tmo(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout
 function fsEnc(x){if(Array.isArray(x))return x.map(function(v){return Array.isArray(v)?{_a:fsEnc(v)}:fsEnc(v)});if(x&&typeof x==="object"){var o={};Object.keys(x).forEach(function(k){if(x[k]!==undefined)o[k]=fsEnc(x[k])});return o}return x}
 function fsDec(x){if(Array.isArray(x))return x.map(fsDec);if(x&&typeof x==="object"){var ks=Object.keys(x);if(ks.length===1&&ks[0]==="_a"&&Array.isArray(x._a))return fsDec(x._a);var o={};ks.forEach(function(k){o[k]=fsDec(x[k])});return o}return x}
 function wr(path,data){data=fsEnc(data);return tmo(DB.doc(path).set(data),20000).catch(function(e){if(e&&e.code==="unavailable"||e&&e.code==="resource_exhausted")return new Promise(function(r){setTimeout(r,800+Math.random()*800)}).then(function(){return DB.doc(path).set(data)});throw e})}
+function wrNew(path,data){return tmo(DB.runTransaction(function(tx){var r=DB.doc(path);return tx.get(r).then(function(d){if(d.exists)return fsDec(d.data());tx.set(r,fsEnc(data));return null})}),20000).catch(function(e){if(e&&e.code==="permission-denied")return wr(path,data).then(function(){return null});throw e})}
+/* Aynı abonelik + aynı gün için kopya siparişler: dokunulmamış fazlalıklar gizlenir (buluttan silinmez) */
+var DUPX={};
+function dedupOrders(){var ids={},all=S.orders.slice(),g={},ch=false;all.forEach(function(o){ids[o.id]=1});Object.keys(DUPX).forEach(function(i){if(synced.o[i]==null||ids[i])delete DUPX[i];else all.push(DUPX[i])});
+ all.forEach(function(o){if(o.subId&&!o.subCancel&&o.status!=="iptal"){var k=o.subId+"|"+o.abs;(g[k]=g[k]||[]).push(o)}});var hide={};
+ function used(o){return (o.status!=="bekliyor"?4:0)+(o.paid?2:0)+(o.notified?1:0)}
+ Object.keys(g).forEach(function(k){var L=g[k];if(L.length<2)return;L.sort(function(a,b){return used(b)-used(a)||(a.id<b.id?-1:1)});L.slice(1).forEach(function(o){if(!used(o)&&synced.o[o.id]!=null)hide[o.id]=1})});
+ var keep=all.filter(function(o){return !hide[o.id]});if(keep.length!==S.orders.length||keep.some(function(o){return !ids[o.id]}))ch=true;DUPX={};all.forEach(function(o){if(hide[o.id])DUPX[o.id]=o});if(ch)S.orders.splice.apply(S.orders,[0,S.orders.length].concat(keep));return ch}
 function dl(path){return tmo(DB.doc(path).delete(),20000)}
 var DELOK=0;
 /* Kendi yazdığımızın buluttan geri gelen yankısı: bu arada yapılan yeni değişikliği (ör. Geri al) asla ezmemeli */
@@ -1948,8 +1957,8 @@ function sentMark(o){var n=Date.now();SENT=SENT.filter(function(q){return n-q.t<
 function isEcho(c){var n=Date.now();for(var i=SENT.length-1;i>=0;i--)if(SENT[i].c===c&&n-SENT[i].t<30000){SENT.splice(0,i+1);return true}return false}
 function flush(){if(!dbReady||PUBLIC)return;if(saving){again=true;return}saving=true;var tasks=[],st=JSON.stringify(sharedState());
  if(st!==synced.state){if(st.length>250000)toast("Uyarı: ayarlar çok büyüdü (fotoğraflar). Bazı değişiklikler kaydedilemeyebilir.");tasks.push(function(){var so=JSON.parse(st);sentMark(so);return wr("app/state",so).then(function(){synced.state=st})})}
- [["customers","c",S.customers],["orders","o",S.orders]].forEach(function(g){var seen={};g[2].forEach(function(x){if(!x||!x.id)return;seen[x.id]=1;var j=JSON.stringify(x);if(synced[g[1]][x.id]!==j)tasks.push(function(){return wr(g[0]+"/"+x.id,JSON.parse(j)).then(function(){synced[g[1]][x.id]=j})})});
-  var gone=Object.keys(synced[g[1]]).filter(function(id){return !seen[id]});if((gone.length>5||(gone.length&&!g[2].length))&&gone.length>DELOK){syncNote("Toplu silme engellendi ("+gone.length+")",true);return}
+ [["customers","c",S.customers],["orders","o",S.orders]].forEach(function(g){var seen={};g[2].forEach(function(x){if(!x||!x.id)return;seen[x.id]=1;var j=JSON.stringify(x);if(g[1]==="o"&&x.subId&&synced.o[x.id]==null){tasks.push(function(){return wrNew("orders/"+x.id,JSON.parse(j)).then(function(ex){if(!ex){synced.o[x.id]=j;return}var ix=S.orders.findIndex(function(q){return q.id===x.id});synced.o[x.id]=JSON.stringify(ex);if(ix>=0)S.orders[ix]=ex;setTimeout(softRender,0)})});return}if(synced[g[1]][x.id]!==j)tasks.push(function(){return wr(g[0]+"/"+x.id,JSON.parse(j)).then(function(){synced[g[1]][x.id]=j})})});
+  var gone=Object.keys(synced[g[1]]).filter(function(id){return !seen[id]&&!(g[1]==="o"&&DUPX[id])});if((gone.length>5||(gone.length&&!g[2].length))&&gone.length>DELOK){syncNote("Toplu silme engellendi ("+gone.length+")",true);return}
   gone.forEach(function(id){tasks.push(function(){return dl(g[0]+"/"+id).then(function(){delete synced[g[1]][id]})})})});
  if(ROLE!=="crew"){var pd=JSON.stringify(publicDoc());if(pd!==synced.pub)tasks.push(function(){return wr("public/site",JSON.parse(pd)).then(function(){synced.pub=pd})});phonebookTasks(tasks);custdataTasks(tasks)}webStatusTasks(tasks);
  if(!tasks.length){saving=false;if(!again){SAVE.dirty=false;if(SAVE.st==="wait"||SAVE.st==="saving"){SAVE.st="ok";SAVE.at=Date.now()}saveUI();saveToastDone(true)}return}SAVE.st="saving";saveUI();syncNote("Kaydediliyor… ("+tasks.length+")");
@@ -1980,7 +1989,7 @@ function startBeta(){if(!BETA)return;var ov=document.getElementById("beta-load")
   db.doc("app/state").onSnapshot(function(d){if(d.metadata.fromCache&&!gotState)return;if(d.metadata.hasPendingWrites)return;
    if(!d.exists){gotState=true;synced.state="";ready();return}var body=fsDec(d.data()),j=JSON.stringify(body);if(j!==synced.state){var loc=JSON.stringify(sharedState());if(dbReady&&isEcho(canon(body))){var same=canon(sharedState())===canon(body);synced.state=same?loc:j;if(!same&&!saving){SAVE.dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,400)}}else if(!dbReady||loc===synced.state||!synced.state){Object.keys(body).forEach(function(k){S[k]=JSON.parse(JSON.stringify(body[k]))});synced.state=j;if(dbReady)softRender()}}gotState=true;ready()},function(e){dbErr=e.code;var ov2=document.getElementById("beta-load");if(e.code==="permission-denied"&&ov2){document.getElementById("lg-msg").textContent="Bu hesabın kayıtlara erişim izni yok. Yöneticiye başvurun.";}syncNote("Ayarlar okunamadı ("+e.code+")",true)});
   db.collection("customers").onSnapshot(function(sn){if(!gotC&&!sn.size&&sn.metadata.fromCache)return;if(!gotC){S.customers=[];synced.c={}}var ch=applyColl(sn,S.customers,"c");gotC=true;if(dbReady&&ch)softRender();ready()},function(e){syncNote("Kişiler okunamadı ("+e.code+")",true)});
-  (ROLE==="crew"?db.collection("orders").where("abs",">=",realAbs()-60):db.collection("orders")).onSnapshot(function(sn){if(!gotO&&!sn.size&&sn.metadata.fromCache)return;if(!gotO){S.orders=[];synced.o={}}var ch=applyColl(sn,S.orders,"o");gotO=true;if(dbReady&&ch)softRender();ready()},function(e){syncNote("Siparişler okunamadı ("+e.code+")",true)});
+  (ROLE==="crew"?db.collection("orders").where("abs",">=",realAbs()-60):db.collection("orders")).onSnapshot(function(sn){if(!gotO&&!sn.size&&sn.metadata.fromCache)return;if(!gotO){S.orders=[];synced.o={}}var ch=applyColl(sn,S.orders,"o");if(dedupOrders())ch=true;gotO=true;if(dbReady&&ch)softRender();ready()},function(e){syncNote("Siparişler okunamadı ("+e.code+")",true)});
  })(FS())}
 var FB_CFG={apiKey:"AIzaSyASBD-cZujSOK0giNTf6_V1Hq8hm9Fn5Tk",authDomain:"altin-kizlar.firebaseapp.com",projectId:"altin-kizlar",storageBucket:"altin-kizlar.firebasestorage.app",messagingSenderId:"738723092835",appId:"1:738723092835:web:f00e203d3e4aeaa0dedb56"};
 var MEDIA={},BLOBU={};
@@ -2186,14 +2195,18 @@ function nextDelivery(zoneName){var z=zoneBy(zoneName);if(!z||!z.days.length)ret
 function activeCampaign(){return S.campaigns.filter(function(k){return k.active})}
 
 /* ---------- Abonelik siparişlerini oluştur ---------- */
+var GENDAY=null,GENAT=0;
+function subOid(s,a){var b="sb"+s.id+"d"+a,has=function(i){return S.orders.some(function(o){return o.id===i})};return !has(b)?b:!has(b+"b")?b+"b":uid()}
 function genSubs(a){if(BETA&&!dbReady)return;
+ /* Gün değişince / açılışta önce buluttaki siparişler gelsin; başka cihaz üretmişse yeniden üretme */
+ if(BETA){if(GENDAY!==a){var gw=ROLE==="crew"?12000:4000;GENDAY=a;GENAT=Date.now()+gw;setTimeout(function(){try{softRender()}catch(e){}},gw+100)}if(Date.now()<GENAT)return}
  S.subs.forEach(function(s){
   if(!s.active||wd(a)!==s.day||s.skip.indexOf(a)>=0||isClosed(a)||!orderTotal(S,s.items))return;
   if(S.orders.some(function(o){return o.subId===s.id&&o.abs===a&&!o.subCancel}))return;
   var c=S.customers.filter(function(x){return x.id===s.cid})[0];if(!c)return;
   var ok=S.products.every(function(p){return !(s.items[p.id])||availNR(p,a)>=s.items[p.id]});
   if(!ok)return;
-  var o=addOrder(S,c,Object.assign({},s.items),"kapida",a,{sub:true});o.subId=s.id;applyStock(S,o.items,-1);
+  var o=addOrder(S,c,Object.assign({},s.items),"kapida",a,{sub:true,id:subOid(s,a)});o.subId=s.id;applyStock(S,o.items,-1);
  });
 }
 
@@ -2285,7 +2298,7 @@ function isPhone(){try{return navigator.maxTouchPoints>0&&Math.min(screen.width,
 function isApp(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}}
 function crewUI(){if(PUBLIC||PREVIEW)return;var on=ROLE==="crew"||(view==="personel"&&CREWBOOT&&(isPhone()||isApp())),B=document.body;B.classList.toggle("crewonly",on);if(!on)B.classList.remove("accopen");var ta=document.getElementById("to-admin");if(ta)ta.hidden=!(on&&ROLE!=="crew"&&ROLE!=="");deskFix()}
 /* Telefon "masaüstü sitesi" modunda açtıysa sayfa 980 px sanılır ve yazılar küçülür: telefon ölçüsüne geri büyüt, nedenini söyle */
-function deskFix(){try{var R=document.documentElement,on=document.body.classList.contains("crewonly")&&isPhone(),ref=innerWidth>innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),z=on?innerWidth/ref:1,bad=z>1.3&&z<4;R.style.zoom=bad?z.toFixed(3):"";var n=document.getElementById("desk-note");if(bad&&!n){n=document.createElement("div");n.id="desk-note";n.innerHTML="<b>Telefonda \"Masaüstü sitesi\" açık.</b> Yazılar bu yüzden küçülüyor. Kapatmak için: "+(isApp()?"Chrome'u açın → ⋮ → Ayarlar → Site ayarları → \"Masaüstü sitesi\" → kapatın, sonra uygulamayı yeniden açın.":"Chrome → ⋮ menü → \"Masaüstü sitesi\" işaretini kaldırın.");var a=document.getElementById("app");a.parentNode.insertBefore(n,a)}else if(!bad&&n)n.remove()}catch(e){}}
+function deskFix(){try{var R=document.documentElement,on=document.body.classList.contains("crewonly")&&isPhone(),ref=innerWidth>innerHeight?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),z=on?innerWidth/ref:1,bad=z>1.3&&z<4;R.style.zoom=bad?z.toFixed(3):"";var n=document.getElementById("desk-note"),hidd=false;try{if(bad)hidd=localStorage.getItem("ak-desk-x")==="1";else if(on)localStorage.removeItem("ak-desk-x")}catch(e){}if(bad&&!n&&!hidd){n=document.createElement("div");n.id="desk-note";n.innerHTML="<b>Telefonda \"Masaüstü sitesi\" açık.</b> Yazılar bu yüzden küçülüyor. Kapatmak için: "+(isApp()?"Chrome'u açın → ⋮ → Ayarlar → Site ayarları → \"Masaüstü sitesi\" → kapatın, sonra uygulamayı yeniden açın.":"Chrome → ⋮ menü → \"Masaüstü sitesi\" işaretini kaldırın.");var xb=document.createElement("button");xb.type="button";xb.textContent="✕";xb.setAttribute("aria-label","Uyarıyı kapat");xb.onclick=function(){try{localStorage.setItem("ak-desk-x","1")}catch(e){}n.remove()};n.insertBefore(xb,n.firstChild);var a=document.getElementById("app");a.parentNode.insertBefore(n,a)}else if(!bad&&n)n.remove()}catch(e){}}
 window.addEventListener("resize",function(){clearTimeout(deskFix.t);deskFix.t=setTimeout(deskFix,200)});
 function setView(v){if(v==="musteri"&&view!=="musteri"){track("visit");S.cartTracked=false}view=v;document.querySelectorAll(".views a").forEach(function(a){a.setAttribute("aria-current",a.dataset.view===v?"page":"false")});crewUI();render();window.scrollTo(0,0)}
 var rendering=false;
