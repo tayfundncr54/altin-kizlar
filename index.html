@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1798305268">
+<meta name="build" content="1798307614">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1967,7 +1967,7 @@ window.addEventListener("beforeunload",function(e){if(PUBLIC||PREVIEW||!BETA||!d
 function saveNowQuiet(){if(PUBLIC||PREVIEW||!BETA||!dbReady||!SAVE.dirty)return;try{clearTimeout(saveT);flush()}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")saveNowQuiet()});window.addEventListener("pagehide",saveNowQuiet);
 function typing(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&a.type!=="radio"&&a.type!=="file"}
-function softRender(){if(typing()){pendingRender=true;return}pendingRender=false;keepSubView(function(){render()})}
+function softRender(){if(typing()){pendingRender=true;return}pendingRender=false;SOFTR=true;try{keepSubView(function(){render()})}finally{SOFTR=false}}
 document.addEventListener("focusout",function(){setTimeout(function(){if(pendingRender&&!typing())softRender()},50)});
 function applyColl(snap,arr,key){var ch=false;snap.docChanges().forEach(function(c){var d=c.doc,id=d.id;
   if(c.type==="removed"){var i=arr.findIndex(function(x){return x.id===id});if(i>=0){arr.splice(i,1);ch=true}delete synced[key][id];return}
@@ -2342,11 +2342,20 @@ function densTools(){if(PUBLIC||view!=="yonetici")return;document.querySelectorA
   else if(t.classList.contains("rzr")){var tr=t.closest("tr"),k2=keyOf(tr),d2=DENS[k2];var key2=(tr.cells[0].textContent||"").trim().slice(0,40)+"|"+(tr.cells[1]?(tr.cells[1].textContent||"").trim().slice(0,30):"");if(d2&&d2.r)delete d2.r[key2];clearRowH(tr);densSave()}});
  document.addEventListener("click",function(e){var t=e.target;if(!t||!t.dataset||t.dataset.dk!=="reset")return;var k=t.closest(".denstool").dataset.k;delete DENS[k];densSave();t.closest(".denstool").hidden=true;var tw=t.closest(".denstool").nextElementSibling;if(tw){tw.querySelectorAll("table").forEach(unfreezeCols);tw.querySelectorAll("tr").forEach(clearRowH)}});
 })();
-function render(){if(COMPOSING){RPEND=true;return}
+/* Panel kendini yenilerken yarım yazılmış formlar kaybolmasın. Durumu S.draft'ta tutulan (data-*) alanlara dokunmaz. */
+var FKEEP={},FSUB="",SOFTR=false;
+function fkOwn(e){if(!e.id||/^ce-/.test(e.id)||Object.keys(e.dataset).length||/^(file|button|submit|password)$/.test(e.type||""))return false;return true}
+function fkChanged(e){if(e.type==="checkbox"||e.type==="radio")return e.checked!==e.defaultChecked;if(e.tagName==="SELECT"){var d=0;for(var i=0;i<e.options.length;i++)if(e.options[i].defaultSelected)d=i;return e.selectedIndex!==d}return e.value!==e.defaultValue}
+function fkGrab(){var out={};[].forEach.call(app.querySelectorAll("form[id]"),function(f){if(f.id===FSUB){delete FKEEP[f.id];return}var v={};[].forEach.call(f.querySelectorAll("input,select,textarea"),function(e){if(fkOwn(e)&&fkChanged(e))v[e.id]=e.type==="checkbox"||e.type==="radio"?!!e.checked:e.value});out[f.id]=v;if(f.id==="cust-add")FKEEP[f.id]=v});
+ if(SOFTR){var w={};[].forEach.call(app.querySelectorAll("input[id],select[id],textarea[id]"),function(e){if(!e.closest("form")&&fkOwn(e)&&fkChanged(e))w[e.id]=e.type==="checkbox"||e.type==="radio"?!!e.checked:e.value});out["*"]=w}return out}
+function fkPut(out){function put(root,v){Object.keys(v||{}).forEach(function(k){var e=document.getElementById(k);if(!e||!root.contains(e)||!fkOwn(e)||fkChanged(e))return;if(typeof v[k]==="boolean"){e.checked=v[k];return}if(e.tagName==="SELECT"&&![].some.call(e.options,function(o){return o.value===v[k]}))return;e.value=v[k]})}
+ [].forEach.call(app.querySelectorAll("form[id]"),function(f){put(f,out[f.id]||FKEEP[f.id])});if(out["*"])put(app,out["*"]);
+ var zw=document.getElementById("na-zwrap"),ms=document.getElementById("na-mah");if(zw&&ms){zw.style.display=ms.value==="__z"?"":"none";if((document.getElementById("na-link")||{}).value)naLinkInfo()}}
+function render(){if(COMPOSING){RPEND=true;return}var fk=null;try{fk=fkGrab()}catch(e){}
  var ae=document.activeElement,ok=ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA")&&!/^(checkbox|radio|range|file|button)$/.test(ae.type||"")&&(ae.id||(ae.dataset&&(ae.dataset.draft||ae.dataset.admsubq))),sel=null;
  if(ok){try{sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}}
  var cev=null;try{var fm0=document.getElementById("ce-pos")&&document.getElementById("ce-pos").closest(".cmpf"),cid0=fm0&&fm0.getAttribute("data-cid");if(cid0){cev={id:cid0,v:{},a:ae&&ae.id&&/^ce-/.test(ae.id)?ae.id:"",s:sel};[].forEach.call(document.querySelectorAll('.cmpf [id^="ce-"]'),function(e){if((e.tagName==="INPUT"||e.tagName==="SELECT"||e.tagName==="TEXTAREA")&&e.id)cev.v[e.id]=e.value})}}catch(e){}
- renderCore();try{densTools()}catch(e){}
+ renderCore();try{if(fk)fkPut(fk)}catch(e){}try{densTools()}catch(e){}
  try{if(cev&&S.draft.cedit===cev.id&&document.getElementById("ce-pos")&&document.getElementById("ce-pos").closest(".cmpf").getAttribute("data-cid")===cev.id){var ch=false;Object.keys(cev.v).forEach(function(k){var e=document.getElementById(k);if(e&&e.value!==cev.v[k]){e.value=cev.v[k];ch=true;if(k==="ce-zone")ch="z"}});if(ch==="z"||document.getElementById("ce-zone")&&ch)try{ceZoneRefresh()}catch(e){}}}catch(e){}
  if(ok&&!document.body.contains(ae)){var q=ae.id?document.getElementById(ae.id):(ae.dataset.draft?document.querySelector('[data-draft="'+ae.dataset.draft+'"]'):document.querySelector('[data-admsubq="'+ae.dataset.admsubq+'"][data-p="'+ae.dataset.p+'"]'));
   if(q&&q!==ae&&q.tagName===ae.tagName&&q.value===ae.value&&q.parentNode){q.parentNode.replaceChild(ae,q);try{ae.focus({preventScroll:true});if(sel&&sel[0]!=null)ae.setSelectionRange(sel[0],sel[1])}catch(e){}}}}
@@ -4549,7 +4558,7 @@ function staffBox(){if(ROLE!=="owner")return "";return '<div class="box"><h2>Per
  '<form id="staff-add" class="grid2" style="align-items:end"><label class="f">Telefon numarası<input class="inp" id="st-ph" inputmode="tel" placeholder="532 111 22 33"></label><label class="f">Şifre (en az 6 karakter)<input class="inp" id="st-pw" type="text" autocomplete="off"></label><button class="btn" type="submit">Personel ekle</button></form><div id="st-err" class="err"></div></div>'}
 function staffAdd(ph,pw){var p10=phDigits(ph),err=document.getElementById("st-err");if(p10.length!==10){err.textContent="Telefon numarası 10 hane olmalı.";return}if(String(pw).length<6){err.textContent="Şifre en az 6 karakter olmalı.";return}
  var em=p10+CREW_DOMAIN,sec=firebase.apps.filter(function(a){return a.name==="sec"})[0]||firebase.initializeApp(FB_CFG,"sec");err.textContent="Hesap açılıyor…";
- sec.auth().createUserWithEmailAndPassword(em,pw).catch(function(e){if(e&&e.code==="auth/email-already-in-use")return null;throw e}).then(function(){return sec.auth().signOut()}).then(function(){return DB.doc("access/staff").set({emails:firebase.firestore.FieldValue.arrayUnion(em)},{merge:true})}).then(function(){err.textContent="";toast("Personel eklendi: 0"+fmtPhone(p10)+". Bu numara ve şifreyle Personel ekranına girebilir.")},function(e){err.textContent="Eklenemedi ("+(e&&e.code||"hata")+")."})}
+ sec.auth().createUserWithEmailAndPassword(em,pw).catch(function(e){if(e&&e.code==="auth/email-already-in-use")return null;throw e}).then(function(){return sec.auth().signOut()}).then(function(){return DB.doc("access/staff").set({emails:firebase.firestore.FieldValue.arrayUnion(em)},{merge:true})}).then(function(){err.textContent="";["st-ph","st-pw"].forEach(function(i){var x=document.getElementById(i);if(x)x.value=""});toast("Personel eklendi: 0"+fmtPhone(p10)+". Bu numara ve şifreyle Personel ekranına girebilir.")},function(e){err.textContent="Eklenemedi ("+(e&&e.code||"hata")+")."})}
 function changedBox(){var L3=S.customers.filter(function(c){return c.changed&&!c.changed.seen});if(!L3.length)return "";return '<div class="box" style="border:1.5px solid var(--info)"><h2>Bilgilerini değiştiren müşteriler</h2><div class="tw"><table class="xl"><thead><tr><th>Ad soyad</th><th>Eski adres</th><th>Yeni adres</th><th></th></tr></thead><tbody>'+L3.map(function(c){var o=c.changed.old||{};return '<tr><td><b>'+esc(c.name)+'</b><div class="note num">'+esc(c.phone)+'</div></td><td class="note">'+esc([o.zone,o.street,o.bina?"No "+o.bina:"",o.blok||"",o.daire?"D "+o.daire:""].filter(Boolean).join(", "))+'</td><td>'+esc([c.zone,c.street,c.bina?"No "+c.bina:"",c.blok||"",c.daire?"D "+c.daire:""].filter(Boolean).join(", "))+'</td><td><button class="btn small" data-act="chg-seen" data-id="'+c.id+'">Gördüm</button></td></tr>'}).join("")+'</tbody></table></div></div>'}
 /* ===== HARİTA (OpenStreetMap + Leaflet) ===== */
 var OSM="https://tile.openstreetmap.org/{z}/{x}/{y}.png",OSM_ATT='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
@@ -4971,7 +4980,7 @@ document.addEventListener("click",function(e){
   case "save-pos":var op3=byId(id),cp3=op3&&custOf(op3);if(!op3)break;if(!navigator.geolocation){toast("Bu telefonda konum alınamıyor.");break}toast("Konum alınıyor…");navigator.geolocation.getCurrentPosition(function(pp){var la=pp.coords.latitude,lo=pp.coords.longitude;op3.lat=la;op3.lng=lo;if(cp3){setCustPos(cp3,{lat:la,lng:lo},true)}S.orders.forEach(function(o4){if(o4.cid===op3.cid&&o4.status==="bekliyor"){o4.lat=la;o4.lng=lo}});save();render();toast("Konum kaydedildi.")},function(){toast("Konum alınamadı. Telefonun konum izni açık olmalı.")},{enableHighAccuracy:true,timeout:15000});break;
   case "staff-rm":if(ROLE==="owner"&&confirm("Bu kişinin erişimi kaldırılsın mı?"))DB.doc("access/staff").set({emails:firebase.firestore.FieldValue.arrayRemove(id)},{merge:true}).then(function(){toast("Erişim kaldırıldı.")});break;
   case "na-open":S.draft.naOpen=true;render();setTimeout(function(){var b0=document.getElementById("na-box");if(b0)b0.scrollIntoView({behavior:"smooth",block:"start"});var l0=document.getElementById("na-link");if(l0)l0.focus()},50);break;
-  case "na-close":S.draft.naOpen=false;render();break;
+  case "na-close":S.draft.naOpen=false;FSUB="cust-add";render();FSUB="";break;
   case "chg-seen":var cg=S.customers.filter(function(x){return x.id===id})[0];if(cg&&cg.changed){cg.changed.seen=true;softRender()}break;
   case "pin-open":openPin(id);break;
   case "geo-run":geoRun(id);break;
@@ -5281,7 +5290,7 @@ function storeImg(du,cb){
  put(du)}
 
 document.addEventListener("submit",function(e){
- var f=e.target;e.preventDefault();
+ var f=e.target;e.preventDefault();FSUB=f.id||"";setTimeout(function(){FSUB=""},0);
  if(f.id==="adr-form"){webAddrSave();return}
  if(f.id==="addr-form"){var er=validateAddr(),bx=document.getElementById("form-err");if(er.length){bx.textContent=er.join(" ");return}track("step3");S.co.step=2;render();window.scrollTo(0,0);return}
  if(f.id==="pay-form"){if(document.activeElement&&document.activeElement.id==="coupon-in"){S.draft.coupon=document.activeElement.value.trim();rerenderForm();return}placeOrder();return}
