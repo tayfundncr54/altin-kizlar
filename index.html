@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1798307614">
+<meta name="build" content="1798385788">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1017,6 +1017,7 @@ details.mahboard>summary{cursor:pointer;list-style:none;display:flex;gap:8px;ali
 .pinmodal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:12px}
 .pinbox{background:var(--surface);color:var(--fg);border-radius:16px;width:min(900px,100%);height:min(720px,100%);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 .pinhead,.pinfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;flex-wrap:wrap}.pinhead>div{display:grid}
+#na-map{width:100%;height:min(380px,55vh);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);position:relative;z-index:0}
 #pinmap{width:100%;height:100%;min-height:260px}
 .zmapwrap{display:grid;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px}
 #zmap{height:min(60vh,520px);border-radius:10px}
@@ -2350,7 +2351,7 @@ function fkGrab(){var out={};[].forEach.call(app.querySelectorAll("form[id]"),fu
  if(SOFTR){var w={};[].forEach.call(app.querySelectorAll("input[id],select[id],textarea[id]"),function(e){if(!e.closest("form")&&fkOwn(e)&&fkChanged(e))w[e.id]=e.type==="checkbox"||e.type==="radio"?!!e.checked:e.value});out["*"]=w}return out}
 function fkPut(out){function put(root,v){Object.keys(v||{}).forEach(function(k){var e=document.getElementById(k);if(!e||!root.contains(e)||!fkOwn(e)||fkChanged(e))return;if(typeof v[k]==="boolean"){e.checked=v[k];return}if(e.tagName==="SELECT"&&![].some.call(e.options,function(o){return o.value===v[k]}))return;e.value=v[k]})}
  [].forEach.call(app.querySelectorAll("form[id]"),function(f){put(f,out[f.id]||FKEEP[f.id])});if(out["*"])put(app,out["*"]);
- var zw=document.getElementById("na-zwrap"),ms=document.getElementById("na-mah");if(zw&&ms){zw.style.display=ms.value==="__z"?"":"none";if((document.getElementById("na-link")||{}).value)naLinkInfo()}}
+ var zw=document.getElementById("na-zwrap"),ms=document.getElementById("na-mah");if(zw&&ms){zw.style.display=ms.value==="__z"?"":"none";if((document.getElementById("na-link")||{}).value)naLinkInfo();naSync()}}
 function render(){if(COMPOSING){RPEND=true;return}var fk=null;try{fk=fkGrab()}catch(e){}
  var ae=document.activeElement,ok=ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA")&&!/^(checkbox|radio|range|file|button)$/.test(ae.type||"")&&(ae.id||(ae.dataset&&(ae.dataset.draft||ae.dataset.admsubq))),sel=null;
  if(ok){try{sel=[ae.selectionStart,ae.selectionEnd]}catch(e){}}
@@ -3389,16 +3390,42 @@ function naBox(){var top='<div class="box nabar"><div><b>Yeni kişi mi geldi?</b
  return '<div class="box cmpf" id="na-box" style="border:1.5px solid var(--brand)"><div class="row" style="justify-content:space-between"><h2>Kişi ekle</h2><button class="btn ghost small" data-act="na-close">Kapat</button></div>'+
  '<form id="cust-add" style="display:grid;gap:8px" autocomplete="off">'+
  '<label class="f">Konum bağlantısı <span class="h">WhatsApp\'ta kişinin gönderdiği konuma dokunun, açılan Google Haritalar bağlantısını kopyalayıp buraya yapıştırın. Koordinat da yapıştırabilirsiniz (40.77, 30.40).</span><input class="inp" id="na-link" placeholder="https://maps.google.com/maps?q=40.7712,30.4011"><span id="na-ll" class="note"></span></label>'+
+ '<div class="gf"><label class="f c4">Enlem<input class="inp num" id="na-lat" inputmode="decimal" placeholder="40.771200"></label><label class="f c4">Boylam<input class="inp num" id="na-lng" inputmode="decimal" placeholder="30.401100"></label><div class="c4 row" style="gap:6px"><button type="button" class="btn ghost small" data-act="na-gps">📍 Bulunduğum yer</button><button type="button" class="btn ghost small" data-act="na-clr">Konumu sil</button></div></div>'+
+ '<div id="na-map" role="application" aria-label="Kişinin konumu"></div><span class="note" id="na-msg">Haritada evin üstüne dokunun. İğneyi sürükleyerek yerini düzeltebilirsiniz; enlem ve boylam kendiliğinden değişir.</span>'+
  '<div class="gf"><label class="f c4">Ad soyad<input class="inp" id="na-name" required></label><label class="f c4">Telefon<input class="inp" id="na-phone" inputmode="tel" placeholder="532 111 22 33" required></label>'+
  '<label class="f c4">Mahalle<select class="inp" id="na-mah"><option value="">Seçin</option>'+ML.map(function(m){return '<option value="'+esc(m.v)+'">'+esc(m.t)+'</option>'}).join("")+'<option value="__z">Listede yok, bölge seçeceğim</option></select></label>'+
  '<label class="f c4" id="na-zwrap" style="display:none">Bölge<select class="inp" id="na-zone">'+S.zones.map(function(z){return '<option>'+esc(z.name)+'</option>'}).join("")+'</select></label>'+
  '<label class="f c6">Sokak / cadde<input class="inp" id="na-street"></label><label class="f c2">Bina no<input class="inp" id="na-bina"></label><label class="f c2">Daire no<input class="inp" id="na-daire"></label><label class="f c8">Site / blok adı <span class="h">İsteğe bağlı</span><input class="inp" id="na-blok" placeholder="ör. Güneş Sitesi B Blok"></label>'+
  '<label class="f c6">Adres tarifi <span class="h">İsteğe bağlı</span><input class="inp" id="na-tarif" placeholder="Mavi kapı, market yanı"></label><label class="f c6">Not <span class="h">İsteğe bağlı, dağıtıcı görür</span><input class="inp" id="na-note" placeholder="Zile basmayın"></label></div>'+
- '<label class="switch"><input type="checkbox" id="na-pin" checked> Kaydedince haritada konumunu göster, gerekirse düzelteyim</label>'+
  '<div class="row"><button class="btn" type="submit">Kişiyi kaydet</button><span id="na-err" class="err" role="alert" style="color:var(--bad)"></span></div></form></div>'}
-function naLinkInfo(){var el=document.getElementById("na-ll"),v=(document.getElementById("na-link")||{}).value||"";if(!el)return;var p=v.trim()?posFromText(v):null;
- el.textContent=!v.trim()?"":p==="short"?"Bu kısa bir bağlantı, içinden konum okunamıyor. Kaydettikten sonra haritada işaretleyebilirsiniz; ya da WhatsApp'ta konuma dokunup açılan sayfanın tam adresini kopyalayın.":p?"✓ Konum okundu ("+p.lat.toFixed(5)+", "+p.lng.toFixed(5)+")":"Bu yazıda konum bulunamadı.";el.style.color=p&&p!=="short"?"var(--ok)":"var(--warn)";
- if(p&&p!=="short"){var ms=document.getElementById("na-mah");var z=zoneFromPoint(p.lat,p.lng);if(z&&ms&&!ms.value){ms.value="__z";document.getElementById("na-zwrap").style.display="";document.getElementById("na-zone").value=z}}}
+var NA={lm:null,mk:null,tok:0,zone:"",mah:"",street:""};
+function naEl(k){return document.getElementById("na-"+k)}
+function naReset(){NA.tok++;NA.zone=NA.mah=NA.street="";NA.view=null}
+function naNum(v){v=String(v||"").trim().replace(/[°\s]/g,"");if(/^\d{1,2},\d+$/.test(v))v=v.replace(",",".");return /^\d{1,2}(\.\d+)?$/.test(v)?+v:NaN}
+/* Türkiye sınırları dışı ya da eksik değer konum sayılmaz */
+function naPos(){var a=naEl("lat"),b=naEl("lng");if(!a||!b)return null;var la=naNum(a.value),lo=naNum(b.value);return la>=35.5&&la<=42.5&&lo>=25.5&&lo<=45?{lat:la,lng:lo}:null}
+function naPair(t){var m=/^\s*(\d{1,2}\.\d+)\s*[,; ]\s*(\d{1,2}\.\d+)\s*$/.exec(String(t||""));return m?{lat:+m[1],lng:+m[2]}:posFromText(t)}
+function naMsg(t,bad){var e=naEl("msg");if(e){e.textContent=t;e.style.color=bad?"var(--warn)":""}}
+function naMark(p,center){if(!naEl("map"))return;var h=GH.na;if(GM.ok&&h&&h.map){if(!p){if(NA.gk)NA.gk.setMap(null);NA.gk=null;return}var ll={lat:p.lat,lng:p.lng};if(NA.gk)NA.gk.setPosition(ll);else{NA.gk=new google.maps.Marker({position:ll,map:h.map,draggable:true});NA.gk.addListener("dragend",function(e){naSet({lat:e.latLng.lat(),lng:e.latLng.lng()},"map")})}if(center){h.map.setCenter(ll);if((h.map.getZoom()||0)<17)h.map.setZoom(18)}return}
+ if(!NA.lm)return;if(!p){if(NA.mk)NA.mk.remove();NA.mk=null;return}if(NA.mk)NA.mk.setLatLng([p.lat,p.lng]);else{NA.mk=L.marker([p.lat,p.lng],{draggable:true}).addTo(NA.lm);NA.mk.on("dragend",function(){var q=NA.mk.getLatLng();naSet({lat:q.lat,lng:q.lng},"map")})}if(center)NA.lm.setView([p.lat,p.lng],Math.max(17,NA.lm.getZoom()))}
+/* konum tek yerden değişir: harita, kutular ve adres birlikte güncellenir */
+function naSet(p,src){if(src!=="box"){naEl("lat").value=p.lat.toFixed(6);naEl("lng").value=p.lng.toFixed(6)}naMark(p,src!=="map");naAddr(p)}
+function naAddr(p){var tok=++NA.tok,ms=naEl("mah"),z=zoneFromPoint(p.lat,p.lng);
+ if(z&&ms&&(!ms.value||(ms.value===NA.mah&&(ms.value!=="__z"||naEl("zone").value===NA.zone)))){ms.value=NA.mah="__z";naEl("zwrap").style.display="";naEl("zone").value=NA.zone=z}
+ naMsg("Konum işaretlendi ✓ Adres aranıyor…");
+ revCands(p.lat,p.lng).then(function(r){if(tok!==NA.tok||!naEl("map"))return;var got=[],m2=naEl("mah"),st=naEl("street");if(r){var m=mahMatch(r.ilces,r.mahs),v=m&&m.m?m.il+"|"+m.m:"";
+   if(v&&(!m2.value||m2.value===NA.mah)&&[].some.call(m2.options,function(o){return o.value===v})){m2.value=NA.mah=v;naEl("zwrap").style.display="none";got.push("mahalle")}
+   var rd=String(r.road||"").trim();if(rd&&(!st.value.trim()||st.value===NA.street)){st.value=NA.street=rd;got.push("sokak")}}
+  naMsg("Konum işaretlendi ✓ "+(got.length?(got.length===2?"Mahalle ve sokak":got[0]==="sokak"?"Sokak":"Mahalle")+" haritadan yazıldı, kontrol edin.":"Mahalle ve sokağı kendiniz kontrol edin."))},function(){if(tok===NA.tok)naMsg("Konum işaretlendi ✓ Adres bulunamadı, kendiniz yazın.")})}
+function naBoxInput(t){var two=naPair(t.value);if(two&&two!=="short"){naSet(two,"link");return}NA.tok++;var p=naPos();if(p)naSetSoon(p);else{naMark(null);var a=naEl("lat").value.trim(),b=naEl("lng").value.trim();if(a&&b)naMsg("Enlem ve boylam geçerli değil. Örnek: 40.771200 ve 30.401100",true);else naMsg("Enlem ve boylamı birlikte yazın ya da haritaya dokunun.")}}
+function naSetSoon(p){clearTimeout(NA.t);naMark(p,true);NA.t=setTimeout(function(){if(naEl("map"))naSet(p,"box")},600)}
+function naStart(){var v=(naEl("mah")||{}).value||"",il=v.split("|")[0],m=v.split("|")[1],q=v&&v!=="__z"&&S.mahPos&&S.mahPos[imKey(il,m)];if(q&&q[0])return{lat:+q[0],lng:+q[1],z:15};var zn=v==="__z"?naEl("zone").value:v?zoneOfIM(il,m):"",z=zn&&zoneBy(zn);return z&&z.lat?{lat:+z.lat,lng:+z.lng,z:14}:null}
+function mountNA(){var el=naEl("map");if(NA.lm){try{NA.view={c:NA.lm.getCenter(),z:NA.lm.getZoom()};NA.lm.remove()}catch(e){}NA.lm=NA.mk=null}if(!el)return;
+ if(GM.ok){el.innerHTML="";var h=gHost("na",el);if(!h.clk)h.clk=h.map.addListener("click",function(e){naSet({lat:e.latLng.lat(),lng:e.latLng.lng()},"map")});if(!NA.view){NA.view=1;h.map.setCenter({lat:40.80,lng:30.42});h.map.setZoom(11)}return}
+ if(!window.L){el.innerHTML='<div class="note" style="padding:14px">Harita yükleniyor…</div>';return}el.innerHTML="";var vw=NA.view&&NA.view.c?NA.view:null;NA.lm=L.map(el).setView(vw?vw.c:[40.80,30.42],vw?vw.z:11);tiles(NA.lm);NA.lm.on("click",function(e){naSet({lat:e.latlng.lat,lng:e.latlng.lng},"map")});var lm=NA.lm;setTimeout(function(){if(NA.lm===lm)lm.invalidateSize()},60)}
+function naSync(){var p=naPos();naMark(p,!!(p&&GM.ok&&!NA.gk))}
+function naLinkInfo(){var el=naEl("ll"),v=(naEl("link")||{}).value||"";if(!el)return;var p=v.trim()?naPair(v):null;
+ el.textContent=!v.trim()?"":p==="short"?"Bu kısa bir bağlantı, içinden konum okunamıyor. Yeri haritada işaretleyin; ya da WhatsApp'ta konuma dokunup açılan sayfanın tam adresini kopyalayın.":p?"✓ Konum okundu ve haritada işaretlendi":"Bu yazıda konum bulunamadı.";el.style.color=p&&p!=="short"?"var(--ok)":"var(--warn)";return p&&p!=="short"?p:null}
 function routinAutoSubs(){var n=0;routinPending().forEach(function(c){if(c.subDay==null)return;S.subs.push({id:"s"+uid(),cid:c.id,day:+c.subDay,items:{},active:true,skip:[],fromRoutin:true});n++});return n}
 function routinPending(){return S.customers.filter(function(c){return c.routinSub&&!S.subs.some(function(x){return x.cid===c.id})})}
 function aSubs(){var RP=routinPending(),pre=RP.length?'<div class="box" style="border:1.5px solid var(--ok)"><h2>Routin\'den abone olarak gelenler</h2><p class="sub">Bu kişiler Routin\'de abone rengiyle işaretliydi. Günü belli olanları tek tıkla abone yapabilirsiniz; ürünleri sonra aşağıdaki tablodan girersiniz.</p><div class="row"><button class="btn" data-act="rt-subs-all">Günü belli olanların hepsini abone yap ('+RP.filter(function(c){return c.subDay!=null}).length+')</button></div><div class="tw"><table class="xl"><thead><tr><th></th><th>Ad soyad</th><th>Mahalle</th><th>Routin\'deki günü</th><th>Teslimat günleri</th><th>Not</th></tr></thead><tbody>'+RP.map(function(c){var z=zoneBy(c.zone);return '<tr><td><button class="btn small" data-act="sub-pick" data-id="'+c.id+'">Abonelik ekle</button></td><td><b style="white-space:nowrap">'+esc(c.name)+'</b></td><td>'+esc(c.zone)+'</td><td>'+(c.subDay!=null?'<b>'+GUN[c.subDay]+'</b>':'–')+'</td><td>'+(z?sortDays(z.days).map(function(d){return GUNK[d]}).join(", "):'')+'</td><td class="note">'+esc(c.note||"")+'</td></tr>'}).join("")+'</tbody></table></div></div>':'';return pre+aSubs0()}
@@ -4748,7 +4775,7 @@ function mountZoneG(el){var h=gHost("zone",el);if(h.fresh){h.dr=[];h.map.addList
  if(sig!==h.sig){h.sig=sig;gClear(h);Object.keys(S.zonePoly||{}).forEach(function(z){if(zoneBy(z))h.ov.push(new google.maps.Polygon({paths:S.zonePoly[z].map(function(q){return {lat:q[0],lng:q[1]}}),map:h.map,strokeColor:zColor(z),strokeWeight:2,fillColor:zColor(z),fillOpacity:.15,clickable:false}))});
   S.customers.forEach(function(c){if(c.noPos||c.lat==null)return;h.ov.push(gDot(h.map,+c.lat,+c.lng,zColor(c.zone),c.geoApprox?4:6,c.name+" · "+c.zone+(c.geoApprox?" (yaklaşık)":""),c.geoApprox?.6:.95))})}
  h.map.setOptions({draggableCursor:S.draft.drawing?"crosshair":null});drawZLayer()}
-function mountMaps(){mountPick();mountTrack();var zsel=document.getElementById("zsmap");if(zsel&&GM.ok)mountZS(zsel);var el=document.getElementById("zmap");if(GM.ok){if(el)mountZoneG(el);return}if(ZMAP){try{ZVIEW={c:ZMAP.getCenter(),z:ZMAP.getZoom()};ZMAP.remove()}catch(e){}ZMAP=null;ZDRAW=null}if(!el||!window.L)return;
+function mountMaps(){mountPick();mountTrack();mountNA();var zsel=document.getElementById("zsmap");if(zsel&&GM.ok)mountZS(zsel);var el=document.getElementById("zmap");if(GM.ok){if(el)mountZoneG(el);return}if(ZMAP){try{ZVIEW={c:ZMAP.getCenter(),z:ZMAP.getZoom()};ZMAP.remove()}catch(e){}ZMAP=null;ZDRAW=null}if(!el||!window.L)return;
  ZMAP=L.map(el,{preferCanvas:true}).setView(ZVIEW?ZVIEW.c:[40.77,30.40],ZVIEW?ZVIEW.z:11);tiles(ZMAP);
  Object.keys(S.zonePoly||{}).forEach(function(z){if(zoneBy(z))L.polygon(S.zonePoly[z],{color:zColor(z),weight:2,fillOpacity:.15}).addTo(ZMAP).bindTooltip(z,{sticky:true})});
  S.customers.forEach(function(c){if(c.noPos||c.lat==null)return;L.circleMarker([c.lat,c.lng],{radius:c.geoApprox?4:6,color:"#fff",weight:1,fillColor:zColor(c.zone),fillOpacity:c.geoApprox?.6:.95}).addTo(ZMAP).bindTooltip(esc(c.name)+" · "+esc(c.zone)+(c.geoApprox?" (yaklaşık)":""))});
@@ -4979,7 +5006,9 @@ document.addEventListener("click",function(e){
   case "archive":S.customers=S.customers.filter(function(c){return c.id!==id});render();toast("Müşteri arşive kaldırıldı.");break;
   case "save-pos":var op3=byId(id),cp3=op3&&custOf(op3);if(!op3)break;if(!navigator.geolocation){toast("Bu telefonda konum alınamıyor.");break}toast("Konum alınıyor…");navigator.geolocation.getCurrentPosition(function(pp){var la=pp.coords.latitude,lo=pp.coords.longitude;op3.lat=la;op3.lng=lo;if(cp3){setCustPos(cp3,{lat:la,lng:lo},true)}S.orders.forEach(function(o4){if(o4.cid===op3.cid&&o4.status==="bekliyor"){o4.lat=la;o4.lng=lo}});save();render();toast("Konum kaydedildi.")},function(){toast("Konum alınamadı. Telefonun konum izni açık olmalı.")},{enableHighAccuracy:true,timeout:15000});break;
   case "staff-rm":if(ROLE==="owner"&&confirm("Bu kişinin erişimi kaldırılsın mı?"))DB.doc("access/staff").set({emails:firebase.firestore.FieldValue.arrayRemove(id)},{merge:true}).then(function(){toast("Erişim kaldırıldı.")});break;
-  case "na-open":S.draft.naOpen=true;render();setTimeout(function(){var b0=document.getElementById("na-box");if(b0)b0.scrollIntoView({behavior:"smooth",block:"start"});var l0=document.getElementById("na-link");if(l0)l0.focus()},50);break;
+  case "na-gps":if(!navigator.geolocation){naMsg("Bu cihaz konum vermiyor.",true);break}naMsg("Konum alınıyor…");navigator.geolocation.getCurrentPosition(function(q){if(naEl("map"))naSet({lat:q.coords.latitude,lng:q.coords.longitude},"gps")},function(){naMsg("Konum alınamadı; konum iznini açın ya da haritaya dokunun.",true)},{enableHighAccuracy:true,timeout:15000});break;
+  case "na-clr":NA.tok++;clearTimeout(NA.t);["lat","lng","link"].forEach(function(k){naEl(k).value=""});naLinkInfo();naMark(null);naMsg("Konum silindi. Haritaya dokunarak yeniden işaretleyebilirsiniz.");break;
+  case "na-open":naReset();S.draft.naOpen=true;render();setTimeout(function(){var b0=document.getElementById("na-box");if(b0)b0.scrollIntoView({behavior:"smooth",block:"start"});var l0=document.getElementById("na-link");if(l0)l0.focus()},50);break;
   case "na-close":S.draft.naOpen=false;FSUB="cust-add";render();FSUB="";break;
   case "chg-seen":var cg=S.customers.filter(function(x){return x.id===id})[0];if(cg&&cg.changed){cg.changed.seen=true;softRender()}break;
   case "pin-open":openPin(id);break;
@@ -5163,7 +5192,7 @@ document.addEventListener("input",function(e){var t0=e.target;if(t0&&t0.id==="zs
   if(t.dataset.draft==="street"){S.draft.streetAuto=false;S.draft.revSug=""}if((t.dataset.draft==="street"||t.dataset.draft==="bina")&&document.getElementById("lpick")){schedAddrFind(GM.ok?1800:1300);if(t.dataset.draft==="street"&&GM.ok){clearTimeout(GM.acT);GM.acT=setTimeout(acRun,350)}}
   save();return}
  if(t.dataset.paste!==undefined){pasteRows[+t.dataset.paste][t.dataset.k]=t.value;return}
- if(t.id==="na-link"){naLinkInfo();return}
+ if(t.id==="na-link"){var np=naLinkInfo();if(np)naSet(np,"link");return}if(t.id==="na-lat"||t.id==="na-lng"){naBoxInput(t);return}
  if(t.id==="na-phone"){var fp=fmtPhone(t.value);if(t.value!==fp)t.value=fp;return}
  if(t.dataset.info&&t.tagName==="INPUT"&&t.type!=="checkbox"&&t.type!=="radio"){var ic5=acctCustomer();if(ic5){infoDraftOf(ic5)[t.dataset.info]=t.value;var dy=infoDirty(ic5),sb2=document.getElementById("info-save"),dc=document.getElementById("info-discard");if(sb2){sb2.disabled=!dy;sb2.textContent=dy?"Bilgilerimi kaydet":"Kaydedilecek değişiklik yok"}if(dc)dc.hidden=!dy;save()}return}
  if(t.dataset.ts&&t.type==="range"){var kk=t.dataset.ts,fk2=t.dataset.tsk,lv=document.getElementById("tsv-"+kk+"-"+fk2);if(lv)lv.textContent=(fk2==="bsize"?t.value+"px":(fk2==="cr"?t.value:"%"+t.value));
@@ -5186,7 +5215,7 @@ document.addEventListener("change",function(e){if(e.target&&e.target.id==="ord-d
  var t=e.target;if(t.id==="zs-rename"){var on=ZS().sel,nn=t.value.trim();if(nn&&nn!==on){if(zoneBy(nn)){toast("Bu adda bir bölge zaten var.");t.value=on;return}var zq0=S.draft.zs;zoneRename(on,nn);zq0.sel=nn;save();zsRefresh();toast("Bölge adı değişti: "+nn)}return}
  if(t.dataset&&t.dataset.act==="zs-mah"){ZS().showMah=t.checked;zsRefresh();return}
  if(t.dataset&&t.dataset.cshow){S.settings[t.dataset.cshow]=t.checked;save();var y41=window.scrollY;render();window.scrollTo(0,y41);toast(t.checked?"Kutu sitede gösteriliyor.":"Kutu sitede gizlendi.");return}
- if(t.id==="na-mah"){var zw=document.getElementById("na-zwrap");if(zw)zw.style.display=t.value==="__z"?"":"none";return}
+ if(t.id==="na-mah"||t.id==="na-zone"){var zw=document.getElementById("na-zwrap");if(zw)zw.style.display=naEl("mah").value==="__z"?"":"none";if(!naPos()){var ns=naStart();if(ns){if(GM.ok&&GH.na){GH.na.map.setCenter({lat:ns.lat,lng:ns.lng});GH.na.map.setZoom(ns.z)}else if(NA.lm)NA.lm.setView([ns.lat,ns.lng],ns.z)}}return}
  if(t.dataset.draft){S.draft[t.dataset.draft]=t.type==="checkbox"?t.checked:t.value;
   if(t.dataset.draft==="ilce"){S.draft.mah="";S.draft.mahq="";S.draft.zone=zoneOfIM(t.value,"")}
   if(t.dataset.draft==="mah"){S.draft.zone=t.value==="__yok"?"":mahZoneOf(t.value);var zm=zoneBy(S.draft.zone);if(window.L){if(zm&&!S.draft.lat)S.draft.view={lat:zm.lat,lng:zm.lng,z:15};setTimeout(function(){addrFindRun(true)},50)}else if(zm&&(!S.draft.lat||dist(S.draft,zm)>2.5)){S.draft.lat=zm.lat;S.draft.lng=zm.lng}}
@@ -5312,12 +5341,13 @@ document.addEventListener("submit",function(e){
  if(f.id==="staff-add"){staffAdd(document.getElementById("st-ph").value,document.getElementById("st-pw").value);return}
  if(f.id==="mah-add"){var mn=document.getElementById("mah-new").value.trim();if(!mn)return;S.mahNames=S.mahNames||{};S.mahNames[mahKey(mn)]=mn;if(S.draft.brush)setMahZone(mn,S.draft.brush);render();toast(mn+" eklendi"+(S.draft.brush?" ve "+S.draft.brush+" bölgesine bağlandı.":". Bir bölgeye bağlamak için üstünde bir bölge seçip dokunun."));return}
  if(f.id==="zone-add"){var n=document.getElementById("z-name").value.trim();if(!n)return;S.zones.push({name:n,days:[],lat:40.775,lng:30.40});render();toast(n+" eklendi. Teslimat günlerini işaretleyin.");return}
- if(f.id==="cust-add"){var g=function(i){return (document.getElementById(i).value||"").trim()},err=document.getElementById("na-err"),name=g("na-name"),p10=phDigits(g("na-phone")),pv=posFromText(g("na-link")),mah=g("na-mah"),zn="";
+ if(f.id==="cust-add"){var g=function(i){return (document.getElementById(i).value||"").trim()},err=document.getElementById("na-err"),name=g("na-name"),p10=phDigits(g("na-phone")),pv=naPos(),mah=g("na-mah"),zn="";
   if(!name){err.textContent="Ad soyad yazın.";return}if(p10.length!==10){err.textContent="Telefon numarası 10 haneli olmalı (başında 0 olmadan da yazabilirsiniz).";return}
   var dup=S.customers.filter(function(c){return phDigits(c.phone)===p10})[0];if(dup){err.textContent="Bu numara zaten kayıtlı: "+dup.name+". Kişiler listesinde arayıp bilgilerini oradan güncelleyin.";return}
+  if(!pv&&(g("na-lat")||g("na-lng"))){err.textContent="Enlem ve boylam geçerli değil. Düzeltin ya da \"Konumu sil\" deyin.";return}
   var nil="";if(mah==="__z"){mah="";zn=g("na-zone")}else if(mah){var mp=mah.split("|");nil=mp[0];mah=mp[1]||"";zn=zoneOfIM(nil,mah)}else{err.textContent="Mahalle seçin.";return}
-  var ok=pv&&pv!=="short",c={id:"c"+uid(),name:name,phone:"0"+fmtPhone(p10),zone:zn,ilce:nil,mahalle:mah,street:g("na-street"),bina:g("na-bina"),blok:g("na-blok"),daire:g("na-daire"),tarif:g("na-tarif"),note:g("na-note"),lat:ok?pv.lat:null,lng:ok?pv.lng:null,noPos:!ok,posManual:ok,geoLv:ok?"elle":"",member:false,lastDaysAgo:0,addedAt:Date.now()};
-  S.customers.push(c);var wantPin=document.getElementById("na-pin").checked;S.draft.naOpen=false;save();render();toast(name+" kaydedildi"+(ok?", konumu işaretlendi.":". Konumu henüz yok."));if(wantPin&&(GM.ok||window.L))setTimeout(function(){openPin(c.id)},80);return}
+  var ok=!!pv,c={id:"c"+uid(),name:name,phone:"0"+fmtPhone(p10),zone:zn,ilce:nil,mahalle:mah,street:g("na-street"),bina:g("na-bina"),blok:g("na-blok"),daire:g("na-daire"),tarif:g("na-tarif"),note:g("na-note"),lat:ok?pv.lat:null,lng:ok?pv.lng:null,noPos:!ok,posManual:ok,geoLv:ok?"elle":"",member:false,lastDaysAgo:0,addedAt:Date.now()};
+  S.customers.push(c);S.draft.naOpen=false;save();render();toast(name+" kaydedildi"+(ok?", konumu işaretlendi.":". Konumu henüz yok."));return}
  if(f.id==="sub-add"){var it2={};S.products.forEach(function(p){var q=+document.getElementById("sa-"+p.id).value||0;if(q)it2[p.id]=q});if(!Object.keys(it2).length){toast("En az bir ürün girin.");return}if(document.getElementById("sa-d").value===""){toast("Bu müşterinin mahallesine teslimat günü tanımlı değil.");return}S.subs.push({id:"s"+uid(),cid:document.getElementById("sa-c").value,day:+document.getElementById("sa-d").value,items:it2,active:true,skip:[]});render();toast("Abonelik eklendi.");return}
  if(f.id==="camp-add"){var tt=document.getElementById("ca-t").value.trim();if(!tt){toast("Kampanyaya bir ad verin.");return}S.campaigns.push({id:"k"+uid(),title:tt,type:document.getElementById("ca-type").value,value:+document.getElementById("ca-v").value||0,members:false,active:true,code:asciiUp(document.getElementById("ca-code").value)});render();toast("Kampanya eklendi ve açıldı.");return}
 });
