@@ -1,15 +1,24 @@
 /* Altın Kızlar Dağıtım: yalnızca personel panelinden kaydedilir.
    Amaç: sayfa ve Firebase dosyaları telefonda saklansın, uygulama hızlı açılsın.
    Sipariş verileri buraya girmez; her zaman doğrudan Firebase'den gelir. */
-var V = "dagitim-v3";
+var V = "dagitim-v4";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
+  // Eskiden bütün siteye kayıtlıydı; artık yalnızca /personel/ için çalışır.
+  if (new URL(self.registration.scope).pathname === "/") { e.waitUntil(self.registration.unregister()); return; }
   e.waitUntil(caches.keys().then(function (ks) {
     return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 function put(req, res) {
-  if (res && (res.ok || res.type === "opaque")) { var c = res.clone(); caches.open(V).then(function (ca) { ca.put(req, c); }); }
+  if (res && (res.ok || res.type === "opaque")) { var c = res.clone(); caches.open(V).then(function (ca) {
+    return ca.put(req, c).then(function () {
+      // app.js ve app.css her yayında yeni ?v= ile gelir; eski kopyalar birikmesin.
+      var u = new URL(typeof req === "string" ? req : req.url);
+      if (!u.searchParams.has("v")) return;
+      return ca.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return new URL(k.url).pathname === u.pathname && k.url !== u.href; }).map(function (k) { return ca.delete(k); })); });
+    });
+  }); }
   return res;
 }
 self.addEventListener("fetch", function (e) {
