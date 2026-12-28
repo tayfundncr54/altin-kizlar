@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="build" content="1798486956">
+<meta name="build" content="1798491433">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -2188,7 +2188,7 @@ function startSite(){if(PREVIEW){startPreview();return}var msg=document.getEleme
  form.addEventListener("submit",function(e){e.preventDefault();msg.textContent="Giriş yapılıyor…";var idv=document.getElementById("lg-mail").value.trim(),em=/@/.test(idv)?idv:(phDigits(idv)+CREW_DOMAIN);FA().signInWithEmailAndPassword(em,document.getElementById("lg-pass").value).catch(function(er){msg.textContent=/password|credential|user/.test(er.code||"")?"E-posta veya şifre hatalı.":"Giriş yapılamadı ("+(er.code||"hata")+")."})});
  document.getElementById("lg-forgot").addEventListener("click",function(){var m=document.getElementById("lg-mail").value.trim();if(!m){msg.textContent="Önce e-posta adresinizi yazın.";return}FA().sendPasswordResetEmail(m).then(function(){msg.textContent="Şifre yenileme bağlantısı e-postanıza gönderildi."},function(){msg.textContent="Gönderilemedi. E-posta adresini kontrol edin."})});
  var lo=document.getElementById("lg-out");if(lo)lo.addEventListener("click",function(){FA().signOut().then(function(){location.reload()})})}
-setInterval(function(){if(realClock()&&(view!=="musteri"||custScreen==="shop"))softRender()},30000);
+setInterval(function(){if(!realClock())return;if(view!=="musteri"||custScreen==="shop")softRender();else if(PUBLIC&&custScreen==="checkout"&&S.co&&S.co.step===2&&!WEBBUSY&&coDelivery()!==S.draft.dayShown)softRender()},30000);
 
 var app=document.getElementById("app");
 var view="musteri", adminTab="bugun", custScreen="shop", trackId=null, pasteRows=[], reportPeriod="hafta", notifyCooldown=0;
@@ -2778,14 +2778,14 @@ function addrStep(){
  return h;
 }
 function payStep(){
- var d=S.draft,kc=knownCust(),a=effAddr(),nd=coDelivery(),z=zoneBy(a.zone),zdays=z?sortDays(z.days):[];
+ var d=S.draft,kc=knownCust(),a=effAddr(),nd=coDayCheck(),z=zoneBy(a.zone),zdays=z?sortDays(z.days):[];
  var SM=!!(S.co&&S.co.subMode),pays='';
  if(S.settings.cod)pays+='<label><input type="radio" name="pay" value="kapida" data-draft="pay" data-rerender="form"'+(d.pay!=="havale"?' checked':'')+'> Kapıda nakit</label>';
  if(S.settings.havale)pays+='<label><input type="radio" name="pay" value="havale" data-draft="pay" data-rerender="form"'+(d.pay==="havale"||!S.settings.cod?' checked':'')+'> Havale / EFT</label>';
  pays+='<label style="opacity:.5"><input type="radio" name="pay" disabled> Kartla öde <span class="muted" style="font-weight:400">· yakında</span></label>';
  var h='<div class="card" style="gap:6px"><div class="row" style="justify-content:space-between"><b>Teslimat</b><button class="btn ghost small" data-act="co-back">Değiştir</button></div><div>'+(kc&&kc.masked&&!d.alt?esc(kc.name)+' · '+esc(pbAddr(kc)):esc(a.name)+' · '+esc(a.zone)+', '+esc(a.street)+' Bina '+esc(a.bina)+(a.blok?' '+esc(a.blok):'')+' D '+esc(a.daire))+'</div><div class="muted">'+(nd===null?'':dayLabel(nd)+', 11:00 – 18:00')+(a.note?' · Not: '+esc(a.note):'')+'</div></div>';
  if(S.co&&S.co.surplus)h+='<h2>Teslimat</h2><div class="card"><div class="wsel"><span class="wsel-l">Aynı gün fırsatı</span><b>Bugün, '+dayLabel(S.demo.abs)+'</b><span class="muted">Aracımız yolda; siparişiniz bugün kapınızda.</span></div></div>';
- else h+='<h2>'+(SM?'Hangi gün gelsin?':'Teslimat günü')+'</h2>'+(SM?subDayPick(a.zone,nd):deliveryCalendar(a.zone,nd))+(SM&&nd!=null?'':'');
+ else h+='<h2>'+(SM?'Hangi gün gelsin?':'Teslimat günü')+'</h2>'+dayNotice()+(SM?subDayPick(a.zone,nd):deliveryCalendar(a.zone,nd))+(SM&&nd!=null?'':'');
  h+='<h2>Ödeme</h2><form class="card" id="pay-form" novalidate>';
  if(cartCount()){
   h+='<div class="pay" role="radiogroup" aria-label="Ödeme yöntemi">'+pays+'</div>';
@@ -2829,6 +2829,13 @@ function deliveryCalendar(zone,sel){
 function nextDeliveries(zone,n,hz){var z=zoneBy(zone),out=[];if(!z||!z.days.length)return out;for(var k=0;k<(hz||28)&&out.length<n;k++){var a=S.demo.abs+k;if(z.days.indexOf(wd(a))>=0&&!isClosed(a)&&(k>0||S.demo.min<cutoffMin()))out.push(a)}return out}
 function coDelivery(noStock){if(S.co&&S.co.surplus)return S.demo.abs;var d=S.draft,a=effAddr(),list=nextDeliveries(a.zone,40,CAL_DAYS);if(!noStock&&cartCount()){var fl=list.filter(cartFits);if(fl.length)list=fl}if(!list.length)return null;
  if(d.delAbs!=null&&d.delAbs!==""&&list.indexOf(+d.delAbs)>=0)return +d.delAbs;return list[0]}
+/* Müşteriye gösterilen gün sessizce değişmez: saat geçer, stok biter ya da gün kapanırsa yeni gün nedeniyle birlikte yazılır */
+function dayReset(keep){var d=S.draft;d.dayShown=keep==null||keep===""?null:+keep;d.dayMoved=null;d.dayWhy=""}
+function dayWhy(old,zone){var t=S.demo.abs,z=zoneBy(zone);if(old<t)return dayLabel(old)+" teslimat günü geçti.";if(old===t&&S.demo.min>=cutoffMin())return "Bugün için son sipariş saati ("+S.settings.cutoff+") geçti.";if(isClosed(old))return dayLabel(old)+" günü teslimat yapılmıyor.";if(z&&z.days.indexOf(wd(old))<0)return "Seçtiğiniz adrese "+GUN[wd(old)]+" günü teslimat yapılmıyor.";return "Sepetinizdeki ürünler "+dayLabel(old)+" için yeterli stokta yok."}
+function coDayCheck(){var d=S.draft,nd=coDelivery(),old=d.dayShown;if(WEBBUSY||nd===null||!cartCount()||(S.co&&S.co.surplus))return nd;
+ if(old!=null&&old!==nd){var zn=effAddr().zone;if(SMODE()){var same=nextDeliveries(zn,40,CAL_DAYS).filter(function(a){return wd(a)===wd(old)})[0];if(same!=null)nd=same}d.dayWhy=dayWhy(old,zn);d.dayMoved=old;d.delAbs=nd}
+ d.dayShown=nd;return nd}
+function dayNotice(){var d=S.draft;return d.dayMoved==null||d.dayShown==null?"":'<div class="err" id="day-moved" role="alert">'+esc(d.dayWhy)+' '+(SMODE()?'İlk teslimat':'Teslimat')+' gününüz <b>'+dayLabel(d.dayShown)+'</b> oldu. Uygunsa onaylayın, değilse başka bir gün seçin.</div>'}
 function relDay(a){var k=a-S.demo.abs;return k===0?"Bugün":k===1?"Yarın":(k<7?"Bu hafta":"Gelecek hafta")}
 function validateAddr(){var e0=validateAddr0();if(S.co&&S.co.surplus){var a0=effAddr();if(a0.zone&&!todayZones().some(function(z){return z.name===a0.zone}))e0.push("Bu fırsat sadece bugün dağıtım yaptığımız mahallelerde geçerli.");var sp=surplusToday();S.products.forEach(function(p){if((S.cart[p.id]||0)>(sp[p.id]||0))e0.push(p.name+" "+p.size+": aracımızda "+(sp[p.id]||0)+" adet kaldı.")})}return e0}
 function validateAddr0(){
@@ -4496,13 +4503,15 @@ function pbGet(p10){if(PB[p10]!==undefined)return PB[p10];PB[p10]=undefined;if(!
  FS().doc("phonebook/"+p10).get().then(function(d){var b=d.exists?d.data():null;PB[p10]=b?{id:b.cid,name:b.m,zone:b.z,mahalle:b.mh,st:b.st||"",street:"",bina:"",daire:"",lat:null,lng:null,masked:true,member:!!b.mem,phone:"0"+fmtPhone(p10)}:null;rerenderForm()},function(){PB[p10]=null;rerenderForm()});return null}
 function zoneFromPoint(la,lo){var Z=S.zonePoly||{},hit="";Object.keys(Z).forEach(function(z){if(!hit&&zoneBy(z)&&pip([la,lo],Z[z]))hit=z});return hit}
 function autoZone(){var d=S.draft;if(!d.lat)return;var zp0=zoneFromPoint(+d.lat,+d.lng);if(zp0){d.zone=zp0;return}if(d.mah&&d.mah!=="__yok"&&zoneOfIM(d.ilce,d.mah))return;if(imConfigured())return;var z=zoneFromPoint(+d.lat,+d.lng);if(z)d.zone=z}
-function placeWebOrder(){var d=S.draft,err=validateAddr(),box=document.getElementById("form-err");if(!cartCount()&&!(Object.keys(S.wait).length&&!(S.co&&S.co.subMode)))err.push("Sepetiniz boş.");if(err.length){box.textContent=err.join(" ");return}
- var kc=knownCust(),a=effAddr(),nd=coDelivery(),cc=cartCalc();if(nd!=null&&!cartFits(nd)){box.textContent="Seçtiğiniz gün için bazı ürünlerde yeterli stok kalmadı. Başka bir gün seçin veya miktarı azaltın.";return}
+var WEBBUSY=false;
+function placeWebOrder(){if(WEBBUSY)return;realClock();var d=S.draft,err=validateAddr(),box=document.getElementById("form-err");if(!cartCount()&&!(Object.keys(S.wait).length&&!(S.co&&S.co.subMode)))err.push("Sepetiniz boş.");if(err.length){box.textContent=err.join(" ");return}
+ var shown=d.dayShown,kc=knownCust(),a=effAddr(),nd=coDayCheck(),cc=cartCalc();if(cartCount()&&nd!==shown){rerenderForm();var dm=document.getElementById("day-moved");if(dm)dm.scrollIntoView({block:"center"});return}
+ if(nd!=null&&!cartFits(nd)){box.textContent="Seçtiğiniz gün için bazı ürünlerde yeterli stok kalmadı. Başka bir gün seçin veya miktarı azaltın.";return}
  var w={uid:AUTHUID,status:"yeni",at:Date.now(),phone:"0"+fmtPhone(phDigits(d.phone)),cid:kc?kc.id:"",name:kc&&!d.alt?kc.name:(d.name||(kc?kc.name:"")),items:Object.assign({},S.cart),pay:(d.pay==="havale"||!S.settings.cod)?"havale":"kapida",abs:nd,discount:cc.disc||0,total:cc.total,note:d.note||"",code:d.coupon||"",member:!!d.member};
  if(!kc||d.alt){w.addr={zone:a.zone||"",ilce:d.ilce||"",mahalle:d.mah&&d.mah!=="__yok"?d.mah:"",street:a.street||"",bina:a.bina||"",blok:a.blok||"",daire:a.daire||"",tarif:a.tarif||"",lat:+a.lat||null,lng:+a.lng||null,pinSrc:d.pinSrc||""};w.saveAddr=!kc||!!d.saveAlt;if(!kc)w.name=String(d.name||"").trim()}
  box.textContent="";var btn=document.querySelector('#pay-form button[type=submit]');if(btn){btn.disabled=true;btn.textContent="Gönderiliyor…"}
  var ed=S.co&&S.co.editWeb;if(ed)w.replaces=ed;var SM=!!(S.co&&S.co.subMode);if(SM&&hasActiveSub()){if(btn){btn.disabled=false;btn.textContent="Haftalık abone ol"}box.textContent="Zaten bir aboneliğiniz var. Hesabım → Aboneliğim bölümünden ürün ve gününüzü güncelleyebilirsiniz.";return}if(!SM&&Object.keys(S.wait).length){w.wait=Object.keys(S.wait);if(!cartCount()){w.kind="yedek";ed="";delete w.replaces}}if(SM){if(nd==null){if(btn){btn.disabled=false;btn.textContent="Haftalık abone ol"}box.textContent="Teslimat günü seçilemedi.";return}ed="";delete w.replaces;w.kind="abone";w.day=wd(nd);w.skip=[];w.active=true;w.chAt=Date.now();w.discount=0;w.total=cc.sub;w.code=""}
- webSubmit(w,(SM||w.kind==="yedek")?{}:webNeed(w.items),ed).then(function(ref){S.cart=SM?(S.savedCart||{}):{};if(SM)S.savedCart=null;if(!SM)S.wait={};S.acct=Object.assign({},S.acct,{phone:phDigits(d.phone)});S.draft={phone:d.phone};S.co={step:1};custScreen="shop";S.draft.justWeb=ref.id;S.draft.justSub=SM;save();render();window.scrollTo(0,0);toast(SM?"Aboneliğiniz başladı. Teşekkür ederiz!":w.kind==="yedek"?"Yedek listeye yazıldınız. Stok açılınca size haber vereceğiz.":"Siparişiniz alındı. Teşekkür ederiz!")},function(e){if(btn){btn.disabled=false;btn.textContent="Siparişi onayla"}box.textContent=e==="stok"?"Üzgünüz, siz sipariş verirken bazı ürünlerin stoğu tükendi. Sepetinizi güncelleyip tekrar deneyin.":"Sipariş gönderilemedi ("+(e&&e.code||"bağlantı")+"). İnternetinizi kontrol edip tekrar deneyin."})}
+ WEBBUSY=true;webSubmit(w,(SM||w.kind==="yedek")?{}:webNeed(w.items),ed).then(function(ref){WEBBUSY=false;S.cart=SM?(S.savedCart||{}):{};if(SM)S.savedCart=null;if(!SM)S.wait={};S.acct=Object.assign({},S.acct,{phone:phDigits(d.phone)});S.draft={phone:d.phone};S.co={step:1};custScreen="shop";S.draft.justWeb=ref.id;S.draft.justSub=SM;save();render();window.scrollTo(0,0);toast(SM?"Aboneliğiniz başladı. Teşekkür ederiz!":w.kind==="yedek"?"Yedek listeye yazıldınız. Stok açılınca size haber vereceğiz.":"Siparişiniz alındı. Teşekkür ederiz!")},function(e){WEBBUSY=false;btn=document.querySelector('#pay-form button[type=submit]')||btn;box=document.getElementById("form-err")||box;if(btn){btn.disabled=false;btn.textContent="Siparişi onayla"}box.textContent=e==="stok"?"Üzgünüz, siz sipariş verirken bazı ürünlerin stoğu tükendi. Sepetinizi güncelleyip tekrar deneyin.":"Sipariş gönderilemedi ("+(e&&e.code||"bağlantı")+"). İnternetinizi kontrol edip tekrar deneyin."})}
 function hasActiveSub(){return mySubs().length>0}
 function webSubmit(w,need,ed){var db=FS(),ref=db.collection("weborders").doc(),hasN=Object.keys(need).length>0;
  if(hasN){w.res=need;w.auto=true}
@@ -4526,8 +4535,12 @@ function webCancel(id){var w=MYWEB.filter(function(x){return x.id===id})[0];if(!
  if(w.status==="yeni"&&w.res){var rr=db.doc("stockres/"+w.abs);db.runTransaction(function(tx){return Promise.all([tx.get(ref),tx.get(rr)]).then(function(r){if(!r[0].exists||r[0].data().status!=="yeni")throw "taken";var d=r[1].exists?Object.assign({},r[1].data()):{};Object.keys(w.res).forEach(function(k){d[k]=Math.max(0,(d[k]||0)-w.res[k])});tx.set(rr,d);tx.update(ref,{status:"iptal"})})}).then(function(){toast("Siparişiniz iptal edildi.")},function(e){toast(e==="taken"?"Siparişiniz işleme alındı; birkaç saniye sonra tekrar deneyin.":"İptal edilemedi; WhatsApp'tan bize yazın.")});return}
  ref.update({status:w.status==="yeni"?"iptal":"iptal-istek"}).then(function(){toast("İptal isteğiniz alındı.")},function(){toast("İptal edilemedi; WhatsApp'tan bize yazın.")})}
 function webEdit(id){var w=MYWEB.filter(function(x){return x.id===id})[0];if(!w||!webCanCancel(w)){toast("Son değişiklik saati geçti; bize WhatsApp'tan yazın.");return}
- S.cart=Object.assign({},w.items);S.co={step:1,editWeb:id};if(!S.draft)S.draft={};delete S.draft.justWeb;S.draft.phone=fmtPhone(phDigits(w.phone));custScreen="shop";save();render();setTimeout(function(){var e=document.getElementById("urunler");if(e)e.scrollIntoView({block:"start"});else window.scrollTo(0,0)},60);toast("Ürünleriniz sepette. İstediğinizi ekleyin veya çıkarın, sonra siparişi onaylayın.")}
-function webEditCancel(){S.cart={};S.co={step:1};save();render()}
+ S.cart=Object.assign({},w.items);S.co={step:1,editWeb:id};webEditDraft(w);custScreen="shop";save();render();setTimeout(function(){var e=document.getElementById("urunler");if(e)e.scrollIntoView({block:"start"});else window.scrollTo(0,0)},60);toast("Ürünleriniz sepette. İstediğinizi ekleyin veya çıkarın, sonra siparişi onaylayın.")}
+/* Güncellenen sipariş gününü, ödemesini, notunu, indirim kodunu ve kendi adresini korur */
+function webEditDraft(w){var A=w.addr,p10=phDigits(w.phone),d=S.draft={phone:fmtPhone(p10),note:w.note||"",pay:w.pay==="havale"&&S.settings.havale?"havale":"kapida",delAbs:w.abs,coupon:w.discount>0?(w.code||""):""};
+ /* Panele işlenmiş ve kayıtlara yazılmış adreste telefon defteri geçerlidir; diğer adresler siparişten taşınır */
+ if(A){["zone","ilce","street","bina","blok","daire","tarif","lat","lng","pinSrc"].forEach(function(k){d[k]=A[k]==null?"":A[k]});d.mah=A.mahalle||"";d.name=w.name||"";d.alt=!w.saveAddr||w.status==="yeni";d.saveAlt=d.alt&&!!w.saveAddr}}
+function webEditCancel(){S.draft={phone:S.draft.phone};S.cart={};S.co={step:1};save();render()}
 function webSubCancel(){S.cart=S.savedCart||{};S.savedCart=null;S.co={step:1};save();render()}
 function webSubBar(){if(!SMODE())return "";var n=cartCount();return '<div class="wrap s-col" style="padding-block:14px 0"><div class="okbox"><b>Haftalık abonelik · 3 kolay adım</b><ol class="substeps"><li class="on"><b>1.</b> Her hafta gelmesini istediğiniz ürünleri seçin</li><li><b>2.</b> Bilgilerinizi teyit edin</li><li><b>3.</b> Günü seçin</li></ol><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn small" data-act="checkout">Devam →</button><button class="btn ghost small" data-act="w-sub-cancel">Vazgeç</button></div></div></div>'}
 function webEditBar(){var id=S.co&&S.co.editWeb;if(!id)return webSubBar();return '<div class="wrap s-col" style="padding-block:14px 0"><div class="okbox"><b>Siparişinizi güncelliyorsunuz</b><span>Ürünleri değiştirip sepetten siparişi onaylayın. Onayladığınızda önceki siparişiniz iptal edilir.</span><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn small" data-act="cart-open">Sepete git</button><button class="btn ghost small" data-act="w-edit-cancel">Vazgeç</button></div></div></div>'}
@@ -4971,7 +4984,7 @@ document.addEventListener("click",function(e){
   case "inc":if(!cartCount()&&!S.cartTracked){track("cart");S.cartTracked=true}var pv0=S.cart[id]||0,pp0=S.products.filter(function(x){return x.id===id})[0];if(pp0&&!SMODE()&&pv0>=avail(S,pp0)){toast("Stokta bu kadar var.");break}S.cart[id]=pv0+1;var cdx=SMODE()?null:ctxDay();if(cdx!=null&&!cartFits(cdx)){if(pv0)S.cart[id]=pv0;else delete S.cart[id];toast("Stokta bu kadar var.");break}updateCart();if(!pv0&&pp0){toast(pp0.name+" ("+pp0.size+") sepete eklendi"+(cartCount()===1?". Sağ üstteki sepetten bakabilirsiniz.":""));var cb=document.querySelector(".cartbtn");if(cb){cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump")}}break;
   case "dec":if(S.cart[id]){S.cart[id]--;if(!S.cart[id])delete S.cart[id]}updateCart();break;
   case "wait":if(S.wait[id])delete S.wait[id];else S.wait[id]=1;updateCart();break;
-  case "checkout":if(S.draft.adrEd)adrClear();if(SMODE()&&!cartCount()){toast("Önce her hafta gelmesini istediğiniz ürünü seçin.");break}track("step2");custScreen="checkout";S.co={step:1,editWeb:S.co&&S.co.editWeb||"",subMode:!!(S.co&&S.co.subMode)};S.draft.delAbs="";S.draft.calM=0;S.draft.justOrdered="";if(!S.draft.phone&&S.acct.phone)S.draft.phone=S.acct.phone;var kc0=knownCust();S.draft._kc=kc0?kc0.id:"";if(kc0&&S.draft.note==null)S.draft.note=kc0.note||"";render();window.scrollTo(0,0);break;
+  case "checkout":if(S.draft.adrEd)adrClear();if(SMODE()&&!cartCount()){toast("Önce her hafta gelmesini istediğiniz ürünü seçin.");break}track("step2");custScreen="checkout";S.co={step:1,editWeb:S.co&&S.co.editWeb||"",subMode:!!(S.co&&S.co.subMode)};if(!S.co.editWeb)S.draft.delAbs="";dayReset(S.draft.delAbs);S.draft.calM=0;S.draft.justOrdered="";if(!S.draft.phone&&S.acct.phone)S.draft.phone=S.acct.phone;var kc0=knownCust();S.draft._kc=kc0?kc0.id:"";if(kc0&&S.draft.note==null)S.draft.note=kc0.note||"";render();window.scrollTo(0,0);break;
   case "co-back":if(S.co&&S.co.step===2){S.co.step=1}else{if(S.co&&S.co.surplus){S.cart=S.savedCart||{};S.savedCart=null;S.co={step:1}}custScreen="shop"}render();window.scrollTo(0,0);break;
   case "co-alt":var kc1=knownCust();if(!S.draft.alt&&kc1){Object.assign(S.draft,{zone:kc1.zone,street:kc1.street,bina:kc1.bina,blok:kc1.blok||"",daire:kc1.daire,tarif:kc1.tarif||"",lat:kc1.lat,lng:kc1.lng,saveAlt:false});S.draft.alt=true}else S.draft.alt=false;rerenderForm();break;
   case "mah-pick":var dq=S.draft;dq.mah=id;dq.mahq="";dq.zone=(dq.lat&&zoneFromPoint(+dq.lat,+dq.lng))||zoneOfIM(dq.ilce,id);var zq=zoneBy(dq.zone);if(zq&&!dq.lat)dq.view={lat:zq.lat,lng:zq.lng,z:15};save();rerenderForm();if(!dq.lat||!(dq.pinSrc==="elle"||dq.pinSrc==="gps"))setTimeout(function(){addrFindRun(true)},50);break;
@@ -4988,7 +5001,7 @@ document.addEventListener("click",function(e){
   case "ord-note-clear":{var onc=S.orders.filter(function(x){return x.id===id})[0];if(onc){onc.note="";onc.noteNew=false;render();toast("Sipariş notu silindi.")}break}
   case "note-save":case "note-clear":var no=byId(id);if(no&&no.status==="bekliyor"){var nt=act==="note-clear"?"":String(S.draft.noteText!=null?S.draft.noteText:no.note||"").trim();no.note=nt;no.noteAt=S.demo.min;no.noteNew=!!nt;S.draft.noteOpen="";S.draft.noteText=null;rerenderForm();toast(nt?"Notunuz dağıtıcıya iletildi.":"Not silindi.")}break;
   case "note-seen":var ns2=byId(id);if(ns2)ns2.noteNew=false;render();break;
-  case "cal-pick":S.draft.delAbs=+el.dataset.v;rerenderForm();break;
+  case "cal-pick":S.draft.delAbs=+el.dataset.v;dayReset(el.dataset.v);rerenderForm();break;
   case "cal-nav":S.draft.calM=Math.max(0,(S.draft.calM||0)+(+el.dataset.v));rerenderForm();break;
   case "ord-edit":var oe=byId(id);if(oe){S.draft.editOrd=id;S.draft.editItems=Object.assign({},oe.items)}rerenderForm();break;
   case "ord-edit-cancel":S.draft.editOrd="";S.draft.editItems=null;rerenderForm();break;
@@ -5042,7 +5055,7 @@ document.addEventListener("click",function(e){
   case "sub-save":var sv=S.subs.filter(function(x){return x.id===id})[0],dd=S.subDraft[id];if(sv&&dd){sv.day=dd.day;sv.items=Object.assign({},dd.items);sv.skip=dd.skip.slice();sv.active=dd.active;delete S.subDraft[id];syncSubOrder(sv);genSubs(S.demo.abs);render();toast("Aboneliğiniz kaydedildi.")}break;
   case "sub-discard":delete S.subDraft[id];render();toast("Değişiklikler geri alındı.");break;
   case "info-discard":var ic2=acctCustomer();if(ic2)delete S.infoDraft[ic2.id];render();break;
-  case "start-sub":if(hasActiveSub()){S.acct.tab="abo";custScreen="account";toast("Zaten bir aboneliğiniz var. Buradan güncelleyebilir veya iptal edebilirsiniz.");render();window.scrollTo(0,0);break}if(!(S.co&&S.co.subMode))S.savedCart=Object.assign({},S.cart);S.cart={};S.co={step:1,subMode:true};S.draft.justWeb="";S.draft.justSub=false;custScreen="shop";save();render();setTimeout(function(){var e=document.getElementById("urunler");if(e)e.scrollIntoView({block:"start"})},60);toast("Her hafta gelmesini istediğiniz ürünleri seçin.");break;
+  case "start-sub":if(S.co&&S.co.editWeb)webEditCancel();if(hasActiveSub()){S.acct.tab="abo";custScreen="account";toast("Zaten bir aboneliğiniz var. Buradan güncelleyebilir veya iptal edebilirsiniz.");render();window.scrollTo(0,0);break}if(!(S.co&&S.co.subMode))S.savedCart=Object.assign({},S.cart);S.cart={};S.co={step:1,subMode:true};S.draft.justWeb="";S.draft.justSub=false;custScreen="shop";save();render();setTimeout(function(){var e=document.getElementById("urunler");if(e)e.scrollIntoView({block:"start"})},60);toast("Her hafta gelmesini istediğiniz ürünleri seçin.");break;
   case "geo-undo":var un=0;S.customers.forEach(function(c){if(c.posPrev){setCustPos(c,c.posPrev);delete c.posPrev;c.geoSrc="";un++}});save();render();toast(un+" kişinin konumu eski haline döndü.");break;
   case "w-sub-cancel":webSubCancel();break;
   case "ws-skip":webSubSkip(id,+el.dataset.abs);break;
@@ -5438,7 +5451,7 @@ function storeImg(du,cb){
 document.addEventListener("submit",function(e){
  var f=e.target;e.preventDefault();FSUB=f.id||"";setTimeout(function(){FSUB=""},0);
  if(f.id==="adr-form"){webAddrSave();return}
- if(f.id==="addr-form"){var er=validateAddr(),bx=document.getElementById("form-err");if(er.length){bx.textContent=er.join(" ");return}track("step3");S.co.step=2;render();window.scrollTo(0,0);return}
+ if(f.id==="addr-form"){var er=validateAddr(),bx=document.getElementById("form-err");if(er.length){bx.textContent=er.join(" ");return}track("step3");S.co.step=2;dayReset(S.co.editWeb?S.draft.delAbs:null);render();window.scrollTo(0,0);return}
  if(f.id==="pay-form"){if(document.activeElement&&document.activeElement.id==="coupon-in"){S.draft.coupon=document.activeElement.value.trim();rerenderForm();return}placeOrder();return}
  if(f.id==="login-form"){var lp0=phDigits(S.draft.lphone||(document.getElementById("f-lphone")||{}).value||""),lb=document.getElementById("form-err"),pw=(document.getElementById("f-lpass")||{}).value||"",pw2=(document.getElementById("f-lpass2")||{}).value,up=S.acct&&S.acct.lmode==="up",E=function(t){if(lb)lb.textContent=t};
   if(!phValid(lp0)){E("Telefon numaranızı başında 0 olmadan, 10 haneli yazın.");return}
