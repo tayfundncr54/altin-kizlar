@@ -3,8 +3,8 @@
 <script>
 (function(){
   var p=location.pathname.replace(/^\/+|\/+$/g,"").toLowerCase();
-  var ok={yonetici:1,personel:1,tasarim:1};
-  location.replace(ok[p]?"/#"+p:"/");
+  var ok={yonetici:"/yonetici/",personel:"/personel/",tasarim:"/#tasarim"};
+  location.replace(ok[p]||"/");
 })();
 </script></head>
 <body><p>Yönlendiriliyor… <a href="/">Ana sayfa</a></p></body></html>
