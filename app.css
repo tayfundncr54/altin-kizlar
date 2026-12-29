@@ -1563,3 +1563,9 @@ body.dz-design .site [data-ed] *{cursor:default}
 .cv-list li.on{border-color:#2b7de9;box-shadow:0 0 0 1px #2b7de9}.cv-list li.off .cv-nm{opacity:.45;text-decoration:line-through}
 .cv-list .cv-nm{flex:1;text-align:left;border:0;background:none;font:inherit;cursor:pointer;padding:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cv-ops{display:flex;gap:2px}.cv-ops button{border:0;background:none;cursor:pointer;padding:4px 5px;border-radius:6px;font-size:13px}.cv-ops button:hover{background:rgba(0,0,0,.07)}
+
+/* Yasal metin bağlantıları */
+.f2-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot2 .f2-legal a{color:inherit!important;text-decoration:underline;text-underline-offset:3px;padding-block:4px}
+.legalnote{margin:0;font-size:calc(14px*var(--s-fz,1))}
+.legalnote a{color:var(--s-accent)}

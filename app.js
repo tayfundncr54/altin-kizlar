@@ -141,7 +141,7 @@ var TEXT_DEF={
  c_nav1:"Ürünler",c_nav2:"Teslimat günleri",c_nav3:"Sık sorulanlar",c_nav4:"İletişim",c_cart:"Sepetim",
  c_prodsub:"Hepsi çiftliğimizden · fiyatlara teslimat dahil",c_addcart:"Sepete ekle",c_soldout:"Tükendi",c_waitbtn:"Yedek listeye yaz",
  c_faq:"Sık sorulan sorular",c_help:"Yardım",
- c_foot:"Sabah sağılan Jersey sütü ve çiftlik ürünleri, aynı gün kapınızda.",c_foot_h1:"Ürünlerimiz",c_foot_h2:"Yardım",c_foot_h3:"İletişim",c_pay1:"Kapıda nakit",c_pay2:"Havale / EFT",c_legal:"Kişisel verilerin korunması · Mesafeli satış sözleşmesi · İptal ve iade koşulları",
+ c_foot:"Sabah sağılan Jersey sütü ve çiftlik ürünleri, aynı gün kapınızda.",c_foot_h1:"Ürünlerimiz",c_foot_h2:"Yardım",c_foot_h3:"İletişim",c_pay1:"Kapıda nakit",c_pay2:"Havale / EFT",
  c_finish:"Siparişi tamamla",c_thanks:"Siparişiniz alındı, teşekkür ederiz!",
  p_title:"Teslimat",p_start:"Çiftlikten çıktım, başla",p_notify_head:"Araç dururken haber ver",p_route:"Yol tarifi al",p_done:"Teslim edildi",p_later:"Evde yok, sonraya bırak",p_daydone:"Gün tamam!",
  m_notify:"Merhaba {ad}, Altın Kızlar Jersey Süt Çiftliği'nden yazıyoruz. Siparişiniz yaklaşık {dakika} dakika içinde kapınızda olacak. Afiyet olsun!",
@@ -153,7 +153,7 @@ var TEXT_GROUPS=[
  ["Logo yanı, duyuru şeridi ve menü",[["c_brand1","Site adı (logo yanı, 1. satır)"],["c_brand2","Site adı (logo yanı, 2. satır)"],["c_ann1","Duyuru şeridi 1. yazı"],["c_ann2","Duyuru şeridi 2. yazı","{saat} = son sipariş saati"],["c_nav1","Menü: Ürünler"],["c_nav2","Menü: Teslimat günleri"],["c_nav3","Menü: Sık sorulanlar"],["c_nav4","Menü: İletişim"],["c_cart","Sepet düğmesi"]]],
  ["Müşteri sitesi · üst kısım",[["c_eyebrow","Küçük üst satır"],["c_title1","Başlık 1. satır"],["c_title2","Başlık 2. satır"],["c_sub","Tanıtım cümlesi",1],["c_perk1","1. rozet"],["c_perk2","2. rozet","{saat} = son sipariş saati"],["c_cta","Büyük sipariş düğmesi"],["c_account","Hesabım düğmesi"]]],
  ["Müşteri sitesi · güven şeridi ve tanıtım",[["c_t1","1. güven başlığı"],["c_t1s","1. güven açıklaması"],["c_t2","2. güven başlığı"],["c_t2s","2. güven açıklaması"],["c_t3","3. güven başlığı"],["c_t3s","3. güven açıklaması"],["c_t4","4. güven başlığı"],["c_t4s","4. güven açıklaması"],["c_how","Nasıl çalışır başlığı"],["c_how1","1. adım"],["c_how1s","1. adım açıklaması"],["c_how2","2. adım"],["c_how2s","2. adım açıklaması"],["c_how3","3. adım"],["c_how3s","3. adım açıklaması","{saat} = son sipariş saati"],["c_subhead","Abonelik başlığı"],["c_subtext","Abonelik açıklaması",1],["c_subcta","Abonelik düğmesi"]]],
- ["Müşteri sitesi · ürünler ve alt kısım",[["c_prodsub","Ürünler başlığı altındaki yazı"],["c_addcart","Sepete ekle düğmesi"],["c_soldout","Tükendi yazısı"],["c_waitbtn","Yedek listeye yaz düğmesi"],["c_faq","Sık sorulanlar başlığı"],["c_help","Yardım düğmesi"],["c_foot","Alt bilgi tanıtım cümlesi",1],["c_foot_h1","Alt bilgi 1. sütun başlığı"],["c_foot_h2","Alt bilgi 2. sütun başlığı"],["c_foot_h3","Alt bilgi 3. sütun başlığı"],["c_pay1","Ödeme yöntemi 1"],["c_pay2","Ödeme yöntemi 2"],["c_legal","En alttaki yasal yazılar",1]]],
+ ["Müşteri sitesi · ürünler ve alt kısım",[["c_prodsub","Ürünler başlığı altındaki yazı"],["c_addcart","Sepete ekle düğmesi"],["c_soldout","Tükendi yazısı"],["c_waitbtn","Yedek listeye yaz düğmesi"],["c_faq","Sık sorulanlar başlığı"],["c_help","Yardım düğmesi"],["c_foot","Alt bilgi tanıtım cümlesi",1],["c_foot_h1","Alt bilgi 1. sütun başlığı"],["c_foot_h2","Alt bilgi 2. sütun başlığı"],["c_foot_h3","Alt bilgi 3. sütun başlığı"],["c_pay1","Ödeme yöntemi 1"],["c_pay2","Ödeme yöntemi 2"]]],
  ["Müşteri sitesi · diğer",[["c_products","Ürünler başlığı"],["c_reviews","Yorumlar başlığı"],["c_days","Teslimat günleri başlığı"],["c_days_note","Teslimat günleri açıklaması",1],["c_finish","Son adımdaki düğme"],["c_thanks","Sipariş alındı mesajı"]]],
  ["Personel ekranı",[["p_title","Ekran başlığı"],["p_start","Yola çıkış düğmesi"],["p_notify_head","Haber verme kutusu başlığı"],["p_route","Yol tarifi düğmesi"],["p_done","Teslim düğmesi"],["p_later","Sonraya bırakma düğmesi"],["p_daydone","Gün sonu başlığı"]]],
  ["WhatsApp mesajları",[["m_notify","Müşteriye \"yaklaşıyoruz\" mesajı",1,"{ad} = müşterinin adı, {dakika} = tahmini süre"],["m_winback","Geri kazanma mesajı",1,"{ad} = müşterinin adı, {kampanya} = açık kampanya"],["m_wait","Yedek müşteriye stok mesajı",1,"{ad} = müşterinin adı, {urun} = ürün"]]]
@@ -947,6 +947,10 @@ function topBar(){var cart='<button class="tb-cart" id="tb-cart" data-act="cart-
   '<div class="topbar" data-ed="serit"><div class="wrap s-wide tb-in tb-v3"><button class="tb-brand" data-act="back-shop" data-ed="logo" aria-label="Ana sayfa">'+brand+'</button>'+nav+'<div class="tb-r">'+acc+cart+'</div></div></div>'}
 var SEC_ALL=[["trust","Güven şeridi (4 madde)"],["products","Ürünler"],["how","Nasıl çalışır"],["sub","Abonelik bandı"],["info","Yorumlar ve teslimat günleri"],["faq","Sık sorulan sorular"]];
 function secOrder(t){var o=(t.secOrder||[]).filter(function(k){return SEC_ALL.some(function(q){return q[0]===k})});SEC_ALL.forEach(function(q){if(o.indexOf(q[0])<0)o.push(q[0])});return o}
+/* Yasal metinler ayrı sayfalardır (kvkk/, on-bilgilendirme/ ...); sepet kaybolmasın diye yeni sekmede açılır */
+var LEGAL=[["kvkk","Kişisel verilerin korunması"],["on-bilgilendirme","Ön bilgilendirme formu"],["mesafeli-satis-sozlesmesi","Mesafeli satış sözleşmesi"],["iptal-ve-iade","İptal ve iade koşulları"]];
+function legalA(k,t){return '<a href="/'+k+'/" target="_blank" rel="noopener">'+t+'</a>'}
+function kvkkNote(){return '<p class="muted legalnote">Bilgilerinizi nasıl kullandığımızı '+legalA("kvkk","kişisel verilerin korunması")+' sayfasında okuyabilirsiniz.</p>'}
 function renderSite(){
  var t=S.theme.pub;
  if(custScreen==="account")return siteShell(t,topBar()+(PUBLIC?renderPubAccount():renderAccount()));
@@ -968,7 +972,7 @@ function renderSite(){
   '<div><h4>'+T("c_foot_h1")+'</h4><ul>'+siteProds().map(function(p){return '<li><button data-act="goto" data-id="urunler">'+esc(p.name)+' · '+esc(p.size)+'</button></li>'}).join("")+'</ul></div>'+
   '<div><h4>'+T("c_foot_h2")+'</h4><ul><li><button data-act="goto" data-id="teslimat">'+T("c_nav2")+'</button></li>'+(sec.faq===false?'':'<li><button data-act="goto" data-id="sss">'+T("c_nav3")+'</button></li>')+'<li><button data-act="account">Hesabım ve siparişlerim</button></li></ul></div>'+
   '<div><h4>'+T("c_foot_h3")+'</h4><ul>'+(c.phone?'<li>Telefon: <b>'+esc(c.phone)+'</b></li>':'')+(c.wa?'<li>WhatsApp: <a target="_blank" rel="noopener" href="'+waLink(c.wa,"Merhaba")+'">'+esc(c.wa)+'</a></li>':'')+(c.ig?'<li>Instagram: <b>'+esc(c.ig)+'</b></li>':'')+(c.addrOn&&c.addr?'<li>'+esc(c.addr)+'</li>':'')+'</ul></div></div>'+
-  '<div class="wrap s-wide f2-bottom"><span class="f2-pay"><span>'+T("c_pay1")+'</span><span>'+T("c_pay2")+'</span></span><span class="f2-legal">'+T("c_legal")+'</span><span>© '+absDate(0).getFullYear()+' '+TB(1)+'</span></div></footer>';
+  '<div class="wrap s-wide f2-bottom"><span class="f2-pay"><span>'+T("c_pay1")+'</span><span>'+T("c_pay2")+'</span></span><nav class="f2-legal" aria-label="Yasal metinler">'+LEGAL.map(function(l){return legalA(l[0],l[1])}).join("")+'</nav><span>© '+absDate(0).getFullYear()+' '+TB(1)+'</span></div></footer>';
  if(c.wa&&sec.help!==false)h+='<a class="help-fab" target="_blank" rel="noopener" href="'+waLink(c.wa,"Merhaba, sipariş vermekte zorlanıyorum.")+'">'+T("c_help")+'</a>';
  h+='<div class="bar wrap"><div class="bar-in" id="c-bar">'+barInner()+'</div></div>';
  h+='<div id="c-sheet">'+sheetHTML()+'</div>';
@@ -1162,7 +1166,7 @@ function addrStep(){
    '<button type="button" class="btn ghost small" data-act="co-alt" style="justify-self:start">← Kayıtlı adresime gönder</button>';
  }else{
   h+='<label class="f">Adınız soyadınız<input class="inp" id="f-name" autocomplete="name" data-draft="name" value="'+esc(d.name)+'"></label>'+addrFields(d)+
-   '<p class="muted" style="margin:0;font-size:calc(13px*var(--s-fz,1))">Bilgileriniz kaydedilir; bir sonraki siparişinizde tekrar yazmanız gerekmez.</p>';
+   '<p class="muted" style="margin:0;font-size:calc(13px*var(--s-fz,1))">Bilgileriniz kaydedilir; bir sonraki siparişinizde tekrar yazmanız gerekmez.</p>'+kvkkNote();
  }
  h+='<label class="f">Teslimat notu <span class="h">İsteğe bağlı. Örnek: zile basmayın</span><input class="inp" id="f-note" data-draft="note" value="'+esc(d.note)+'"></label>';
  h+='<div id="form-err" class="err" role="alert"></div><button class="btn big" type="submit">'+(SMODE()?'Devam: günü seç →':'Devam et: Ödeme →')+'</button></form>';
@@ -1186,6 +1190,7 @@ function payStep(){
   
  }
  if(cartCount()&&!SM&&S.settings.showCoupon!==false){var cc0=cartCalc();h+='<div class="coupon"><label class="f" for="coupon-in">İndirim veya davet kodu</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="inp" id="coupon-in" value="'+esc(d.coupon||"")+'" placeholder="Örnek: HOSGELDIN" autocapitalize="characters"><button type="button" class="btn ghost" data-act="coupon-apply">Uygula</button></div>'+(cc0.cst==="ok"?'<span class="cok">✓ Kod uygulandı</span>':cc0.cst==="old"?'<span class="err">Davet kodu sadece ilk siparişte geçerli.</span>':cc0.cst==="bad"?'<span class="err">Bu kod geçerli değil.</span>':'')+'</div>'}
+ if(cartCount())h+='<p class="muted legalnote">Onayladığınızda ödeme yükümlülüğü doğar; '+legalA("on-bilgilendirme","ön bilgilendirme formunu")+' ve '+legalA("mesafeli-satis-sozlesmesi","mesafeli satış sözleşmesini")+' okuyup kabul etmiş olursunuz.</p>';
  h+='<div id="c-summary">'+summaryInner()+'</div><div id="form-err" class="err" role="alert"></div><button class="btn big" type="submit">'+(SM?'Haftalık abone ol':cartCount()?T("c_finish"):'Yedek listeye yaz')+'</button></form>';
  return h;
 }
@@ -2994,6 +2999,7 @@ function renderLogin(){var d=S.draft,up=S.acct&&S.acct.lmode==="up";
  var h='<div class="wrap s-col sec" style="padding-top:28px"><button class="btn ghost small" data-act="back-shop" style="justify-self:start">← Alışverişe dön</button><h2>'+(up?'Kayıt ol':'Giriş yap')+'</h2>';
  h+='<div class="acctabs" role="tablist"><button type="button" class="acctab'+(up?'':' on')+'" data-act="login-mode" data-id="in">Giriş yap</button><button type="button" class="acctab'+(up?' on':'')+'" data-act="login-mode" data-id="up">Kayıt ol</button></div>';
  h+='<form class="card" id="login-form" novalidate><label class="f" for="f-lphone">Cep telefonu numaranız</label>'+phBox("f-lphone",d.lphone||"",'data-draft="lphone"')+'<label class="f" for="f-lpass">'+(up?'Kendi belirleyeceğiniz şifre (en az 6 karakter)':'Şifreniz')+'</label><input class="in" id="f-lpass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" style="width:100%">'+(up?'<label class="f" for="f-lpass2">Şifrenizi tekrar yazın</label><input class="in" id="f-lpass2" type="password" autocomplete="new-password" minlength="6" style="width:100%"><span class="ps-hint">Önceden abone olduysanız aynı telefon numarasıyla kayıt olun; aboneliğiniz hesabınıza kendiliğinden gelir.</span>':'<span class="ps-hint">İlk kez mi geliyorsunuz? Üstteki <b>Kayıt ol</b> sekmesini seçin.</span>')+'<div id="form-err" class="err" role="alert"></div><button class="btn" type="submit">'+(up?'Kayıt ol':'Giriş yap')+'</button></form>';
+ if(up)h+=kvkkNote();
  return h+'</div>';
 }
 function acctTab(){var t=S.acct&&S.acct.tab;return t==="abo"||t==="adr"||t==="gec"?t:"sip"}
