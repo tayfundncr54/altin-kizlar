@@ -1,0 +1,5 @@
+# /yonetici/ ve /personel/ burada engellenmez: o sayfalardaki noindex'i Google'ın görebilmesi gerekir.
+User-agent: *
+Disallow:
+
+Sitemap: https://altinkizlarjerseysut.com/sitemap.xml
