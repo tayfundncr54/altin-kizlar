@@ -228,7 +228,7 @@ p.tk{font-size:calc(16px*var(--fs,1)*var(--s-fz,1))}
 .cd.av{color:var(--s-fg);font-weight:800;background:var(--s-tint);cursor:pointer}
 .cd.av:hover{border-color:color-mix(in srgb,var(--s-accent) 60%,transparent)}
 .cd.av::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--s-accent)}
-.cd.full{text-decoration:line-through;opacity:.55}
+.cd.full{text-decoration:line-through;opacity:.55;cursor:pointer}
 .lg.fl{background:repeating-linear-gradient(135deg,var(--s-muted) 0 2px,transparent 2px 4px)}
 .cd.today{box-shadow:inset 0 0 0 2px var(--s-fg)}
 .cd.sel{background:var(--s-accent);color:var(--s-accent-fg);border-color:var(--s-accent)}
