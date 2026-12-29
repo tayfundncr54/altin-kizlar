@@ -1,0 +1,1 @@
+{ "functions": [{ "source": "bildirim", "codebase": "bildirim", "ignore": ["node_modules", "test.js", "*.log"] }] }
