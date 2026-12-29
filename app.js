@@ -951,6 +951,7 @@ function renderSite(){
  var t=S.theme.pub;
  if(custScreen==="account")return siteShell(t,topBar()+(PUBLIC?renderPubAccount():renderAccount()));
  if(custScreen==="login")return siteShell(t,topBar()+renderLogin());
+ if(custScreen==="forgot")return siteShell(t,topBar()+renderForgot());
  if(custScreen==="checkout")return siteShell(t,renderCheckout());
  var c=S.contact;
  var sec=t.secs||{},P={},ord=secOrder(t);
@@ -2993,9 +2994,17 @@ function pubTrack(){var LI=loggedIn(),SB=LI?mySubs():[];var L2=(LI?MYWEB:[]).fil
 function renderLogin(){var d=S.draft,up=S.acct&&S.acct.lmode==="up";
  var h='<div class="wrap s-col sec" style="padding-top:28px"><button class="btn ghost small" data-act="back-shop" style="justify-self:start">← Alışverişe dön</button><h2>'+(up?'Kayıt ol':'Giriş yap')+'</h2>';
  h+='<div class="acctabs" role="tablist"><button type="button" class="acctab'+(up?'':' on')+'" data-act="login-mode" data-id="in">Giriş yap</button><button type="button" class="acctab'+(up?' on':'')+'" data-act="login-mode" data-id="up">Kayıt ol</button></div>';
- h+='<form class="card" id="login-form" novalidate><label class="f" for="f-lphone">Cep telefonu numaranız</label>'+phBox("f-lphone",d.lphone||"",'data-draft="lphone"')+'<label class="f" for="f-lpass">'+(up?'Kendi belirleyeceğiniz şifre (en az 6 karakter)':'Şifreniz')+'</label><input class="in" id="f-lpass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" style="width:100%">'+(up?'<label class="f" for="f-lpass2">Şifrenizi tekrar yazın</label><input class="in" id="f-lpass2" type="password" autocomplete="new-password" minlength="6" style="width:100%"><span class="ps-hint">Önceden abone olduysanız aynı telefon numarasıyla kayıt olun; aboneliğiniz hesabınıza kendiliğinden gelir.</span>':'<span class="ps-hint">İlk kez mi geliyorsunuz? Üstteki <b>Kayıt ol</b> sekmesini seçin.</span>')+'<div id="form-err" class="err" role="alert"></div><button class="btn" type="submit">'+(up?'Kayıt ol':'Giriş yap')+'</button></form>';
+ h+='<form class="card" id="login-form" novalidate><label class="f" for="f-lphone">Cep telefonu numaranız</label>'+phBox("f-lphone",d.lphone||"",'data-draft="lphone"')+'<label class="f" for="f-lpass">'+(up?'Kendi belirleyeceğiniz şifre (en az 6 karakter)':'Şifreniz')+'</label><input class="in" id="f-lpass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" minlength="6" style="width:100%">'+(up?'<label class="f" for="f-lpass2">Şifrenizi tekrar yazın</label><input class="in" id="f-lpass2" type="password" autocomplete="new-password" minlength="6" style="width:100%"><span class="ps-hint">Önceden abone olduysanız aynı telefon numarasıyla kayıt olun; aboneliğiniz hesabınıza kendiliğinden gelir.</span>':'<span class="ps-hint">İlk kez mi geliyorsunuz? Üstteki <b>Kayıt ol</b> sekmesini seçin.</span>')+'<div id="form-err" class="err" role="alert"></div><button class="btn" type="submit">'+(up?'Kayıt ol':'Giriş yap')+'</button>'+(up?'':'<button type="button" class="btn ghost small" data-act="forgot-open" style="justify-self:center">Şifremi unuttum</button>')+'</form>';
  return h+'</div>';
 }
+/* Şifremi unuttum: hesapların gerçek e-postası yok. Numaranın sahibi, WhatsApp mesajının o numaradan gelmesiyle anlaşılır; numara tek başına asla şifre değiştirmeye yetmez */
+function forgotMsg(p10){return "Merhaba, Altın Kızlar hesabımın şifresini unuttum. Kayıtlı numaram: 0"+fmtPhone(p10)+". Şifremi yenilemek istiyorum."}
+function renderForgot(){var d=S.draft,wa=S.contact&&S.contact.wa;
+ var h='<div class="wrap s-col sec" style="padding-top:28px"><button class="btn ghost small" data-act="login-open" style="justify-self:start">← Girişe dön</button><h2>Şifremi unuttum</h2>';
+ if(!wa)return h+'<div class="card"><p style="margin:0">Şifrenizi yenilemek için bize ulaşın'+(S.contact&&S.contact.phone?': <b>'+esc(S.contact.phone)+'</b>':'.')+'</p></div></div>';
+ return h+'<form class="card" id="forgot-form" novalidate><label class="f" for="f-lphone">Hesabınızın cep telefonu numarası</label>'+phBox("f-lphone",d.lphone||"",'data-draft="lphone"')+
+  '<ol style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Aşağıdaki düğmeye basın, WhatsApp hazır mesajla açılır.</li><li>Mesajı <b>hesabınızın kayıtlı olduğu numaradan</b> gönderin. Numaranın size ait olduğunu böyle anlıyoruz.</li><li>Size haber verdiğimizde <b>Kayıt ol</b> sekmesinden aynı numarayla yeni şifrenizi belirleyin.</li></ol>'+
+  '<div id="form-err" class="err" role="alert"></div><button class="btn" type="submit">WhatsApp\'tan gönder</button><span class="ps-hint">Şifrenizi kimseye yazmayın, biz de sormayız.</span></form></div>'}
 function acctTab(){var t=S.acct&&S.acct.tab;return t==="abo"||t==="adr"||t==="gec"?t:"sip"}
 function pastOrders(){var web=MYWEB.filter(function(w){return w.kind!=="abone"&&w.kind!=="yedek"&&w.kind!=="adres"&&w.kind!=="yorum"&&(w.status==="teslim"||w.status==="iptal")}),seen={},out=[];
  web.forEach(function(w){out.push({abs:w.abs||0,at:w.at||0,html:webCard(w)});if(w.no)seen[String(w.no)]=1});
@@ -3438,6 +3447,7 @@ document.addEventListener("click",function(e){
   case "addr-find":addrFindRun(true);break;
   case "ac-pick":clearTimeout(AF.t);acPick(id);break;
   case "login-open":S.acct=Object.assign({},S.acct,{lstate:"",lmode:"in"});S.draft.lphone="";custScreen="login";render();window.scrollTo(0,0);break;
+  case "forgot-open":custScreen="forgot";render();window.scrollTo(0,0);break;
   case "login-reset":S.acct=Object.assign({},S.acct,{lstate:""});S.draft.lphone="";render();break;
   case "login-up":S.acct=Object.assign({},S.acct,{lmode:"up"});S.draft.lphone="";custScreen="login";render();window.scrollTo(0,0);break;
   case "login-mode":S.acct=Object.assign({},S.acct,{lmode:id});render();break;
@@ -3861,6 +3871,7 @@ document.addEventListener("submit",function(e){
  if(f.id==="adr-form"){webAddrSave();return}
  if(f.id==="addr-form"){var er=validateAddr(),bx=document.getElementById("form-err");if(er.length){bx.textContent=er.join(" ");return}track("step3");S.co.step=2;dayReset(S.co.editWeb?S.draft.delAbs:null);render();window.scrollTo(0,0);return}
  if(f.id==="pay-form"){if(document.activeElement&&document.activeElement.id==="coupon-in"){S.draft.coupon=document.activeElement.value.trim();rerenderForm();return}placeOrder();return}
+ if(f.id==="forgot-form"){var fp0=phDigits(S.draft.lphone||(document.getElementById("f-lphone")||{}).value||""),fe=document.getElementById("form-err");if(!phValid(fp0)){if(fe)fe.textContent="Telefon numaranızı başında 0 olmadan, 10 haneli yazın.";return}if(fe)fe.textContent="";window.open(waLink(S.contact.wa,forgotMsg(fp0)),"_blank","noopener");return}
  if(f.id==="login-form"){var lp0=phDigits(S.draft.lphone||(document.getElementById("f-lphone")||{}).value||""),lb=document.getElementById("form-err"),pw=(document.getElementById("f-lpass")||{}).value||"",pw2=(document.getElementById("f-lpass2")||{}).value,up=S.acct&&S.acct.lmode==="up",E=function(t){if(lb)lb.textContent=t};
   if(!phValid(lp0)){E("Telefon numaranızı başında 0 olmadan, 10 haneli yazın.");return}
   if(pw.length<6){E("Şifreniz en az 6 karakter olmalı.");return}
