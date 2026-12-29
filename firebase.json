@@ -1,1 +1,4 @@
-{ "functions": [{ "source": "functions", "codebase": "default" }] }
+{ "functions": [
+  { "source": "functions", "codebase": "default", "ignore": ["node_modules", "*.log"] },
+  { "source": "bildirim", "codebase": "bildirim", "ignore": ["node_modules", "test.js", "*.log"] }
+] }
