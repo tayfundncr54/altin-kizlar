@@ -228,7 +228,7 @@ p.tk{font-size:calc(16px*var(--fs,1)*var(--s-fz,1))}
 .cd.av{color:var(--s-fg);font-weight:800;background:var(--s-tint);cursor:pointer}
 .cd.av:hover{border-color:color-mix(in srgb,var(--s-accent) 60%,transparent)}
 .cd.av::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--s-accent)}
-.cd.full{text-decoration:line-through;opacity:.55}
+.cd.full{text-decoration:line-through;opacity:.55;cursor:pointer}
 .lg.fl{background:repeating-linear-gradient(135deg,var(--s-muted) 0 2px,transparent 2px 4px)}
 .cd.today{box-shadow:inset 0 0 0 2px var(--s-fg)}
 .cd.sel{background:var(--s-accent);color:var(--s-accent-fg);border-color:var(--s-accent)}
@@ -1563,9 +1563,3 @@ body.dz-design .site [data-ed] *{cursor:default}
 .cv-list li.on{border-color:#2b7de9;box-shadow:0 0 0 1px #2b7de9}.cv-list li.off .cv-nm{opacity:.45;text-decoration:line-through}
 .cv-list .cv-nm{flex:1;text-align:left;border:0;background:none;font:inherit;cursor:pointer;padding:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cv-ops{display:flex;gap:2px}.cv-ops button{border:0;background:none;cursor:pointer;padding:4px 5px;border-radius:6px;font-size:13px}.cv-ops button:hover{background:rgba(0,0,0,.07)}
-
-/* Yasal metin bağlantıları */
-.f2-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
-.foot2 .f2-legal a{color:inherit!important;text-decoration:underline;text-underline-offset:3px;padding-block:4px}
-.legalnote{margin:0;font-size:calc(14px*var(--s-fz,1))}
-.legalnote a{color:var(--s-accent)}
