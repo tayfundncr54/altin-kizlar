@@ -32,4 +32,4 @@ npm --prefix functions ci
 npx -y firebase-tools@14 deploy --only functions:default --project altin-kizlar
 ```
 
-SMS'li ekranlar şimdilik yalnızca adresin sonuna `?sms=dene` eklenince açılır (`/?sms=dene`, `/yonetici/?sms=dene`). Herkese açmak için `app.js` içindeki `SMS_ON` `true` yapılır.
+`app.js` içindeki `SMS_ON` `false` yapılırsa SMS'siz eski kayıt geri gelir.

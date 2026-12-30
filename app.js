@@ -2981,7 +2981,7 @@ function renderLogin(){var d=S.draft,up=S.acct&&S.acct.lmode==="up";
 }
 /* ===== SMS ile kayıt, şifre yenileme ve numara doğrulama =====
    SMS ve sunucu işlevi (functions/index.js) ücretli Firebase planı ister; plan açılıp işlev ve custinfo kuralı kurulmadan SMS_ON açılmamalı. */
-var SMS_ON=/[?&]sms=dene(&|$)/.test(location.search),/* yayında yalnızca adres sonuna ?sms=dene eklenince açık; herkese açmak için true */SMS_URL="https://europe-west1-altin-kizlar.cloudfunctions.net/setPassword";
+var SMS_ON=true,/* false yapılırsa SMS'siz eski kayıt geri gelir */SMS_URL="https://europe-west1-altin-kizlar.cloudfunctions.net/setPassword";
 var SMS={st:"phone",mode:"up",p10:"",code:"",p1:"",p2:"",err:"",busy:"",at:0,conf:null,tok:"",rv:null};
 var SMS_T={up:"Kayıt ol",forgot:"Şifremi unuttum",verify:"Numaranızı doğrulayın"};
 function smsOpen(mode){SMS=Object.assign(SMS,{st:"phone",mode:mode,code:"",p1:"",p2:"",err:"",busy:"",conf:null,tok:""});if(mode==="verify")S.draft.lphone=fmtPhone(CUSTPH);custScreen="sms";render();window.scrollTo(0,0)}
