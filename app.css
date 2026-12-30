@@ -992,6 +992,10 @@ details.mahboard>summary{cursor:pointer;list-style:none;display:flex;gap:8px;ali
 .routinbtn{background:#0f6fde!important;color:#fff!important;white-space:nowrap}
 .routinbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1.5px solid #0f6fde;background:color-mix(in srgb,#0f6fde 8%,var(--surface));border-radius:12px;padding:10px 14px}
 
+/* Müşteri sitesinin açılış ekranı: çiftliğin logosu */
+.acilis{display:block;width:min(240px,62vw);height:auto;aspect-ratio:1;border-radius:50%;margin:0 auto;box-shadow:0 10px 34px rgba(0,0,0,.22)}
+.betaload.bitti{opacity:0;transition:opacity .25s;pointer-events:none}
+.pimg img[src=""]{visibility:hidden}
 .lgbox{display:grid;gap:10px;width:min(360px,100%);text-align:center}
 .lgbox>b{font-size:calc(26px*var(--s-fz,1));color:#0b4d2a}.lgsub{color:var(--muted);font-size:calc(13px*var(--s-fz,1));letter-spacing:2px;text-transform:uppercase;margin-top:-8px}
 #lg-form{display:grid;gap:10px;text-align:left}#lg-form[hidden]{display:none!important}#lg-form label{display:grid;gap:4px;font-weight:700;font-size:calc(14px*var(--s-fz,1))}
