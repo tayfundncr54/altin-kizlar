@@ -1939,7 +1939,7 @@ function campWhen(k){var s=campAbs(k.start),e=campAbs(k.end);return s===null&&e=
 function campRead(t){var F=S.draft.campF;if(!F)return;
  if(t.dataset.cfp){F.prods=(F.prods||[]).filter(function(x){return x!==t.dataset.cfp});if(t.checked)F.prods.push(t.dataset.cfp)}
  else{var k=t.dataset.cf;F[k]=k==="all"?t.value==="1":/^(value|min|buyQty)$/.test(k)?Math.max(0,Math.round(+t.value||0)):t.value}
- var p=document.getElementById("camp-prev");if(p)p.textContent=campPrev(F)}
+ var p=document.getElementById("camp-prev");if(p)p.textContent=campPrev(F);p=document.getElementById("camp-err");if(p)p.textContent=""}
 function campPrev(F){return F.value>0&&campOk(F)&&(F.type!=="sepet"||F.min>0)?campDesc(F):"Bilgileri doldurdukça kampanya cümlesi burada görünür."}
 function campShow(){rerenderForm();var f=document.getElementById("camp-form");if(f)f.scrollIntoView({block:"start"})}
 function campErr(F){var s=campAbs(F.start),e=campAbs(F.end),mx=F.type==="yanina"?100:90;
@@ -1963,7 +1963,7 @@ function campSave(){var F=S.draft.campF;if(!F)return;var er=campErr(F),b=documen
 function campForm(){var F=S.draft.campF,ps=siteProds(),
   opt=function(v){return '<option value="">Ürün seçin</option>'+ps.map(function(p){return '<option value="'+esc(p.id)+'"'+(v===p.id?' selected':'')+'>'+esc(prodN(p))+' ('+tl(p.price)+')</option>'}).join("")},
   num=function(k,l,mx){return '<label class="f">'+l+'<input class="inp num" type="number" inputmode="numeric" min="1"'+(mx?' max="'+mx+'"':'')+' data-cf="'+k+'" value="'+(F[k]||"")+'"></label>'},
-  unit='<div class="f">İndirim şekli<div class="seg">'+[["yuzde","Yüzde (%)"],["tutar","Tutar (₺)"]].map(function(u){return '<button type="button" class="'+(F.unit===u[0]?'on':'')+'" aria-pressed="'+(F.unit===u[0])+'" data-act="camp-unit" data-id="'+u[0]+'">'+u[1]+'</button>'}).join("")+'</div></div>',
+  unit='<div class="camp-unit"><b>İndirim şekli</b><div class="seg">'+[["yuzde","Yüzde (%)"],["tutar","Tutar (₺)"]].map(function(u){return '<button type="button" class="'+(F.unit===u[0]?'on':'')+'" aria-pressed="'+(F.unit===u[0])+'" data-act="camp-unit" data-id="'+u[0]+'">'+u[1]+'</button>'}).join("")+'</div></div>',
   amt=F.unit==="tutar"?num("value",F.type==="indirim"?"Adet başına indirim (₺)":"İndirim (₺)"):num("value","İndirim oranı (%)",90),h="";
  if(F.type==="indirim")h='<label class="f">Hangi ürünler<select class="inp" data-cf="all"><option value="1"'+(F.all?' selected':'')+'>Tüm ürünler</option><option value="0"'+(F.all?'':' selected')+'>Seçtiğim ürünler</option></select></label>'+(F.all?'':'<div class="camp-pick">'+ps.map(function(p){return '<label class="switch"><input type="checkbox" data-cfp="'+esc(p.id)+'"'+((F.prods||[]).indexOf(p.id)>=0?' checked':'')+'> '+esc(prodN(p))+' <span class="note">'+tl(p.price)+'</span></label>'}).join("")+'</div>')+'<div class="grid2">'+unit+amt+'</div>';
  if(F.type==="yanina")h='<div class="grid2"><label class="f">Müşteri bunu alınca<select class="inp" data-cf="buy">'+opt(F.buy)+'</select></label>'+num("buyQty","Kaç adet almalı")+'<label class="f">Bu ürün indirimli olsun<select class="inp" data-cf="get">'+opt(F.get)+'</select></label>'+num("value","İndirim oranı (%)",100)+'</div><p class="note" style="margin:0">Yarı fiyatına vermek için 50, hediye etmek için 100 yazın.</p>';

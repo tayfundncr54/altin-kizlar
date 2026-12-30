@@ -1569,7 +1569,8 @@ body.dz-design .site [data-ed] *{cursor:default}
 .oldp{font-size:.72em;font-weight:500;opacity:.65;margin-left:4px;white-space:nowrap}
 .camp-hint{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--s-accent);border-radius:12px;padding:8px 12px;font-size:calc(14px*var(--s-fz,1))}
 .camp-row{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-.camp-pick{display:grid;gap:4px 12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.camp-pick .switch{min-height:40px}
+.camp-pick{display:grid;gap:4px 12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.camp-pick .switch{min-height:40px}.camp-pick .note{white-space:nowrap}
+.camp-unit{display:grid;gap:6px;align-content:start}.camp-unit b{font-size:14px}#camp-err{color:var(--bad)}
 .camp-new{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .camp-new button{display:grid;gap:4px;align-content:start;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);padding:14px;font:inherit;cursor:pointer}
 .camp-new button:hover{border-color:var(--accent)}.camp-new span{color:var(--muted);font-size:14px}
