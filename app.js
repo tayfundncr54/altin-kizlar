@@ -125,7 +125,8 @@ function drawJerseyScene(c){
  x.restore();
 }
 
-var ART=null;function artURL(){if(ART)return ART;try{var c=document.createElement("canvas");var w=Math.min(1600,Math.max(900,Math.round((window.innerWidth||1200)*1.4)));c.width=w;c.height=Math.round(w*.625);drawJerseyScene(c);ART=c.toDataURL("image/jpeg",.82)}catch(e){ART=""}return ART}
+/* Müşteri sitesinde tasarımın görselleri inerken bu çizim yerine düz yeşil zemin gösterilir */
+var ART=null;function artURL(){if(PUBLIC&&PUBMEDIA&&PUBMEDIA.pending())return "data:image/gif;base64,R0lGODdhAgACAIEAAD5iOgAAAAAAAAAAACwAAAAAAgACAAAIBgABCAQQEAA7";if(ART)return ART;try{var c=document.createElement("canvas");var w=Math.min(1600,Math.max(900,Math.round((window.innerWidth||1200)*1.4)));c.width=w;c.height=Math.round(w*.625);drawJerseyScene(c);ART=c.toDataURL("image/jpeg",.82)}catch(e){ART=""}return ART}
 var TEXT_DEF={
  c_eyebrow:"Söğütlü · Sakarya",c_title1:"Altın Kızlar",c_title2:"Jersey Süt Çiftliği",
  c_sub:"Sabah sağımı Jersey sütü, tereyağı, peynir ve yumurta. Çiftlikten kapınıza.",
@@ -3054,19 +3055,26 @@ var IDBH=null,IDBW=[];function idbOpen(cb){if(IDBH)return cb(IDBH);if(IDBH===fal
 function idbGet(id,cb){idbOpen(function(d){if(!d)return cb(null);try{var q=d.transaction("m").objectStore("m").get(id);q.onsuccess=function(){cb(q.result||null)};q.onerror=function(){cb(null)}}catch(e){cb(null)}})}
 function idbPut(id,v){idbOpen(function(d){if(!d)return;try{d.transaction("m","readwrite").objectStore("m").put(v,id)}catch(e){}})}
 function idbPrune(keep){idbOpen(function(d){if(!d)return;try{var os=d.transaction("m","readwrite").objectStore("m"),q=os.openCursor();q.onsuccess=function(){var c=q.result;if(!c)return;if(!keep[c.key])c.delete();c.continue()}}catch(e){}})}
-function mediaLoader(db){var asked={},queue=[],busy=0,T=null,failed=false,fb=false;
+function mediaLoader(db){var asked={},none={},queue=[],busy=0,T=null,failed=false,fb=false;
  function paint(){if(T)return;T=setTimeout(function(){T=null;softRender();applyBg()},50)}
- function fallback(){if(fb)return;fb=true;db.collection("media").onSnapshot(function(sn){sn.docChanges().forEach(function(c){if(c.type==="removed")delete MEDIA[c.doc.id];else MEDIA[c.doc.id]=(c.doc.data()||{}).d||""});paint()},function(){})}
+ function fallback(){if(fb)return;fb=true;db.collection("media").onSnapshot(function(sn){sn.docChanges().forEach(function(c){if(c.type==="removed")delete MEDIA[c.doc.id];else MEDIA[c.doc.id]=(c.doc.data()||{}).d||""});Object.keys(asked).forEach(function(id){if(!MEDIA[id])none[id]=1});paint()},function(){})}
  function pump(){while(busy<3&&queue.length){(function(id){busy++;
   idbGet(id,function(v){if(v){MEDIA[id]=v;busy--;paint();pump();return}
-   db.collection("media").doc(id).get().then(function(d){var x=d.exists?((d.data()||{}).d||""):"";if(x){MEDIA[id]=x;idbPut(id,x)}busy--;paint();pump()},function(){busy--;if(!failed){failed=true;fallback()}pump()})})})(queue.shift())}}
- return{want:function(b){var ids=[],seen={},m,re=/"m:([A-Za-z0-9]+)"/g,t=JSON.stringify([b.products,b.theme,b.layout,b.texts,b.tstyle,b.pubText,b.reviews,b.campaigns,b.faq,b.contact]);
+   db.collection("media").doc(id).get().then(function(d){var x=d.exists?((d.data()||{}).d||""):"";if(x){MEDIA[id]=x;idbPut(id,x)}else none[id]=1;busy--;paint();pump()},function(){busy--;if(!failed){failed=true;fallback()}pump()})})})(queue.shift())}}
+ /* Açılış ekranı, tasarımın görselleri (logo, üst fotoğraf, zemin) inip çözülene kadar kalır; bağlantı çok yavaşsa en çok 8 saniye */
+ var ids0=[];function pending(){return ids0.some(function(id){return !MEDIA[id]&&!none[id]})}
+ return{pending:pending,first:function(done){var ids=ids0,end=Date.now()+8000;
+   (function chk(){if(Date.now()<end&&pending()){setTimeout(chk,50);return}
+    var dec=Promise.all(ids.filter(function(id){return MEDIA[id]}).map(function(id){var im=new Image();im.src=U("m:"+id);return im.decode?im.decode().catch(function(){}):null}));
+    Promise.race([dec,new Promise(function(r){setTimeout(r,1500)})]).then(done)})()},
+  want:function(b){var t0=Object.assign({},b.theme&&b.theme.pub),m0,r0=/"m:([A-Za-z0-9]+)"/g;delete t0.prod;t0=JSON.stringify([t0,b.layout]);ids0=[];while((m0=r0.exec(t0)))if(ids0.indexOf(m0[1])<0)ids0.push(m0[1]);
+   var ids=[],seen={},m,re=/"m:([A-Za-z0-9]+)"/g,t=JSON.stringify([b.theme,b.products,b.layout,b.texts,b.tstyle,b.pubText,b.reviews,b.campaigns,b.faq,b.contact]);
   while((m=re.exec(t))){if(!seen[m[1]]){seen[m[1]]=1;ids.push(m[1])}}
   ids.forEach(function(id){if(MEDIA[id]||asked[id])return;asked[id]=1;queue.push(id)});pump();idbPrune(seen)}}}
 function applyPublic(b){if(PUBMEDIA)try{PUBMEDIA.want(b)}catch(e){};["products","zones","zonePoly","mahZone","mahNames","ilMah","ilceZone","contact","texts","tstyle","layout","pubText","faq","campaigns","reviews","closed"].forEach(function(k){if(b[k]!==undefined)S[k]=JSON.parse(JSON.stringify(b[k]))});if(b.theme&&b.theme.pub)S.theme.pub=b.theme.pub;if(b.settings)Object.assign(S.settings,b.settings);PUBAVAIL=b.avail||{};PUBPOOL=b.pools||{}}
 function startPublic(){document.body.classList.add("pub");gmLoad();var msg=document.getElementById("lg-msg");var fm=document.getElementById("lg-form");if(fm)fm.hidden=true;var sb=document.querySelector("#beta-load .lgsub");if(sb)sb.textContent="Jersey süt çiftliği";msg.textContent="Yükleniyor…";var db=FS(),gotPub=false;
  var anonOnce=FA().onAuthStateChanged(function(u){anonOnce();if(!u)FA().signInAnonymously().catch(function(){})});
- S.customers=[];S.orders=[];S.subs=[];PUBMEDIA=mediaLoader(db);db.doc("public/site").onSnapshot(function(d){if(!d.exists){msg.textContent="Site hazırlanıyor, lütfen daha sonra tekrar deneyin.";return}applyPublic(fsDec(d.data()));if(!gotPub){gotPub=true;PUBREADY=true;var ov=document.getElementById("beta-load");if(ov)ov.remove();setView("musteri")}softRender();applyBg()},function(){msg.textContent="Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin."});
+ S.customers=[];S.orders=[];S.subs=[];PUBMEDIA=mediaLoader(db);db.doc("public/site").onSnapshot(function(d){if(!d.exists){msg.textContent="Site hazırlanıyor, lütfen daha sonra tekrar deneyin.";return}applyPublic(fsDec(d.data()));if(!gotPub){gotPub=true;PUBREADY=true;setView("musteri");PUBMEDIA.first(function(){var ov=document.getElementById("beta-load");softRender();applyBg();if(!ov)return;ov.classList.add("bitti");setTimeout(function(){ov.remove()},300)})}softRender();applyBg()},function(){msg.textContent="Bağlantı kurulamadı. İnternetinizi kontrol edip sayfayı yenileyin."});
  db.doc("public/vehicle").onSnapshot(function(d){PUBVEH=d.exists?d.data():null;softRender()},function(){});
  db.collection("stockres").onSnapshot(function(sn){var o={};sn.forEach(function(d){o[+d.id]=d.data()});PUBRESV=o;softRender()},function(){});
  FA().onAuthStateChanged(function(u){if(u)custAuthSet(u);if(!u||AUTHUID===u.uid)return;AUTHUID=u.uid;MYWEBALL=[];MYWEB=[];MYWEBOK=false;myWebListen(db,u.uid,0)})}
