@@ -27,7 +27,13 @@ function bildirimMetni(once, sonra) {
     if (!Object.keys(sonra.items || {}).length) return null;
     return { tur: "siparis", baslik: sonra.replaces ? "Sipariş değişti" : "Yeni sipariş", metin: satir(ad, gun, tutar(sonra.total)) };
   }
-  if (abone) return sonra.cancelled && !once.cancelled ? { tur: "iptal", baslik: "Abonelik iptal edildi", metin: ad } : null;
+  if (abone) {
+    if (sonra.cancelled) return once.cancelled ? null : { tur: "iptal", baslik: "Abonelik iptal edildi", metin: ad };
+    const acik = sonra.active !== false;
+    if (acik === (once.active !== false)) return null;
+    /* Saat etikete girer: aynı abonelik yine durdurulursa telefon yeniden uyarır */
+    return { tur: "durum" + (Number(sonra.chAt) || 0), baslik: acik ? "Abonelik yeniden başladı" : "Abonelik durduruldu", metin: satir(ad, GUN[sonra.day] && "her " + GUN[sonra.day]) };
+  }
   /* Müşteri iptali: panel siparişi görmeden doğrudan "iptal", gördükten sonra "iptal-istek" olur. Panelin kendi iptali bildirilmez. */
   const iptal = once.status !== sonra.status && (sonra.status === "iptal-istek" || (once.status === "yeni" && sonra.status === "iptal"));
   return iptal ? { tur: "iptal", baslik: "Sipariş iptal edildi", metin: satir(ad, gun), yerineBak: true } : null;

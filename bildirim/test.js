@@ -19,4 +19,8 @@ test("müşteri iptali bildirilir, panelin yazdıkları bildirilmez", () => {
   eq(t(a, { ...a, cancelled: true }), "Abonelik iptal edildi");
   eq(t({ ...a, cancelled: true }, { ...a, cancelled: true, status: "x" }), null);
   eq(t(a, null), null);
+  eq(b(a, { ...a, day: 3, active: false, chAt: 7 }), { tur: "durum7", baslik: "Abonelik durduruldu", metin: "Ayşe Nur Y. · her Çarşamba" });
+  eq(t({ ...a, active: false }, { ...a, active: true }), "Abonelik yeniden başladı");
+  eq(t({ ...a, active: false }, { ...a, active: false, skip: [1] }), null); eq(t(a, { ...a, active: true }), null);
+  eq(t(a, { ...a, active: false, cancelled: true }), "Abonelik iptal edildi");
 });
