@@ -47,15 +47,31 @@ async function gonder(docs, veri) {
   return sonuc.filter(Boolean).length;
 }
 
+/* Müşterinin gerçek adı ve ürün listesi. Okunamazsa bildirim yine gider, yalnızca eksik bilgiyle. */
+async function ekBilgi(w) {
+  const db = getFirestore(), oku = async (yol) => (await db.doc(yol).get()).data() || {};
+  const adBul = async () => {
+    const tel = String(w.phone || "").replace(/\D/g, "").slice(-10);
+    const cid = w.cid || (tel.length === 10 ? (await oku("phonebook/" + tel)).cid : "");
+    return cid && !String(cid).includes("/") ? (await oku("customers/" + cid)).name : "";
+  };
+  const hata = (e) => { console.error("bildirim bilgisi okunamadı", e.code || e.message); };
+  const [ad, site] = await Promise.all([adBul().catch(hata), oku("public/site").catch(hata)]);
+  return { ad, urunler: (site && site.products) || [] };
+}
+
 exports.siparisBildir = onDocumentWritten({ document: "weborders/{id}", region: REGION, maxInstances: 3 }, async (event) => {
-  const m = bildirimMetni(event.data.before.data(), event.data.after.data());
+  const once = event.data.before.data(), sonra = event.data.after.data();
+  let m = bildirimMetni(once, sonra);
   if (!m) return;
   const db = getFirestore(), id = event.params.id;
   /* Sipariş değiştirilince eskisi iptal olur; "Sipariş değişti" bildirimi zaten gider */
   if (m.yerineBak && !(await db.collection("weborders").where("replaces", "==", id).limit(1).get()).empty) return;
   const c = await cihazlar().get();
   /* Aynı olay iki kez gelebilir: etiket aynı olduğundan telefonda tek bildirim kalır */
-  if (!c.empty) await gonder(c.docs, { baslik: m.baslik, metin: m.metin, etiket: m.tur + "-" + id });
+  if (c.empty) return;
+  m = bildirimMetni(once, sonra, await ekBilgi(sonra));
+  await gonder(c.docs, { baslik: m.baslik, metin: m.metin, etiket: m.tur + "-" + id });
 });
 
 exports.bildirimKayit = onRequest(
